@@ -1777,6 +1777,24 @@ input{
 .access-boot-spin{width:33px;height:33px;border-radius:100%;margin:15px auto 0;border:4px solid #deebf9;border-top-color:#075fcf;animation:spin .7s linear infinite}
 .access-notice [hidden]{display:none!important}
 .access-notice-phone{direction:ltr;margin-top:8px!important;font-size:13px!important;font-weight:900;color:#078752!important}
+/* ===== ألوان إشعارات الدخول حسب الجهة مع المحافظة على الكود المحفوظ ===== */
+.access-notice.admin{background:radial-gradient(circle at 85% 5%,#dcebff 0%,#f0f6ff 53%,#fff 100%)}
+.access-notice.accountant{background:radial-gradient(circle at 85% 5%,#d5f5df 0%,#f0fff6 53%,#fff 100%)}
+.access-notice.missing{background:radial-gradient(circle at 85% 5%,#ffe1c2 0%,#fff3e8 48%,#fff0ed 100%)}
+.access-notice-card.admin{border:1px solid #b9d6fa;border-top:6px solid #075fcf;background:linear-gradient(160deg,#f3f8ff,#fff 47%)}
+.access-notice-card.accountant{border:1px solid #a5d9ba;border-top:6px solid #078b50;background:linear-gradient(160deg,#f0fff5,#fff 47%)}
+.access-notice-card.missing{border:1px solid #f2b09a;border-top:6px solid #d66b22;background:linear-gradient(160deg,#fff6eb,#fff 47%)}
+.access-notice-card.admin h2{color:#0750aa}.access-notice-card.accountant h2{color:#086b43}.access-notice-card.missing h2{color:#b64226}
+.access-notice-card.admin .access-icon{background:#e6f1ff;color:#075fcf}
+.access-notice-card.accountant .access-icon{background:#e2f7e9;color:#078b50}
+.access-notice-card.missing .access-icon{background:linear-gradient(135deg,#fff0dc,#ffe1dc);color:#ca5525}
+.access-notice-greeting{font-size:15px!important;font-weight:900!important;margin:3px 0 10px;color:#20344d!important;overflow-wrap:anywhere}
+.access-notice-card.admin .access-notice-greeting{color:#0750aa!important}
+.access-notice-card.accountant .access-notice-greeting{color:#087344!important}
+.access-notice-card.missing .access-notice-greeting{color:#b54d2d!important}
+.access-notice-actions a{background:#078752!important}
+.access-notice-actions a:focus-visible{outline:3px solid #48c88b;outline-offset:3px}
+.access-notice-card.missing .access-notice-actions button{background:#fff0e8;color:#a63f29;border:1px solid #f1c0a9}
 @media(max-width:430px){.access-notice-card,.access-boot-card{padding:24px 16px}.access-notice h2,.access-boot h2{font-size:18px}}
 
 </style>
@@ -2150,7 +2168,7 @@ input{
 </div>
 <!-- رسالة الإيقاف أو عدم وجود الكود -->
 <div class="access-notice" id="accessNotice" role="alertdialog" aria-modal="true" aria-labelledby="accessNoticeTitle" aria-describedby="accessNoticeText">
-  <div class="access-notice-card" id="accessNoticeCard"><img src="logo.png" alt="شعار المدرسة"><div class="access-icon" aria-hidden="true">!</div><h2 id="accessNoticeTitle">تنبيه بخصوص الحساب</h2><p id="accessNoticeText"></p><p class="access-notice-phone" id="accessNoticePhone" hidden></p><div class="access-notice-actions"><a id="accessNoticeWhatsapp" href="#" target="_self" hidden>التواصل عبر واتساب</a><button type="button" id="accessNoticeRetry" class="outline" hidden>إعادة التحقق</button><button type="button" id="accessNoticeDifferent" class="outline">الدخول بكود آخر</button></div></div>
+  <div class="access-notice-card" id="accessNoticeCard"><img src="logo.png" alt="شعار المدرسة"><div class="access-icon" aria-hidden="true">!</div><h2 id="accessNoticeTitle">تنبيه بخصوص الحساب</h2><p id="accessNoticeGreeting" class="access-notice-greeting" hidden></p><p id="accessNoticeText"></p><p class="access-notice-phone" id="accessNoticePhone" hidden></p><div class="access-notice-actions"><a id="accessNoticeWhatsapp" href="#" target="_self" hidden>فتح محادثة واتساب</a><button type="button" id="accessNoticeRetry" class="outline" hidden>إعادة التحقق</button><button type="button" id="accessNoticeCorrect" class="outline" hidden>تصحيح الكود</button></div></div>
 </div>
 
 <script>
@@ -3290,14 +3308,17 @@ function tahadiBoot(show=true){
   if(show){loginPage.classList.remove('show');splashScreen.classList.remove('show');}
 }
 function tahadiHideNotice(){document.getElementById('accessNotice').classList.remove('show')}
-function tahadiBackToLogin(){
-  tahadiHideNotice();tahadiBoot(false);clearSavedLogin();userCodeInput.value="";hideMessage();showLoginPage();
+function tahadiShowCodeCorrection(){
+ // خاص بالكود غير الموجود: لا يمسح الحساب المحفوظ من localStorage أبدًا.
+ tahadiHideNotice();tahadiBoot(false);hideMessage();showLoginPage();
+ userCodeInput.value=tahadiLastAttempt||'';
+ userCodeInput.focus();
 }
-document.getElementById('accessNoticeDifferent').addEventListener('click',tahadiBackToLogin);
+document.getElementById('accessNoticeCorrect').addEventListener('click',tahadiShowCodeCorrection);
 document.getElementById('accessNoticeRetry').addEventListener('click',()=>{
-  tahadiHideNotice();const saved=getRememberedLogin();
-  if(saved)autoLogin();else if(tahadiLastAttempt)authenticateTahadiCode(tahadiLastAttempt,{remembered:false});
-  else tahadiBackToLogin();
+ tahadiHideNotice();const saved=getRememberedLogin();
+ if(saved)autoLogin();else if(tahadiLastAttempt)authenticateTahadiCode(tahadiLastAttempt,{remembered:false});
+ else tahadiShowCodeCorrection();
 });
 function tahadiPhone(value){
  let p=normalizeNumbers(value).replace(/[^0-9]/g,'');
@@ -3306,39 +3327,52 @@ function tahadiPhone(value){
  else if(p.startsWith('7'))p='964'+p;
  return p.startsWith('964')&&p.length>=12&&p.length<=15?p:'';
 }
-function tahadiNotice({title,message,phone,showPhone,kind='admin',retry=false}){
+function tahadiNotice({title,message,phone,showPhone,kind='admin',retry=false,greeting='',allowCorrection=false}){
  tahadiBoot(false);loginPage.classList.remove('show');splashScreen.classList.remove('show');
  const el=document.getElementById('accessNotice'),card=document.getElementById('accessNoticeCard');
- card.className='access-notice-card '+(kind==='accountant'?'':kind==='missing'?'missing':'admin');
+ const tone=kind==='accountant'?'accountant':kind==='missing'?'missing':'admin';
+ el.className='access-notice show '+tone;
+ card.className='access-notice-card '+tone;
  document.getElementById('accessNoticeTitle').textContent=title||'تنبيه بخصوص الحساب';
+ const hello=document.getElementById('accessNoticeGreeting');
+ hello.textContent=String(greeting||'');hello.hidden=!hello.textContent.trim();
  document.getElementById('accessNoticeText').textContent=message||'';
  const p=tahadiPhone(phone),visible=showPhone===true&&!!p;
  const numberText=document.getElementById('accessNoticePhone'),wa=document.getElementById('accessNoticeWhatsapp');
  numberText.hidden=!visible;wa.hidden=!visible;
- if(visible){numberText.textContent=normalizeNumbers(phone);wa.dataset.whatsappPhone=p;wa.href='https://api.whatsapp.com/send?phone='+encodeURIComponent(p);wa.target='_blank';wa.rel='noopener noreferrer';}
- else{numberText.textContent='';delete wa.dataset.whatsappPhone;wa.removeAttribute('href')}
+ if(visible){
+  numberText.textContent=normalizeNumbers(phone);
+  wa.dataset.whatsappPhone=p;
+  // رابط واتساب الرسمي؛ الـ WebViewClient يفتحه خارج التطبيق إن تم تحديثه.
+  wa.href='https://wa.me/'+p;
+  wa.target='_self';
+ }else{
+  numberText.textContent='';delete wa.dataset.whatsappPhone;wa.removeAttribute('href');
+ }
  document.getElementById('accessNoticeRetry').hidden=!retry;
- el.classList.add('show');
+ // لا يظهر خيار تغيير/إدخال الكود إطلاقًا عند تعطيل حساب معروف.
+ document.getElementById('accessNoticeCorrect').hidden=!allowCorrection;
 }
 
-// فتح واتساب يعمل بروابط رسمية في المتصفح وداخل WebView؛ يحتاج WebViewClient لاعتراض الرابط وفتحه بتطبيق واتساب.
+// يحاول فتح واتساب الأصلي، ويُبقي صفحة الاندكس مع كود الطالب المحفوظ.
+// Android WebView يحتاج WebViewClient لمعالجة wa.me (مرفق مع الملفات).
 document.getElementById('accessNoticeWhatsapp').addEventListener('click',function(event){
  const phone=tahadiPhone(this.dataset.whatsappPhone||'');
  if(!phone){event.preventDefault();return}
- const webUrl='https://api.whatsapp.com/send?phone='+encodeURIComponent(phone);
+ const url='https://wa.me/'+phone;
+ const bridge=window.TahadiAndroid||window.Android;
  const agent=navigator.userAgent||'';
  const inAndroidWebView=/Android/i.test(agent)&&(/;\s*wv\)/i.test(agent)||/\bWebView\b/i.test(agent)||/Version\/4\.0.*Chrome/i.test(agent));
- // إن وفّر تطبيق أندرويد جسرًا أصليًا، يكون فتح واتساب مباشرًا دون مغادرة صفحة الاندكس.
- const nativeBridge=window.TahadiAndroid||window.Android;
- if(inAndroidWebView&&typeof nativeBridge?.openWhatsApp==='function'){
+ if(typeof bridge?.openWhatsApp==='function'){
   event.preventDefault();
-  try{nativeBridge.openWhatsApp(phone);return}catch(error){console.warn('WHATSAPP_NATIVE_BRIDGE',error)}
+  try{bridge.openWhatsApp(phone);return}catch(error){console.warn('WHATSAPP_NATIVE_BRIDGE',error)}
  }
- // HTTPS لا يسبب خطأ UNKNOWN_URL_SCHEME في WebView القديمة. للافتتاح المباشر
- // في تطبيق واتساب ينبغي اعتراض هذين الرابطين في WebViewClient عبر ACTION_VIEW.
- this.href=webUrl;
- this.target=inAndroidWebView?'_self':'_blank';
- this.rel='noopener noreferrer';
+ if(inAndroidWebView){
+  // روابط HTTPS لا تؤدي إلى ERR_UNKNOWN_URL_SCHEME؛ يتم اعتراضها في التطبيق الأصلي.
+  event.preventDefault();window.location.assign(url);return;
+ }
+ // متصفحات الهواتف تستخدم رابط wa.me لتوجيه المستخدم إلى التطبيق المثبت.
+ this.href=url;this.target='_blank';this.rel='noopener noreferrer';
 });
 
 // رسالة الكود غير الصحيح تستمد بياناتها من إعدادات الإدارة بالقاعدة نفسها.
@@ -3352,7 +3386,7 @@ async function tahadiIncorrectCodeNotice(){
   message:typeof remote.message==='string'&&remote.message.trim()?remote.message.trim():fallback.message,
   phone:typeof remote.phone==='string'?remote.phone:fallback.phone,
   showPhone:typeof remote.showPhone==='boolean'?remote.showPhone:fallback.showPhone,
-  kind:'missing'
+  kind:'missing',allowCorrection:true
  });
 }
 
@@ -3361,7 +3395,7 @@ async function tahadiReadPath(path){
  if(!response.ok)throw Error('FIREBASE_READ_FAILED');return response.json();
 }
 function tahadiAccountStatus(st,user){
- if(st?.loginRestriction?.active===true)return {source:'administration',override:st.loginRestriction};
+ if(st?.loginRestriction?.active===true)return {source:st.loginRestriction.source==='accountant'?'accountant':'administration',override:st.loginRestriction};
  if(st?.hidden===true||user?.hidden===true)return {source:'administration'};
  // فحص مدة تفعيل الحسابات مع موافقة الإدارة، لا نعتمد فقط على users.active.
  const accountingOn=st?.accountantApproved===true&&(
@@ -3372,12 +3406,30 @@ function tahadiAccountStatus(st,user){
  if(isAccountDisabled(user)||st?.accountActive===false)return {source:'administration'};
  return null;
 }
-async function tahadiAccessMessage(source,st){
+function tahadiStudentGreeting(st,user){
+ const name=String(st?.name||st?.fullName||st?.studentName||user?.name||user?.fullName||'').trim();
+ const gender=String(st?.gender||user?.gender||'').trim().toLowerCase();
+ const female=['female','f','girl','girls','انثى','أنثى','إناث','اناث','بنت','بنات'].includes(gender);
+ const word=female?'عزيزتي':'عزيزي';
+ return name?`${word} ${name}،`:`${word} الطالب،`;
+}
+// يحفظ الكود الصحيح للطالب الموقوف بدون إنشاء جلسة دخول مصرح بها.
+function tahadiKeepBlockedCode(code,st,user){
+ try{
+  const old=getRememberedLogin();
+  if(old?.code&&old.code!==code)return; // لا نستبدل حسابًا آخر محفوظًا على هذا الجهاز.
+  localStorage.setItem(REMEMBERED_LOGIN_KEY,JSON.stringify({
+   code,role:'student',name:st?.name||user?.name||'',savedAt:old?.savedAt||Date.now()
+  }));
+ }catch(error){console.warn('REMEMBER_BLOCKED_CODE',error)}
+}
+async function tahadiAccessMessage(source,st,user){
  let remote={};try{remote=await tahadiReadPath('settings/loginAccessMessages')||{}}catch(error){console.warn('LOGIN_NOTICE_DEFAULTS',error)}
  const config=remote?.[source]||{},def=TAHADI_ACCESS_DEFAULTS[source]||TAHADI_ACCESS_DEFAULTS.administration;
  const override=st?.loginRestriction?.active===true?st.loginRestriction:{};
  return {
-  title:source==='accountant'?def.title:def.title,
+  title:source==='accountant'?'تم إيقاف كودك من قبل الحسابات':'تم تعطيل كودك من قبل الإدارة',
+  greeting:tahadiStudentGreeting(st,user),
   message:typeof override.message==='string'&&override.message.trim()?override.message:typeof config.message==='string'&&config.message.trim()?config.message:def.message,
   phone:typeof override.phone==='string'&&override.phone.trim()?override.phone:typeof config.phone==='string'?config.phone:def.phone,
   showPhone:typeof override.showPhone==='boolean'?override.showPhone:typeof config.showPhone==='boolean'?config.showPhone:def.showPhone,
@@ -3392,7 +3444,7 @@ async function authenticateTahadiCode(code,{remembered=false}={}){
  try{
   const user=await readUser(code);
   if(!user||typeof user!=='object'){
-   if(remembered)clearSavedLogin();
+   // لا نحذف كودًا محفوظًا تلقائيًا حتى لو أصبح غير موجود في القاعدة.
    await tahadiIncorrectCodeNotice();
    return false;
   }
@@ -3403,13 +3455,17 @@ async function authenticateTahadiCode(code,{remembered=false}={}){
     tahadiNotice({title:'بيانات الطالب غير متوفرة',message:'تعذر العثور على الملف المدرسي لهذا الكود، يرجى مراجعة بناية المدرسة.',kind:'missing'});return false;
    }
    const blocked=tahadiAccountStatus(st,user);
-   if(blocked){tahadiNotice(await tahadiAccessMessage(blocked.source,st));return false}
+   if(blocked){
+    tahadiKeepBlockedCode(code,st,user);
+    tahadiNotice(await tahadiAccessMessage(blocked.source,st,user));return false;
+   }
   }
   const check=validateUser(user,code);
   if(!check.valid){
    if(check.reason==='DISABLED'){
     const source=isStudent?'administration':'administration';
-    const notice=await tahadiAccessMessage(source,{});
+    if(isStudent)tahadiKeepBlockedCode(code,{},user);
+    const notice=await tahadiAccessMessage(source,{},user);
     tahadiNotice(notice);return false;
    }
    tahadiNotice({title:'تعذر تسجيل الدخول',message:'الكود أو صلاحية الحساب غير مكتملة. يرجى مراجعة إدارة المدرسة.',kind:'missing'});return false;
