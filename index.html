@@ -1777,6 +1777,15 @@ input{
 .access-boot-spin{width:33px;height:33px;border-radius:100%;margin:15px auto 0;border:4px solid #deebf9;border-top-color:#075fcf;animation:spin .7s linear infinite}
 .access-notice [hidden]{display:none!important}
 .access-notice-phone{direction:ltr;margin-top:8px!important;font-size:13px!important;font-weight:900;color:#078752!important}
+/* أداة نسخ الرقم والسحب التفاعلي تشبه قفل الآيفون؛ مع دعم RTL واللمس والماوس. */
+.tahadi-copy-phone{width:100%;height:42px;margin:9px 0 4px;border:1px solid #cddff0;background:#f5f9ff;border-radius:13px;color:#075fcf;font-size:12px;font-weight:900;cursor:pointer}
+.tahadi-copy-phone span{margin-inline-start:8px;font-size:17px}
+.access-notice-actions #accessNoticeWhatsapp:not([hidden]){position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;min-height:62px;border-radius:999px;background:linear-gradient(125deg,#068d51,#11ae68);padding:0 61px;box-shadow:0 10px 25px rgba(6,137,76,.2);cursor:grab;transition:box-shadow .2s}
+#accessNoticeWhatsapp .tahadi-swipe-label{pointer-events:none;font-size:12px;white-space:nowrap;letter-spacing:.1px}
+#accessNoticeWhatsapp .tahadi-swipe-knob{position:absolute;top:5px;right:5px;width:52px;height:52px;border-radius:50%;background:#fff;color:#0a9858;display:grid;place-items:center;font-size:18px;box-shadow:0 3px 12px #07582b44;transform:translateX(calc(-1 * var(--swipe-distance,0px)));transition:transform .2s;pointer-events:none}
+#accessNoticeWhatsapp.tahadi-dragging .tahadi-swipe-knob{transition:none}
+#accessNoticeWhatsapp.tahadi-swiped{box-shadow:0 0 0 5px #1fb66a29}
+@media(max-width:380px){#accessNoticeWhatsapp .tahadi-swipe-label{font-size:10px}}
 /* ===== ألوان إشعارات الدخول حسب الجهة مع المحافظة على الكود المحفوظ ===== */
 .access-notice.admin{background:radial-gradient(circle at 85% 5%,#dcebff 0%,#f0f6ff 53%,#fff 100%)}
 .access-notice.accountant{background:radial-gradient(circle at 85% 5%,#d5f5df 0%,#f0fff6 53%,#fff 100%)}
@@ -2168,7 +2177,7 @@ input{
 </div>
 <!-- رسالة الإيقاف أو عدم وجود الكود -->
 <div class="access-notice" id="accessNotice" role="alertdialog" aria-modal="true" aria-labelledby="accessNoticeTitle" aria-describedby="accessNoticeText">
-  <div class="access-notice-card" id="accessNoticeCard"><img src="logo.png" alt="شعار المدرسة"><div class="access-icon" aria-hidden="true">!</div><h2 id="accessNoticeTitle">تنبيه بخصوص الحساب</h2><p id="accessNoticeGreeting" class="access-notice-greeting" hidden></p><p id="accessNoticeText"></p><p class="access-notice-phone" id="accessNoticePhone" hidden></p><div class="access-notice-actions"><a id="accessNoticeWhatsapp" href="#" target="_self" hidden>فتح محادثة واتساب</a><button type="button" id="accessNoticeRetry" class="outline" hidden>إعادة التحقق</button><button type="button" id="accessNoticeCorrect" class="outline" hidden>تصحيح الكود</button></div></div>
+  <div class="access-notice-card" id="accessNoticeCard"><img src="logo.png" alt="شعار المدرسة"><div class="access-icon" aria-hidden="true">!</div><h2 id="accessNoticeTitle">تنبيه بخصوص الحساب</h2><p id="accessNoticeGreeting" class="access-notice-greeting" hidden></p><p id="accessNoticeText"></p><p class="access-notice-phone" id="accessNoticePhone" hidden></p><button type="button" id="accessNoticeCopy" class="tahadi-copy-phone" hidden>نسخ الرقم <span aria-hidden="true">⧉</span></button><div class="access-notice-actions"><a id="accessNoticeWhatsapp" href="#" target="_self" hidden aria-label="اسحب لفتح واتساب"><span class="tahadi-swipe-label">اسحب لفتح واتساب</span><span class="tahadi-swipe-knob" aria-hidden="true">❯❯</span></a><button type="button" id="accessNoticeRetry" class="outline" hidden>إعادة التحقق</button><button type="button" id="accessNoticeCorrect" class="outline" hidden>تصحيح الكود</button></div></div>
 </div>
 
 <script>
@@ -3327,6 +3336,38 @@ function tahadiPhone(value){
  else if(p.startsWith('7'))p='964'+p;
  return p.startsWith('964')&&p.length>=12&&p.length<=15?p:'';
 }
+// زر النسخ، مع بديل للمتصفحات التي تمنع Clipboard API.
+document.getElementById('accessNoticeCopy').addEventListener('click',async function(){
+ const num=document.getElementById('accessNoticePhone').textContent.trim();if(!num)return;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(num)}else{
+ const input=document.createElement('textarea');input.value=num;input.style.position='fixed';input.style.opacity='0';document.body.appendChild(input);input.select();if(!document.execCommand('copy'))throw new Error('COPY_FAILED');input.remove();}
+ this.textContent='تم نسخ الرقم ✓';setTimeout(()=>{this.innerHTML='نسخ الرقم <span aria-hidden="true">⧉</span>'},1800);
+ }catch(e){this.textContent='حدد الرقم أعلاه لنسخه';console.warn('COPY_PHONE_ERROR',e)}
+});
+(function setupTahadiSwipe(){
+ const link=document.getElementById('accessNoticeWhatsapp');let start=0,progress=0,drag=false,ignoreClick=false;
+ function width(){return Math.max(1,link.getBoundingClientRect().width-67)}
+ function reset(){drag=false;progress=0;link.classList.remove('tahadi-dragging');link.style.setProperty('--swipe-distance','0px')}
+ function open(){const phone=tahadiPhone(link.dataset.whatsappPhone||'');if(!phone)return;
+  link.classList.add('tahadi-swiped');reset();
+  // لا تُلغِ الجلسة المحفوظة؛ فتح واتساب بعد السحب فقط.
+  const bridge=window.TahadiAndroid||window.Android;
+  if(typeof bridge?.openWhatsApp==='function'){
+   try{bridge.openWhatsApp(phone);return}catch(error){console.warn('WHATSAPP_NATIVE_BRIDGE',error)}
+  }
+  const url='https://wa.me/'+phone;
+  const agent=navigator.userAgent||'';
+  const webview=/Android/i.test(agent)&&(/;\s*wv\)/i.test(agent)||/\bWebView\b/i.test(agent)||/Version\/4\.0.*Chrome/i.test(agent));
+  if(webview){window.location.assign(url);return}
+  window.open(url,'_blank','noopener,noreferrer');
+ }
+ link.addEventListener('pointerdown',e=>{if(link.hidden||e.button!==0)return;drag=true;start=e.clientX;progress=0;link.classList.add('tahadi-dragging');try{link.setPointerCapture(e.pointerId)}catch{};e.preventDefault()});
+ link.addEventListener('pointermove',e=>{if(!drag)return;progress=Math.min(width(),Math.max(0,start-e.clientX));link.style.setProperty('--swipe-distance',progress+'px');e.preventDefault()});
+ link.addEventListener('pointerup',e=>{if(!drag)return;ignoreClick=true;const done=progress>=width()*.78;reset();if(done)open();e.preventDefault()});
+ link.addEventListener('pointercancel',reset);
+ link.addEventListener('click',e=>{if(ignoreClick){ignoreClick=false;e.preventDefault();return}e.preventDefault()});
+ link.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+})();
 function tahadiNotice({title,message,phone,showPhone,kind='admin',retry=false,greeting='',allowCorrection=false}){
  tahadiBoot(false);loginPage.classList.remove('show');splashScreen.classList.remove('show');
  const el=document.getElementById('accessNotice'),card=document.getElementById('accessNoticeCard');
@@ -3338,8 +3379,9 @@ function tahadiNotice({title,message,phone,showPhone,kind='admin',retry=false,gr
  hello.textContent=String(greeting||'');hello.hidden=!hello.textContent.trim();
  document.getElementById('accessNoticeText').textContent=message||'';
  const p=tahadiPhone(phone),visible=showPhone===true&&!!p;
- const numberText=document.getElementById('accessNoticePhone'),wa=document.getElementById('accessNoticeWhatsapp');
- numberText.hidden=!visible;wa.hidden=!visible;
+ const numberText=document.getElementById('accessNoticePhone'),wa=document.getElementById('accessNoticeWhatsapp'),copy=document.getElementById('accessNoticeCopy');
+ numberText.hidden=!visible;wa.hidden=!visible;copy.hidden=!visible;
+ wa.classList.remove('tahadi-dragging','tahadi-swiped');wa.style.removeProperty('--swipe-distance');
  if(visible){
   numberText.textContent=normalizeNumbers(phone);
   wa.dataset.whatsappPhone=p;
@@ -3356,24 +3398,7 @@ function tahadiNotice({title,message,phone,showPhone,kind='admin',retry=false,gr
 
 // يحاول فتح واتساب الأصلي، ويُبقي صفحة الاندكس مع كود الطالب المحفوظ.
 // Android WebView يحتاج WebViewClient لمعالجة wa.me (مرفق مع الملفات).
-document.getElementById('accessNoticeWhatsapp').addEventListener('click',function(event){
- const phone=tahadiPhone(this.dataset.whatsappPhone||'');
- if(!phone){event.preventDefault();return}
- const url='https://wa.me/'+phone;
- const bridge=window.TahadiAndroid||window.Android;
- const agent=navigator.userAgent||'';
- const inAndroidWebView=/Android/i.test(agent)&&(/;\s*wv\)/i.test(agent)||/\bWebView\b/i.test(agent)||/Version\/4\.0.*Chrome/i.test(agent));
- if(typeof bridge?.openWhatsApp==='function'){
-  event.preventDefault();
-  try{bridge.openWhatsApp(phone);return}catch(error){console.warn('WHATSAPP_NATIVE_BRIDGE',error)}
- }
- if(inAndroidWebView){
-  // روابط HTTPS لا تؤدي إلى ERR_UNKNOWN_URL_SCHEME؛ يتم اعتراضها في التطبيق الأصلي.
-  event.preventDefault();window.location.assign(url);return;
- }
- // متصفحات الهواتف تستخدم رابط wa.me لتوجيه المستخدم إلى التطبيق المثبت.
- this.href=url;this.target='_blank';this.rel='noopener noreferrer';
-});
+
 
 // رسالة الكود غير الصحيح تستمد بياناتها من إعدادات الإدارة بالقاعدة نفسها.
 async function tahadiIncorrectCodeNotice(){
@@ -3395,15 +3420,15 @@ async function tahadiReadPath(path){
  if(!response.ok)throw Error('FIREBASE_READ_FAILED');return response.json();
 }
 function tahadiAccountStatus(st,user){
+ // تتقدم قرارات الإيقاف الصريحة على الموافقات، ولا تعتمد على حقول مشتقة قديمة.
  if(st?.loginRestriction?.active===true)return {source:st.loginRestriction.source==='accountant'?'accountant':'administration',override:st.loginRestriction};
- if(st?.hidden===true||user?.hidden===true)return {source:'administration'};
- // فحص مدة تفعيل الحسابات مع موافقة الإدارة، لا نعتمد فقط على users.active.
+ if(st?.hidden===true||user?.hidden===true||st?.behaviorBlocked===true||user?.behaviorBlocked===true)return {source:'administration'};
+ if(st?.adminApproved!==true)return {source:'administration'};
  const accountingOn=st?.accountantApproved===true&&(
    st.accountantPermanent===true||!Number(st.accountantApprovedUntil||0)||Date.now()<Number(st.accountantApprovedUntil)
  );
  if(!accountingOn)return {source:'accountant'};
- if(st?.adminApproved!==true)return {source:'administration'};
- if(isAccountDisabled(user)||st?.accountActive===false)return {source:'administration'};
+ // user.active و student.accountActive نتائج محسوبة قد تتأخر بعد إعادة التفعيل.
  return null;
 }
 function tahadiStudentGreeting(st,user){
@@ -3460,7 +3485,7 @@ async function authenticateTahadiCode(code,{remembered=false}={}){
     tahadiNotice(await tahadiAccessMessage(blocked.source,st,user));return false;
    }
   }
-  const check=validateUser(user,code);
+  const check=validateUser(isStudent?{...user,active:true}:user,code);
   if(!check.valid){
    if(check.reason==='DISABLED'){
     const source=isStudent?'administration':'administration';
