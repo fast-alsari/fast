@@ -2415,8 +2415,10 @@ async function syncAccountingExpiry(){
                 ] =
                     "monthly_expired";
 
-                student.accountantApproved =
-                    false;
+                update[`${code}/accountActive`] = false;
+                update[`${code}/accountStatusUpdatedAt`] = now;
+                student.accountActive = false;
+                student.accountantApproved = false;
 
                 changed++;
 
@@ -2433,6 +2435,12 @@ async function syncAccountingExpiry(){
             "students",
             update
         );
+        const affected={};
+        Object.keys(update).filter(k=>k.endsWith('/accountActive')&&update[k]===false).forEach(k=>{
+            const code=k.slice(0,-'/accountActive'.length);
+            affected[`${code}/active`]=false;
+        });
+        if(Object.keys(affected).length)await dbPatch('users',affected);
 
     }
 
@@ -4256,6 +4264,19 @@ async () => {
         ].accountantApprovedUntil =
             approvedUntil;
 
+
+        // إعادة حساب النتيجة النهائية فوراً، دون تغيير موافقة الإدارة المستقلة.
+        const record=students[code];
+        const derivedActive=record.adminApproved===true &&
+            record.loginRestriction?.active!==true &&
+            record.hidden!==true && record.behaviorBlocked!==true &&
+            isAccountantActive(record);
+        await dbPatch('',{
+            [`students/${code}/accountActive`]:derivedActive,
+            [`students/${code}/accountStatusUpdatedAt`]:now,
+            [`users/${code}/active`]:derivedActive
+        });
+        record.accountActive=derivedActive;
 
         payments[
             code
