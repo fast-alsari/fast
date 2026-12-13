@@ -500,6 +500,32 @@
 .account-notice-footer-name{display:block;margin-top:3px;font-size:15px;color:#4e3b22;overflow-wrap:anywhere}
 @media(max-width:680px){.account-notice-fields{grid-template-columns:1fr}.account-notice-modal-main{padding:12px}.account-notice-actions{flex-direction:column;align-items:stretch}.account-notice-actions .btn,.account-notice-actions button{width:100%}.account-notice-modal-header{padding:13px}.account-notice-status{min-width:0}}
 
+
+/* ===== إضافة مستقلة: قوائم هواتف الطلاب والنقل ===== */
+.contact-roster-btn{color:#fff;background:linear-gradient(125deg,#087b87,#075fcf);border:1px solid #087b87}
+.contact-roster-modal{width:min(980px,100%)!important;max-height:94dvh;display:flex;flex-direction:column;padding:0!important;overflow:hidden!important}
+.contact-roster-header{padding:16px 18px;background:#edf8ff;border-bottom:1px solid #d7e8f7}
+.contact-roster-header h3{color:#075fcf;font-size:16px}
+.contact-roster-body{padding:16px 18px;overflow:auto}
+.contact-roster-tools{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.contact-roster-options{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px;margin-top:12px;border:1px solid #d8e5f4;border-radius:10px;background:#f8fbff;font-size:10px;font-weight:900}
+.contact-roster-footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 18px;border-top:1px solid #d7e8f7;background:#fff}
+.contact-roster-footer>span{flex:1;min-width:200px;font-size:10px;color:#475467;font-weight:800}
+.contact-roster-a4{width:794px;height:1123px;padding:40px 39px 33px;background:#fff;color:#172033;direction:rtl;font-family:Tahoma,Arial,sans-serif;position:relative;overflow:hidden}
+.contact-roster-a4 header{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:3px solid #075fcf}
+.contact-roster-a4 header img{height:58px;width:58px;object-fit:contain}
+.contact-roster-a4 header h2{font-size:19px;color:#075fcf}
+.contact-roster-a4 header p{font-size:10px;color:#475467;margin-top:5px;font-weight:800}
+.contact-roster-a4 .contact-roster-meta{display:flex;justify-content:space-between;margin:13px 0;font-size:11px;font-weight:900}
+.contact-roster-a4 table{table-layout:fixed;width:100%;min-width:0;border-collapse:collapse}
+.contact-roster-a4 th,.contact-roster-a4 td{border:1px solid #b8c6d8;text-align:center;vertical-align:middle;padding:6px 5px;overflow-wrap:anywhere}
+.contact-roster-a4 th{height:38px;background:#075fcf;color:white;font-size:10px}
+.contact-roster-a4 td{height:43px;font-size:10px;font-weight:800;line-height:1.45}
+.contact-roster-a4 td:nth-child(2){text-align:right;font-size:11px}
+.contact-roster-a4 .contact-roster-pagefoot{position:absolute;bottom:22px;right:39px;left:39px;display:flex;justify-content:space-between;padding-top:9px;border-top:1px solid #d1dce8;color:#667085;font-size:9px;font-weight:800}
+.contact-roster-pdf-host{position:fixed;top:0;left:-12000px;width:794px;z-index:-99999;pointer-events:none}
+@media(max-width:680px){.contact-roster-footer .btn{flex:1}.contact-roster-footer>span{flex-basis:100%}}
+
 </style>
 </head>
 <body>
@@ -564,7 +590,7 @@
 <div class="quick-pages"><a class="quick-page" href="chat.html">الدردشات</a><a class="quick-page" href="notify.html">التبليغات</a><a class="quick-page" href="cards.html">الكرتات</a><a class="quick-page" href="gradeboard.html">بورد الدرجات</a><a class="quick-page" href="logs.html">السجلات</a></div>
 <div class="stats"><div class="stat"><span>عدد الصفوف</span><strong id="totalClasses">0</strong></div><div class="stat"><span>إجمالي الطلاب</span><strong id="totalStudents">0</strong></div><div class="stat"><span>الطلاب الذكور</span><strong id="totalMaleStudents">0</strong></div><div class="stat"><span>الطلاب الإناث</span><strong id="totalFemaleStudents">0</strong></div><div class="stat"><span>طلاب الابتدائية</span><strong id="totalPrimaryStudents">0</strong></div><div class="stat"><span>ابتدائية - ذكور</span><strong id="totalPrimaryMaleStudents">0</strong></div><div class="stat"><span>ابتدائية - إناث</span><strong id="totalPrimaryFemaleStudents">0</strong></div><div class="stat"><span>تم القبول</span><strong id="totalAccepted">0</strong></div><div class="stat"><span>عدد الأساتذة</span><strong id="totalTeachers">0</strong></div><div class="stat"><span>المخالفات السلوكية</span><strong id="totalViolations">0</strong></div></div>
 
-<section class="panel"><div class="panel-head"><div><h3>الصفوف</h3><p>صفوف البنين تظهر يميناً والبنات يساراً، والصفوف المختلطة تظهر بقسم مستقل. لكل صف تحدد ابتدائية أو ثانوية وجنس الصف.</p></div><div class="bulk-subjects-toolbar"><button type="button" class="btn btn-v" onclick="openBulkSubjectsModal()">إنشاء مواد</button><button class="btn btn-v" type="button" onclick="openAdminEvaluationModal()">سحب التقييم</button><button type="button" class="btn roster-open-btn" onclick="openRosterExportModal()">سحب قوائم</button><button type="button" class="btn account-notice-blue-btn" onclick="openAccountNoticeModal()">ورقة الحسابات A4</button><button class="btn btn-p" onclick="openClassModal()">إنشاء صف</button></div></div><div class="panel-body"><div id="classesGrid" class="classes"></div></div></section>
+<section class="panel"><div class="panel-head"><div><h3>الصفوف</h3><p>صفوف البنين تظهر يميناً والبنات يساراً، والصفوف المختلطة تظهر بقسم مستقل. لكل صف تحدد ابتدائية أو ثانوية وجنس الصف.</p></div><div class="bulk-subjects-toolbar"><button type="button" class="btn btn-v" onclick="openBulkSubjectsModal()">إنشاء مواد</button><button class="btn btn-v" type="button" onclick="openAdminEvaluationModal()">سحب التقييم</button><button type="button" class="btn roster-open-btn" onclick="openRosterExportModal()">سحب قوائم</button><button type="button" class="btn contact-roster-btn" onclick="openContactRosterModal()">قوائم أرقام الطلاب والنقل</button><button type="button" class="btn account-notice-blue-btn" onclick="openAccountNoticeModal()">ورقة الحسابات A4</button><button class="btn btn-p" onclick="openClassModal()">إنشاء صف</button></div></div><div class="panel-body"><div id="classesGrid" class="classes"></div></div></section>
 
 <nav class="tabs"><button class="tab active" data-target="studentsSection">الطلاب</button><button class="tab" data-target="addStudentSection">إضافة طالب</button><button class="tab" data-target="teachersSection">الأساتذة</button><button class="tab" data-target="addTeacherSection">إضافة أستاذ</button><button class="tab" data-target="staffSection">الحسابات والمشرفون</button><button class="tab" data-target="addStaffSection">إنشاء حساب إداري</button><button class="tab" data-target="directorsSection">إدارة المديرين</button><button class="tab" data-target="violationsSection">المخالفات السلوكية</button><button class="tab" data-target="objectionsSection">اعتراضات الدرجات</button></nav>
 
@@ -2726,6 +2752,21 @@ window.addEventListener('load',()=>{loadStudentLoginPolicies()});
 </div>
 <div class="roster-pdf-host" id="rosterPdfHost" aria-hidden="true"></div>
 
+<!-- نافذة مستقلة لقوائم أرقام الطلاب وأولياء الأمور وخط النقل -->
+<div id="contactRosterModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="contactRosterTitle">
+ <div class="modal-card contact-roster-modal">
+  <div class="contact-roster-header"><div class="modal-head"><div><h3 id="contactRosterTitle">قوائم أرقام الطلاب وخطوط النقل</h3><p>اختر الصفوف المطلوبة؛ تُرتّب أسماء الطلاب أبجديًا وتُعرض أرقام الهواتف كما هي محفوظة.</p></div><button class="close" type="button" onclick="closeModal('contactRosterModal')">×</button></div></div>
+  <div class="contact-roster-body">
+   <div class="contact-roster-tools"><button class="btn btn-soft" type="button" onclick="contactRosterSelectAll(true)">تحديد جميع الصفوف</button><button class="btn btn-soft" type="button" onclick="contactRosterSelectAll(false)">إلغاء التحديد</button></div>
+   <div id="contactRosterClasses"></div>
+   <div class="contact-roster-options"><label><input id="contactRosterSeparate" type="checkbox" checked onchange="contactRosterUpdateSummary()"> قائمة منفصلة لكل صف داخل الملف</label><span id="contactRosterSummary" role="status">حدد الصفوف المطلوبة</span></div>
+  </div>
+  <div class="contact-roster-footer"><span id="contactRosterStatus" role="status">التصدير للقراءة فقط، دون تعديل بيانات الطلاب.</span><button type="button" class="btn btn-soft" onclick="closeModal('contactRosterModal')">إغلاق</button><button id="contactRosterExcelBtn" class="btn btn-g" type="button" onclick="downloadContactRosterExcel()">تحميل Excel</button><button id="contactRosterPdfBtn" class="btn btn-p" type="button" onclick="downloadContactRosterPDF()">تحميل PDF A4</button></div>
+ </div>
+</div>
+<div id="contactRosterPdfHost" class="contact-roster-pdf-host" aria-hidden="true"></div>
+
+
 
 <script>
 /* ===== قوائم الأسماء المجمّعة - قراءة Firebase فقط، بدون تعديل أي سجل ===== */
@@ -3081,5 +3122,120 @@ async function downloadAccountNoticesPDF(){
 
 </script>
 
+<script>
+
+/* ===== قوائم أرقام الطلاب وخطوط النقل: تصدير مستقل دون أي كتابة للقاعدة ===== */
+let contactRosterBusy=false;
+function openContactRosterModal(){
+ if(contactRosterBusy)return;
+ const groups=[
+  ['ابتدائية - البنين','male',c=>classStageValue(c)==='primary'&&normalizeGender(c)==='male'],
+  ['ابتدائية - البنات','female',c=>classStageValue(c)==='primary'&&normalizeGender(c)==='female'],
+  ['ابتدائية - المختلط','mixed',c=>classStageValue(c)==='primary'&&normalizeGender(c)==='mixed'],
+  ['ثانوية - البنين','male',c=>classStageValue(c)!=='primary'&&normalizeGender(c)==='male'],
+  ['ثانوية - البنات','female',c=>classStageValue(c)!=='primary'&&normalizeGender(c)==='female'],
+  ['ثانوية - المختلط','mixed',c=>classStageValue(c)!=='primary'&&normalizeGender(c)==='mixed']
+ ];
+ const classes=rosterClassRows();
+ document.getElementById('contactRosterClasses').innerHTML=groups.map(([title,color,test])=>{
+  const rows=classes.filter(test);if(!rows.length)return '';
+  return `<section class="roster-group"><div class="roster-group-head ${color}"><span>${esc(title)}</span><small>${rows.length} صفوف</small></div><div class="roster-group-body">${rows.map(c=>`<label class="roster-choice"><input class="contact-roster-check" type="checkbox" value="${esc(c.id)}" onchange="contactRosterUpdateSummary()"><span><strong>${esc(c.name||'بدون اسم')}</strong><small>${esc(classPlaceLabel(c))} · ${rosterStudentsForClass(DATA.students,c.id).length} طالب/ة</small></span></label>`).join('')}</div></section>`;
+ }).join('')||'<p class="empty">لا توجد صفوف محفوظة</p>';
+ document.getElementById('contactRosterSeparate').checked=true;
+ document.getElementById('contactRosterStatus').textContent='اختر الصفوف، ثم حمل PDF أو Excel.';
+ contactRosterUpdateSummary();openModal('contactRosterModal');
+}
+function contactRosterSelectedIds(){return [...document.querySelectorAll('#contactRosterClasses .contact-roster-check:checked')].map(el=>el.value);}
+function contactRosterSelectAll(checked){document.querySelectorAll('#contactRosterClasses .contact-roster-check').forEach(el=>el.checked=checked);contactRosterUpdateSummary();}
+function contactRosterUpdateSummary(){
+ const ids=contactRosterSelectedIds();
+ const count=ids.reduce((sum,id)=>sum+rosterStudentsForClass(DATA.students,id).length,0);
+ document.getElementById('contactRosterSummary').textContent=`${ids.length} صفوف محددة · ${count} طالب/ة · ${document.getElementById('contactRosterSeparate').checked?'قائمة لكل صف':'قائمة واحدة مدمجة'}`;
+}
+function contactRosterPhone(value){return String(value??'').trim()||'غير مسجل';}
+async function contactRosterRead(){
+ const ids=contactRosterSelectedIds();if(!ids.length)throw new Error('حدد صفًا واحدًا على الأقل.');
+ if(!navigator.onLine)throw new Error('يجب الاتصال بالإنترنت للتحقق من أحدث أرقام الطلاب.');
+ const [students,classes]=await Promise.all([dbGetFresh(PATH.students),dbGetFresh(PATH.classes)]);
+ if(!students||typeof students!=='object'||!classes||typeof classes!=='object')throw new Error('تعذر جلب بيانات الطلاب أو الصفوف من القاعدة.');
+ return ids.map(id=>{
+  const c=classes[id];if(!c||typeof c!=='object')throw new Error('الصف المحدد لم يعد موجودًا، أعد فتح القائمة.');
+  const name=String(c.name||'صف بدون اسم');
+  const rows=rosterStudentsForClass(students,id).map(st=>({
+   name:String(st.name||'الاسم غير مسجل').trim(),studentPhone:contactRosterPhone(st.studentPhone),guardianPhone:contactRosterPhone(st.guardianPhone),lineNumber:contactRosterPhone(st.lineNumber??st.transportLine),className:name,code:st.code
+  }));
+  return {id,name,rows};
+ });
+}
+function contactRosterGroups(groups,separate){
+ if(separate)return groups;
+ const combined=groups.flatMap(g=>g.rows).sort((a,b)=>rosterCollator.compare(a.name,b.name)||String(a.code).localeCompare(String(b.code)));
+ return [{name:groups.length===1?groups[0].name:'الصفوف المختارة',rows:combined,mixed:groups.length>1}];
+}
+function contactRosterPageHTML(group,rows,page,total,start,count){
+ return `<section class="contact-roster-a4"><header><img src="logo.png" alt="شعار المدرسة" onerror="this.style.visibility='hidden'"><div><h2>ثانوية التحدي الأهلية المختلطة</h2><p>قسم الحوكمة | قوائم أرقام الطلاب وخطوط النقل</p></div></header><div class="contact-roster-meta"><span>الصف: ${esc(group.name)}</span><span>عدد الطلاب: ${count}</span></div><table><colgroup><col style="width:6%"><col style="width:34%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>ت</th><th>اسم الطالب${group.mixed?' / الصف':''}</th><th>رقم الطالب</th><th>رقم ولي الأمر</th><th>رقم خط النقل</th></tr></thead><tbody>${rows.length?rows.map((st,i)=>`<tr><td>${start+i+1}</td><td>${esc(st.name)}${group.mixed?`<div style="color:#667085;font-size:8px;margin-top:3px">${esc(st.className)}</div>`:''}</td><td dir="ltr">${esc(st.studentPhone)}</td><td dir="ltr">${esc(st.guardianPhone)}</td><td dir="ltr">${esc(st.lineNumber)}</td></tr>`).join(''):`<tr><td colspan="5">لا يوجد طلاب في هذا الصف</td></tr>`}</tbody></table><footer class="contact-roster-pagefoot"><span>إدارة ثانوية التحدي الأهلية المختلطة</span><span>الصفحة ${page} من ${total}</span></footer></section>`;
+}
+function contactRosterSetBusy(busy,status){
+ contactRosterBusy=busy;
+ for(const id of ['contactRosterExcelBtn','contactRosterPdfBtn'])document.getElementById(id).disabled=busy;
+ if(status)document.getElementById('contactRosterStatus').textContent=status;
+}
+async function downloadContactRosterPDF(){
+ if(contactRosterBusy)return;
+ if(typeof html2canvas!=='function'||!window.jspdf?.jsPDF){document.getElementById('contactRosterStatus').textContent='مكتبات PDF غير متاحة، تحقق من الإنترنت.';return;}
+ contactRosterSetBusy(true,'جاري قراءة البيانات الحالية...');
+ const host=document.getElementById('contactRosterPdfHost');
+ try{
+  const raw=await contactRosterRead(),separate=document.getElementById('contactRosterSeparate').checked;
+  const groups=contactRosterGroups(raw,separate),pages=[];
+  const perPage=20;
+  for(const group of groups){
+   const count=Math.max(1,Math.ceil(group.rows.length/perPage));
+   for(let i=0;i<count;i++)pages.push({group,rows:group.rows.slice(i*perPage,(i+1)*perPage),start:i*perPage,localPage:i+1,localTotal:count});
+  }
+  if(document.fonts?.ready)await document.fonts.ready;
+  const pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+  for(let i=0;i<pages.length;i++){
+   const p=pages[i];host.innerHTML=contactRosterPageHTML(p.group,p.rows,p.localPage,p.localTotal,p.start,p.group.rows.length);
+   const page=host.firstElementChild;
+   await waitImages(page);await waitPaint();
+   const tableBottom=page.querySelector('table').getBoundingClientRect().bottom;
+   const footTop=page.querySelector('.contact-roster-pagefoot').getBoundingClientRect().top;
+   if(tableBottom>=footTop-10)throw new Error('الجدول تجاوز مساحة ورقة A4؛ لم يتم إنشاء ملف ناقص.');
+   const canvas=await html2canvas(page,{scale:1.6,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',logging:false,width:794,height:1123,windowWidth:794,windowHeight:1123,scrollX:0,scrollY:0});
+   if(i)pdf.addPage('a4','portrait');
+   pdf.addImage(canvas.toDataURL('image/jpeg',.94),'JPEG',0,0,210,297,undefined,'FAST');
+   canvas.width=0;canvas.height=0;
+   contactRosterSetBusy(true,`تم تجهيز ${i+1} من ${pages.length} صفحة...`);
+  }
+  const blob=new Blob([pdf.output('arraybuffer')],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=`قوائم أرقام الطلاب والنقل - ${rosterSafeFilename(groups.length===1?groups[0].name:'الصفوف المحددة')}.pdf`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  contactRosterSetBusy(true,`تم إعداد ملف PDF: ${pages.length} صفحة، ${raw.reduce((n,g)=>n+g.rows.length,0)} طالب/ة.`);
+ }catch(error){console.error('CONTACT_ROSTER_PDF',error);document.getElementById('contactRosterStatus').textContent=error?.message||'حدث خطأ عند إنشاء PDF.';}
+ finally{host.innerHTML='';contactRosterSetBusy(false);}
+}
+async function downloadContactRosterExcel(){
+ if(contactRosterBusy)return;
+ if(typeof XLSX==='undefined'){document.getElementById('contactRosterStatus').textContent='مكتبة Excel غير متاحة، تحقق من الإنترنت.';return;}
+ contactRosterSetBusy(true,'جاري قراءة أحدث أرقام الطلاب...');
+ try{
+  const raw=await contactRosterRead(),groups=contactRosterGroups(raw,document.getElementById('contactRosterSeparate').checked);
+  const book=XLSX.utils.book_new(),used=new Set();
+  for(const [i,g] of groups.entries()){
+   const rows=g.rows.map((st,j)=>({'ت':j+1,'اسم الطالب':st.name,'الصف':st.className,'رقم الطالب':st.studentPhone==='غير مسجل'?'':st.studentPhone,'رقم ولي الأمر':st.guardianPhone==='غير مسجل'?'':st.guardianPhone,'رقم خط النقل':st.lineNumber==='غير مسجل'?'':st.lineNumber}));
+   const ws=XLSX.utils.json_to_sheet(rows,{header:['ت','اسم الطالب','الصف','رقم الطالب','رقم ولي الأمر','رقم خط النقل']});
+   ws['!cols']=[{wch:7},{wch:37},{wch:24},{wch:20},{wch:20},{wch:20}];
+   const base=String(g.name).replace(/[\\/?*\[\]:]/g,'-').slice(0,27)||'قائمة';let sheet=base,n=2;
+   while(used.has(sheet))sheet=`${base.slice(0,25)} ${n++}`;
+   used.add(sheet);XLSX.utils.book_append_sheet(book,ws,sheet);
+  }
+  XLSX.writeFile(book,`قوائم أرقام الطلاب والنقل - ${rosterSafeFilename(groups.length===1?groups[0].name:'الصفوف المحددة')}.xlsx`);
+  document.getElementById('contactRosterStatus').textContent=`تم إعداد Excel: ${raw.reduce((n,g)=>n+g.rows.length,0)} طالب/ة.`;
+ }catch(error){console.error('CONTACT_ROSTER_EXCEL',error);document.getElementById('contactRosterStatus').textContent=error?.message||'حدث خطأ عند تجهيز Excel.';}
+ finally{contactRosterSetBusy(false);}
+}
+
+</script>
 </body>
 </html>
