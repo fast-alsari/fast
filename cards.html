@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dom-to-image-more@3.6.0/dist/dom-to-image-more.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -137,7 +136,11 @@ html,body,button,input,select,.a4-page,.a4-page *{font-family:"Simplified Arabic
 .a4-page .page-inner{transform-origin:top right!important;flex:0 0 auto!important}
 .a4-page .grades-wrap{flex:1 0 auto}
 @media(max-width:680px){.card-action-toolbar,.card-export-actions{flex-direction:column;align-items:stretch}.card-action-toolbar .btn,.card-export-actions .btn{width:100%}}
-/* ===== V26: identical card layout in preview, print and PDF ===== */
+/* PDF native DOM capture converts QR canvas to an IMG in its clone. */
+/* The source contains only a QR canvas (fillQR removes library fallback IMG), */
+/* so this declaration never changes the visible preview or print. */
+.a4-page .sheet-qr img{display:block!important;width:104px!important;height:104px!important;max-width:104px!important;max-height:104px!important;object-fit:contain!important;flex:0 0 104px!important}
+/* ===== V27: identical RTL card layout in preview, print and PDF ===== */
 .a4-page,.a4-page *{font-family:"Cairo","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif!important}
 .a4-page{font-synthesis:weight;direction:rtl;text-rendering:optimizeLegibility;background:linear-gradient(180deg,#ffffff,#f9fbff)!important}
 .a4-page .student-meta-grid{grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin-top:7px!important}
@@ -579,28 +582,49 @@ function renderCardExportPage(model,index){
  fillQR(host);fitCardContents(host,[model.layoutScale]);
  return host.querySelector(".a4-page");
 }
+/*
+ * Export pixels as painted by the browser (SVG foreignObject/DOM-to-image),
+ * not by html2canvas's independent text layout engine. This preserves
+ * Arabic ligatures, bidi ordering, rotated table headings and the QR canvas.
+ * The underlying .a4-page HTML + locked contentScale are exactly the ones
+ * used for on-screen preview and print.
+ */
 async function buildCardPDF(){
  if(!PREVIEW_MODELS.length)throw new Error("PREVIEW_REQUIRED");
- if(!window.jspdf?.jsPDF||typeof html2canvas!=="function")throw new Error("PDF_LIBRARY_UNAVAILABLE");
+ if(!window.jspdf?.jsPDF||typeof window.domtoimage?.toCanvas!=="function")throw new Error("PDF_CAPTURE_LIBRARY_UNAVAILABLE");
  await ensureArabicFonts();
  const pdf=new window.jspdf.jsPDF({orientation:"portrait",unit:"mm",format:"a4",compress:true});
- for(let i=0;i<PREVIEW_MODELS.length;i++){
-  const page=renderCardExportPage(PREVIEW_MODELS[i],i);
-  await waitImages(page);
-  await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
-  // Create each page only when PDF is requested; keep a single canvas in memory.
-  const canvas=await html2canvas(page,{
-   scale:2.2,useCORS:true,allowTaint:false,backgroundColor:"#ffffff",
-   width:A4_BASE_W,height:A4_BASE_H,windowWidth:A4_BASE_W,windowHeight:A4_BASE_H,
-   scrollX:0,scrollY:0,logging:false,imageTimeout:12000
-  });
-  if(i)pdf.addPage("a4","portrait");
-  pdf.addImage(canvas.toDataURL("image/jpeg",.97),"JPEG",0,0,210,297,undefined,"FAST");
-  canvas.width=1;canvas.height=1;
-  $("pdfHost").innerHTML="";
-  if(i%5===4)await new Promise(done=>setTimeout(done,0));
- }
- return pdf;
+ const host=$("pdfHost");
+ try{
+  for(let i=0;i<PREVIEW_MODELS.length;i++){
+   const page=renderCardExportPage(PREVIEW_MODELS[i],i);
+   await waitImages(page);
+   await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+   // Browser-native painting, no reversing Arabic strings and no reconstructed text.
+   // Scale=2 retains sharp letters/QR while limiting WebView memory use.
+   const canvas=await window.domtoimage.toCanvas(page,{
+    bgcolor:"#ffffff",scale:2,
+    width:A4_BASE_W,height:A4_BASE_H,
+    cacheBust:false
+   });
+   if(!canvas||canvas.width<A4_BASE_W||canvas.height<A4_BASE_H)throw new Error("PDF_CAPTURE_INVALID");
+   // Test for a genuinely painted image instead of saving blank pages when
+   // foreignObject rasterization is blocked by an old mobile WebView.
+   const ctx=canvas.getContext("2d",{willReadFrequently:true});
+   if(ctx){
+    const px=ctx.getImageData(Math.round(canvas.width*.006),Math.round(canvas.height*.04),1,1).data;
+    if(px[3]===0)throw new Error("PDF_CAPTURE_EMPTY");
+   }
+   const imageData=canvas.toDataURL("image/jpeg",.98);
+   if(!imageData.startsWith("data:image/jpeg;base64,"))throw new Error("PDF_IMAGE_INVALID");
+   if(i)pdf.addPage("a4","portrait");
+   pdf.addImage(imageData,"JPEG",0,0,210,297,undefined,"FAST");
+   canvas.width=1;canvas.height=1;
+   host.innerHTML="";
+   if(i%4===3)await new Promise(done=>setTimeout(done,0));
+  }
+  return pdf;
+ }finally{host.innerHTML=""}
 }
 async function downloadPDF(){
  if(!PREVIEW_MODELS.length||$("exportActions").classList.contains("hidden"))return toast("اضغط معاينة أولاً");
@@ -610,7 +634,10 @@ async function downloadPDF(){
   const fileName=PREVIEW_MODELS.length===1?`كرت_${String(PREVIEW_MODELS[0].student?.name||PREVIEW_MODELS[0].student?.code||"الطالب").replace(/[\/:*?"<>|]/g,"_")}_${YEAR}.pdf`:`نتائج_الطلبة_A4_${YEAR}.pdf`;
   pdf.save(fileName);
   toast(`تم تجهيز ${PREVIEW_MODELS.length} ورقة A4`)
- }catch(e){console.error(e);toast("تعذر إنشاء PDF، حاول مرة أخرى")}
+  }catch(e){
+  console.error("Arabic-safe PDF export failed:",e);
+  toast("تعذر إنشاء PDF مطابق للمعاينة في هذا المتصفح. استخدم طباعة A4 ثم حفظ PDF.");
+ }
  finally{$("pdfHost").innerHTML="";btn.disabled=false;printBtn.disabled=false;btn.textContent="تحميل PDF"}
 }
 async function printCards(){
