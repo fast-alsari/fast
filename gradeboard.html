@@ -231,6 +231,10 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
 #specialInputs{border-top:1px solid #dde7f2;margin-bottom:16px}
 #specialSubmit,#specialBtn{font-size:12px}
 .specialPaper .board-a4-table th.subgrade{white-space:normal;overflow-wrap:anywhere;line-height:1.25;padding:3px 1px}
+.sheet.specialPaper .board-a4-foot{direction:rtl;gap:20px;padding-top:5px;font-size:14px;line-height:1.35}
+.specialPaper .specialDirector{max-width:65%;text-align:center;overflow-wrap:anywhere;min-width:155px}
+.specialPaper .specialDirector strong{display:block;font-size:13px;color:#344054}
+.specialPaper .specialDirector bdi{display:block;font-size:16px;font-weight:700}
 .specialPaper .board-a4-title h3{overflow-wrap:anywhere}
 @media(max-width:520px){#specialPanel form>.specialRow{grid-template-columns:1fr}#specialSubmit{width:100%}}
 </style>
@@ -282,6 +286,8 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
    <div class="specialRow">
     <label>اسم الصف على الورقة<input id="specialTitle" required maxlength="90" placeholder="مثلاً الثاني المتوسط"></label>
     <label>العام الدراسي<input id="specialYear" maxlength="24"></label>
+    <label>الصفة<select id="specialRole"><option>مدير المدرسة</option><option>مديرة المدرسة</option></select></label>
+    <label>اسم المدير أو المديرة<input type="text" id="specialDirector" maxlength="85" placeholder="اكتب الاسم هنا"></label>
     <label>عدد الأعمدة لكل مادة<select id="specialCount" onchange="updateSpecialColumns()"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
     <label>توزيع الورقة<select id="specialSize"><option value="wide">كل المواد بعرض الورقة</option><option value="large">خط أكبر وتقسيم المواد عند الحاجة</option></select></label>
    </div>
@@ -1560,17 +1566,17 @@ function specialHTML({group,part,start,offset,opts},i,total){
   return `<tr><td>${start+r+1}</td><td class="a4-name">${esc(student.name)}</td>${cells}</tr>`
  }).join("");
  return `<section class="board-a4 sheet specialPaper" style="--num:${Math.min(19,(width-1.8)/1.72,470/group.length)}px;--label:${Math.min(14,width/2.25)}px;--name:${Math.min(16,400/group.length)}px">
- <div class="board-a4-head"><img src="logo.png" alt=""><div class="board-a4-title"><h2>مدرسة التحدي الأهلية المختلطة</h2><h3>${esc(opts.title)}</h3></div><div class="board-a4-meta">${esc(opts.year)}<br>صفحة ${i+1} من ${total}</div></div>
+ <div class="board-a4-head"><img src="logo.png" alt=""><div class="board-a4-title"><h2>مدرسة التحدي الأهلية المختلطة</h2><h3>${esc(opts.title)}</h3></div><div class="board-a4-meta">${esc(opts.year)}</div></div>
  <table class="board-a4-table"><colgroup><col style="width:31px"><col style="width:205px">${"<col>".repeat(cols)}</colgroup>
  <thead><tr><th rowspan="2">ت</th><th class="a4-name" rowspan="2">اسم الطالب</th>${headings}</tr><tr>${labels}</tr></thead><tbody>${body}</tbody></table>
- <div class="board-a4-foot"><span>قسم الحوكمة</span><span>من ${start+1} إلى ${start+group.length}</span></div></section>`
+ <div class="board-a4-foot"><span>من تسلسل ${start+1} إلى تسلسل ${start+group.length}</span><span class="specialDirector">${opts.director?`<strong>${esc(opts.role)}</strong><bdi>${esc(opts.director)}</bdi>`:""}</span></div></section>`
 }
 async function downloadSpecial(event){
  event.preventDefault();
  if(specialBusy)return;
  const groups=selectedGroups(),roster=specialRoster(groups);
  if(!roster.list.length)return toast("حدّد صفاً أو قاعة فيها أسماء.","warn");
- const opts={title:$("specialTitle").value.trim(),year:$("specialYear").value.trim(),large:$("specialSize").value==="large",
+ const opts={title:$("specialTitle").value.trim(),year:$("specialYear").value.trim(),director:$("specialDirector").value.trim(),role:$("specialRole").value,large:$("specialSize").value==="large",
  columns:[...$("specialInputs").children].filter(r=>!r.hidden).map(r=>({label:r.querySelector("input").value.trim(),field:r.querySelector("select").value}))};
  if(!opts.title||!opts.columns.length||opts.columns.some(x=>!x.label))return toast("اكتب اسم الصف وكل عناوين الأعمدة.","warn");
  const needsGrades=opts.columns.some(col=>col.field);
