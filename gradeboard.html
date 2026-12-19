@@ -152,6 +152,30 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
 @media(max-width:390px){
  .board-toolbar{grid-template-columns:1fr}.brand h1{max-width:180px}
 }
+
+.periods{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;padding:6px;border-radius:15px;background:#edf3fb}
+.periods button{flex:1 0 106px;border:0;border-radius:10px;background:transparent;color:#30476a;font:bold 14px Tahoma,Arial;min-height:44px;cursor:pointer}
+.periods button:hover{background:#fff}
+.periods button[aria-pressed=true]{background:#075fcf;color:white;box-shadow:0 3px 8px #075fcf30}
+.single .board-viewport{max-height:72vh;overflow:auto}
+.single .grade-board{font:700 15px Tahoma,Arial;min-width:100%;border-collapse:separate;border-spacing:0}
+.single .grade-board :is(td,th){border:0;border-bottom:1px solid #d0dbea;border-left:1px solid #d0dbea;padding:6px;line-height:1.5}
+.single .grade-board .subject-head{min-width:80px;width:96px;white-space:normal;font-size:14px}
+.single .grade-board .name{position:sticky;right:0;z-index:1;min-width:190px;width:225px;white-space:normal;box-shadow:-2px 0 4px #26426012}
+.single .grade-board thead th{position:sticky;top:0;z-index:2;background:#e2efff}
+.single .grade-board thead th.name{z-index:3}
+.single .grade-board tbody tr:hover td:not(.critical):not(.fail){background:#eaf5ff}
+.single .readonly-grade,.single .board-grade-input{font:700 17px Arial;min-height:30px}
+.single .board-grade-input{width:62px}
+.single .board-group-head :is(h4,.group-average){font-size:15px}
+.single-print{--pdfRowH:33px;--pdfFont:16px;--pdfHeadFont:13px;--pdfNameFont:14px;font-family:Arial}
+.single-print .board-a4-table{margin-top:10px}
+.single-print .board-a4-table .a4-name{width:22%}
+.single-print .board-a4-table th{height:48px;overflow-wrap:anywhere}
+.single-print .board-a4-title h2{font-size:20px}
+.single-print .board-a4-title h3{font-size:17px}
+.single-print .board-a4-meta,.single-print .board-a4-foot{font-size:12px}
+@media(max-width:600px){.single .grade-board .name{min-width:124px;width:132px;font-size:13px}.single .grade-board .subject-head{min-width:66px;width:72px;font-size:13px}}
 </style>
 </head>
 
@@ -171,7 +195,7 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
 <main class="main">
  <section class="hero">
   <h2>بورد الدرجات</h2>
-  <p>اختر صفاً واحداً أو عدة صفوف ثم اضغط «دخول إلى البورد». يظهر كل صف في بورد مستقل، وجميع مواده مع الفصل الأول ونصف السنة والفصل الثاني والسعي السنوي.</p>
+  <p>حدّد الصفوف وادخل إلى البورد، ثم اختر نوع الدرجة لعرضها وتحميلها.</p>
   <div class="security-note">دخول الإدارة فقط — لا يعمل الرابط المباشر بدون المرور من صفحة الإدارة</div>
  </section>
 
@@ -198,6 +222,7 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
    <button class="btn btn-soft" onclick="changeSelectedClasses()">تغيير الصفوف</button>
   </div>
   <div class="panel-body">
+   <div class="periods" id="periods" role="group" aria-label="نوع الدرجة"></div>
    <div class="board-toolbar">
     <div class="field"><label>العام الدراسي</label><input id="schoolYear" value="2026-2027"></div>
     <div class="field"><label>بحث باسم الطالب</label><input id="studentSearch" type="search" placeholder="اكتب اسم الطالب"></div>
@@ -214,7 +239,7 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
     <button class="btn btn-soft" onclick="changeBoardZoom(-.25)">تصغير −</button>
     <button class="btn btn-soft" onclick="resetBoardZoom()">ملاءمة الشاشة</button>
     <button class="btn btn-soft" onclick="changeBoardZoom(.25)">تكبير +</button>
-    <span style="color:#667085;font-size:7px;font-weight:800">الوضع الافتراضي يعرض البورد كاملاً بدون سحب يمين/يسار. عند التكبير يمكن التحريك.</span>
+    <span style="color:#475569;font-size:11px">اسحب الجدول أفقياً لعرض بقية المواد. الشرطة (—) تعني عدم توفر الدرجة.</span>
    </div>
 
    <div id="rulesPanel" class="rules-panel hidden">
@@ -348,6 +373,23 @@ let EDIT_MODE=false;
 let BOARD_ZOOM=1;
 let dirtyGradeStudents=new Set();
 let dirtyGradeCells=new Map();
+const periods={term1:"الفصل الأول",midyear:"نصف السنة",term2:"الفصل الثاني",annual:"السعي السنوي",secondRound:"الدور الثاني",full:"البورد الكامل"};
+let period="term1";
+function selectPeriod(key){
+ if(key===period)return;
+ if(dirtyGradeStudents.size)return toast("احفظ الدرجات المعدّلة قبل تغيير العرض.","warn");
+ EDIT_MODE=false;$("editGradesBtn").textContent="تعديل الدرجات";
+ period=key;BOARD_ZOOM=1;renderAllBoards()
+}
+for(const [key,label] of Object.entries(periods)){
+ const button=document.createElement("button");button.type="button";button.textContent=label;
+ button.dataset.grade=key;button.onclick=()=>selectPeriod(key);$("periods").append(button)
+}
+function selectedRows(item,subjects,rules){
+ const model=liveModel(item,subjects);
+ return period==="annual"?displayModelForRules(model,rules).rows:model.rows
+}
+
 let RULE_PREVIEW=null;
 let toastTimer=0;
 
@@ -536,6 +578,7 @@ function activityGrade(rows,field){
 function buildStudentModel(st,c,raw){
  let rows=normalizeClassSubjects(c).map(sub=>{
   const rec=findGradeEntry(raw,sub)[1]||{};
+  sub={...sub,secondRound:rec.secondRound??""};
   if(!sub.autoType){
    const term1=rec.term1??"",midyear=rec.midyear??"",term2=rec.term2??"";
    return{...sub,term1,midyear,term2,annual:rawText(rec?.annual)!==""?rec.annual:computeAnnual(term1,midyear,term2)}
@@ -969,7 +1012,7 @@ function liveRow(item,sub){
  const term1=getDirtyOrStored(item.student.code,sub.id,"term1",base.term1);
  const midyear=getDirtyOrStored(item.student.code,sub.id,"midyear",base.midyear);
  const term2=getDirtyOrStored(item.student.code,sub.id,"term2",base.term2);
- return{...base,term1,midyear,term2,annual:computeAnnual(term1,midyear,term2)}
+ return{...base,term1,midyear,term2,annual:["term1","midyear","term2"].some(k=>dirtyGradeCells.has(dirtyCellKey(item.student.code,sub.id,k)))?computeAnnual(term1,midyear,term2):base.annual}
 }
 function liveModel(item,subjects){
  const rows=subjects.map(s=>liveRow(item,s)),academic=rows.filter(r=>!r.autoType);
@@ -977,7 +1020,7 @@ function liveModel(item,subjects){
 }
 function boardInputCell(code,row,field){
  const value=row[field],state=gradeState(value,row,false),auto=!!row.autoType,cellCls=`grade-cell term ${state}`;
- if(auto||!EDIT_MODE)return`<td class="${cellCls}"><span class="readonly-grade">${gradeDisplay(value)}</span></td>`;
+ if(auto||!EDIT_MODE)return`<td class="${cellCls}"><span class="readonly-grade">${esc(gradeDisplay(value))}</span></td>`;
  return`<td class="${cellCls}">
   <input class="board-grade-input ${state}" type="text" inputmode="decimal"
    value="${esc(rawText(value))}"
@@ -986,10 +1029,22 @@ function boardInputCell(code,row,field){
    onfocus="boardGradeFocus(this)" onblur="boardGradeBlur(this)" oninput="boardGradeChanged(this)">
  </td>`
 }
-function annualCell(code,row){const state=gradeState(row.annual,row,true);return`<td class="grade-cell annual ${state}" data-annual-code="${esc(code)}" data-annual-subject="${esc(row.id)}"><span class="readonly-grade">${gradeDisplay(row.annual)}</span></td>`}
+function annualCell(code,row){const state=gradeState(row.annual,row,true);return`<td class="grade-cell annual ${state}" data-annual-code="${esc(code)}" data-annual-subject="${esc(row.id)}"><span class="readonly-grade">${esc(gradeDisplay(row.annual))}</span></td>`}
 function renderBoardGroup(g){
  const subjects=normalizeClassSubjects(g.c),baseItems=searchModels(currentModelsForGroup(g)),rules=effectiveRulesForClass(g.c),person=personLabel(g.c,g.gender),showMinisterial=!!rules.ministerial.enabled,showExemption=!!rules.exemption.enabled;
  if(!baseItems.length)return`<section class="board-group ${g.gender}"><div class="board-group-head ${g.gender}"><div><h4>${esc(g.c.name)} — ${g.gender==="female"?"بنات":"بنين"}</h4></div></div><div class="empty">لا توجد أسماء مطابقة.</div></section>`;
+ if(period!=="full"){
+  const rows=baseItems.map((item,i)=>{
+   const code=item.student.code,changed=item.student.gradeBoardGradeChanged===true||dirtyGradeStudents.has(code);
+   const cells=selectedRows(item,subjects,rules).map(r=>period==="annual"?annualCell(code,r):boardInputCell(code,r,period)).join("");
+   return `<tr data-student-code="${esc(code)}"><td class="seq">${i+1}</td><td class="name ${changed?"grade-changed":""}">${esc(item.student.name)}</td>${cells}</tr>`
+  }).join("");
+  return `<section class="board-group single ${g.gender}" data-group-key="${esc(g.key)}">
+   <div class="board-group-head ${g.gender}"><div><h4>${esc(g.c.name)} — ${g.gender==="female"?"بنات":"بنين"}</h4><p>${baseItems.length} اسم · ${subjects.length} مادة</p></div><div class="group-average">${periods[period]}</div></div>
+   <div class="board-viewport"><div class="board-stage"><table class="grade-board">
+   <thead><tr><th class="seq">ت</th><th class="name">اسم ${esc(person)}</th>${subjects.map(s=>`<th class="subject-head">${esc(s.name)}</th>`).join("")}</tr></thead>
+   <tbody>${rows}</tbody></table></div></div></section>`
+ }
  const h1=subjects.map(s=>`<th colspan="4" class="subject-head">${esc(s.name)}</th>`).join("");
  const h2=subjects.map(()=>`<th class="subgrade">ف1</th><th class="subgrade">نصف</th><th class="subgrade">ف2</th><th class="subgrade">سعي</th>`).join("");
  const ruleHeads=`${showMinisterial?'<th rowspan="2" class="status">دخول وزاري</th>':""}${showExemption?'<th rowspan="2" class="status">الإعفاء</th>':""}`;
@@ -1023,12 +1078,18 @@ function renderAllBoards(){
  const totalStudents=ACTIVE_GROUPS.reduce((n,g)=>n+g.students.length,0),totalSubjects=ACTIVE_GROUPS.reduce((n,g)=>n+normalizeClassSubjects(g.c).length,0);
  const boostedActivities=ACTIVE_GROUPS.some(g=>effectiveRulesForClass(g.c).exemption?.enabled&&effectiveRulesForClass(g.c).exemption?.maximizeActivitiesForExemption);
  $("summary").innerHTML=`<span class="badge blue">${ACTIVE_GROUPS.length} صف/مجموعة</span><span class="badge green">${totalStudents} اسم</span><span class="badge orange">${totalSubjects} مجموع المواد المعروضة</span><span class="badge purple">الحرج بالسعي: أسود</span><span class="badge orange">الحرج بالفصول: برتقالي</span><span class="badge red">الراسب بالسعي: أحمر</span>${boostedActivities?'<span class="badge green">الإعفاء: رفع فعلي للرياضة والفنية عند الحاجة</span>':""}`;
+ for(const b of $("periods").children)b.setAttribute("aria-pressed",String(b.dataset.grade===period));
+ $("editGradesBtn").disabled=["annual","secondRound"].includes(period);
+ if(period!=="full")$("summary").innerHTML=`<span class="badge blue">${periods[period]}</span><span class="badge green">${totalStudents} اسم</span><span class="badge orange">${period==="annual"?"السعي محسوب أو محفوظ":"الدرجات المسجلة"}</span>`;
  $("boardGroups").innerHTML=ACTIVE_GROUPS.map(renderBoardGroup).join("");
  requestAnimationFrame(()=>requestAnimationFrame(fitAllBoards))
 }
 function fitOneBoard(groupEl){
  const viewport=groupEl.querySelector(".board-viewport"),stage=groupEl.querySelector(".board-stage"),table=groupEl.querySelector(".grade-board");
  if(!viewport||!stage||!table)return;
+ if(groupEl.classList.contains("single")){
+  table.style.zoom=BOARD_ZOOM;viewport.style.overflow="auto";return
+ }
  table.style.transform="none";stage.style.width="auto";stage.style.height="auto";
  const naturalW=table.scrollWidth,naturalH=table.offsetHeight,available=Math.max(260,viewport.clientWidth-2),fit=Math.min(1,available/Math.max(1,naturalW)),scale=Math.max(.08,fit*BOARD_ZOOM);
  table.style.transform=`scale(${scale})`;
@@ -1038,9 +1099,16 @@ function fitOneBoard(groupEl){
  viewport.style.overflowX=scale>fit+.002?"auto":"hidden";
  viewport.style.overflowY="hidden"
 }
-function fitAllBoards(){document.querySelectorAll(".board-group").forEach(fitOneBoard);$("zoomValue").textContent=`ملاءمة ${Math.round(BOARD_ZOOM*100)}%`}
+function fitAllBoards(){document.querySelectorAll(".board-group").forEach(fitOneBoard);$("zoomValue").textContent=`${Math.round(BOARD_ZOOM*100)}%`}
 function changeBoardZoom(delta){BOARD_ZOOM=Math.max(.5,Math.min(3,BOARD_ZOOM+delta));fitAllBoards()}
-function resetBoardZoom(){BOARD_ZOOM=1;fitAllBoards()}
+function resetBoardZoom(){BOARD_ZOOM=1;
+ if(period!=="full"){
+  for(const table of document.querySelectorAll(".single .grade-board")){
+   table.style.zoom=1;table.style.minWidth="0";
+   BOARD_ZOOM=Math.min(BOARD_ZOOM,table.closest(".board-viewport").clientWidth/table.offsetWidth);
+   table.style.minWidth="";
+  }
+ }fitAllBoards()}
 let resizeTimer=0;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(fitAllBoards,100)});
 
 /* =========================
@@ -1198,6 +1266,12 @@ function downloadExcel(){
   ACTIVE_GROUPS.forEach((g,gi)=>{
    const subjects=normalizeClassSubjects(g.c),rules=effectiveRulesForClass(g.c),items=currentModelsForGroup(g),showMinisterial=!!rules.ministerial.enabled,showExemption=!!rules.exemption.enabled;
    const head=["ت","كود الطالب","اسم الطالب"];
+   if(period!=="full"){
+    const data=[[...head,...subjects.map(s=>s.name+" - "+periods[period])],...items.map((item,i)=>[i+1,item.student.code,item.student.name,...selectedRows(item,subjects,rules).map(r=>excelValue(r[period]))])];
+    const sheet=XLSX.utils.aoa_to_sheet(data);
+    sheet["!cols"]=data[0].map((v,i)=>({wch:i===2?34:i===0?6:Math.max(14,v.length+5)}));
+    XLSX.utils.book_append_sheet(wb,sheet,safeSheetName(`${gi+1}-${g.c.name}-${g.gender==="female"?"بنات":"بنين"}`));return
+   }
    subjects.forEach(s=>head.push(`${s.name} - فصل أول`,`${s.name} - نصف السنة`,`${s.name} - فصل ثاني`,`${s.name} - السعي`));
    head.push("المعدل","عدد مواد الرسوب");
    if(showMinisterial)head.push("الدخول الوزاري");
@@ -1217,7 +1291,7 @@ function downloadExcel(){
    const gender=g.gender==="female"?"بنات":"بنين",sheetName=safeSheetName(`${g.c.name}-${gender}-${gi+1}`);
    XLSX.utils.book_append_sheet(wb,ws,sheetName)
   });
-  XLSX.writeFile(wb,`بورد_الدرجات_${String(year).replace(/[^\d-]/g,"")}.xlsx`);
+  XLSX.writeFile(wb,`بورد_${periods[period]}_${String(year).replace(/[^\d-]/g,"")}.xlsx`);
   toast("تم إنشاء ملف Excel للبورد.","success")
  }catch(e){console.error("EXCEL_ERROR",e);toast("تعذر إنشاء ملف Excel.","error")}
 }
@@ -1229,10 +1303,17 @@ function waitPaint(){return new Promise(resolve=>requestAnimationFrame(()=>reque
 function fileSafe(v){return String(v||"بورد").replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g,"_")}
 function pdfGradeCell(value,row,annual=false){
  const state=gradeState(value,row,annual);
- return`<td class="pdf-grade ${annual?"annual":"term"} ${state}">${gradeDisplay(value)}</td>`
+ return`<td class="pdf-grade ${annual?"annual":"term"} ${state}">${esc(gradeDisplay(value))}</td>`
 }
 function pdfPageHTML(g,subjects,studentItems,pageIndex,totalPages,studentStart){
  const c=g.c,person=personLabel(c,g.gender),year=$("schoolYear").value.trim()||"2026-2027",count=Math.max(1,studentItems.length),subCount=Math.max(1,subjects.length),rowH=Math.max(5,Math.min(22,Math.floor(600/count))),pdfFont=Math.max(3.6,Math.min(7,rowH*.56)),headFont=subCount>=12?4.2:subCount>=9?4.8:5.6,subjectFont=subCount>=12?4.4:subCount>=9?5:5.8,rules=effectiveRulesForClass(c),showMinisterial=!!rules.ministerial.enabled,showExemption=!!rules.exemption.enabled;
+ if(period!=="full"){
+  const rows=studentItems.map((item,i)=>`<tr><td>${studentStart+i+1}</td><td class="a4-name">${esc(item.student.name)}</td>${selectedRows(item,subjects,rules).map(r=>pdfGradeCell(r[period],r,period==="annual")).join("")}</tr>`).join("");
+  return `<section class="board-a4 single-print">
+   <div class="board-a4-head"><img src="logo.png" alt=""><div class="board-a4-title"><h2>مدرسة التحدي الأهلية المختلطة</h2><h3>${periods[period]} — ${esc(c.name)} · ${g.gender==="female"?"بنات":"بنين"}</h3></div><div class="board-a4-meta">${esc(year)}<br>صفحة ${pageIndex+1} / ${totalPages}</div></div>
+   <table class="board-a4-table"><thead><tr><th class="a4-seq">ت</th><th class="a4-name">اسم ${esc(person)}</th>${subjects.map(s=>`<th>${esc(s.name)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>
+   <div class="board-a4-foot"><span>قسم الحوكمة</span><span>${periods[period]}</span></div></section>`
+ }
  const subjectHeaders=subjects.map(s=>`<th colspan="4" class="subject-title">${esc(s.name)}</th>`).join(""),subHeaders=subjects.map(()=>`<th class="small-head">ف1</th><th class="small-head">نصف</th><th class="small-head">ف2</th><th class="small-head">سعي</th>`).join("");
  const optionalHeads=`${showMinisterial?'<th rowspan="2" class="a4-status">وزاري</th>':""}${showExemption?'<th rowspan="2" class="a4-status">الإعفاء</th>':""}`;
  const rows=studentItems.map((item,i)=>{
@@ -1263,7 +1344,7 @@ async function downloadBoardPDF(){
    const canvas=await html2canvas(els[i],{scale:1.8,useCORS:true,allowTaint:true,backgroundColor:"#fff",logging:false,width:1123,height:794,windowWidth:1123,windowHeight:794});
    pdf.addImage(canvas.toDataURL("image/jpeg",.97),"JPEG",0,0,297,210,undefined,"FAST");canvas.width=1;canvas.height=1
   }
-  pdf.save(`بورد_الدرجات_${fileSafe($("schoolYear").value)}.pdf`);host.innerHTML="";
+  pdf.save(`بورد_${periods[period]}_${fileSafe($("schoolYear").value)}.pdf`);host.innerHTML="";
   toast("تم تحميل بورد الدرجات PDF.","success")
  }catch(e){console.error(e);$("pdfHost").innerHTML="";toast("تعذر إنشاء PDF.","error")}
  finally{btn.disabled=false;btn.textContent="تحميل PDF"}
