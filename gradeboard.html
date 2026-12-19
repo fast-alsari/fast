@@ -190,6 +190,11 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
 .sheet tbody tr:nth-child(even){background:#f3f7fb}
 .sheet .board-a4-table td.pdf-grade{white-space:nowrap}
 @media(max-width:600px){.single .grade-board .name{min-width:124px;width:132px;font-size:13px}.single .grade-board .subject-head{min-width:66px;width:72px;font-size:13px}}
+.single .grade-board .board-grade-input{border:1px solid #91bce9;background:#ffffffcc;color:#183953}
+.single .grade-board .board-grade-input.dirty{background:#fff1cf;border-color:#e49933}
+.single .grade-board .board-grade-input:focus{outline:2px solid #075fcf}
+.single .grade-board td.critical .board-grade-input{background:transparent}
+.single .grade-board td.annual:not(.fail):not(.critical){background:#e6f6f0;color:#086447}
 </style>
 </head>
 
@@ -407,7 +412,15 @@ for(const [key,label] of Object.entries({...periods,all:"تحديد الكل"}))
  const button=document.createElement("button");button.type="button";button.textContent=label;
  button.dataset.grade=key;button.onclick=()=>selectPeriod(key);$("periods").append(button)
 }
+function selectedForPrint(){return fields}
+const terms=["term1","midyear","term2"];
+function visibleGrades(){
+ if(!EDIT_MODE)return fields;
+ const hasTerm=terms.some(k=>fields.includes(k));
+ return keys.filter(k=>fields.includes(k)||k==="annual"||(!hasTerm&&terms.includes(k)))
+}
 function headers(subjects,person,print=false){
+ const fields=print?selectedForPrint():visibleGrades();
  const n=fields.length,span=n>1?2:1;
  const subjectHeads=subjects.map(s=>`<th colspan="${n}" class="subject-head">${esc(s.name)}</th>`).join("");
  const sub=n===1?"":`<tr>${subjects.map(()=>fields.map(k=>`<th class="subgrade" title="${periods[k]}">${shortLabels[k]}</th>`).join("")).join("")}</tr>`;
@@ -424,7 +437,7 @@ function results(model,rules){
  return [avg===""?"—":avg,failedSubjectCount(model),...(rules.ministerial.enabled?[ministerialStatus(model,rules.ministerial).text]:[]),...(rules.exemption.enabled?[exemptionStatus(model,rules.exemption).text]:[])]
 }
 function boardHead(subjects,person,rules,print=false){
- return headers(subjects,person,print).replace("<!--results-->",resultLabels(rules).map(x=>`<th class="result-head" rowspan="${fields.length>1?2:1}">${x}</th>`).join(""))
+ return headers(subjects,person,print).replace("<!--results-->",resultLabels(rules).map(x=>`<th class="result-head" rowspan="${(print?fields:visibleGrades()).length>1?2:1}">${x}</th>`).join(""))
 }
 let RULE_PREVIEW=null;
 let toastTimer=0;
@@ -611,30 +624,26 @@ function activityGrade(rows,field){
  if(!vals.length)return"";
  const high=Math.max(...vals);if(high>=100)return 100;if(high>80)return 90;return 85
 }
-function buildStudentModel(st,c,raw){
+function buildStudentModel(st,c,raw,draft=false){
+ const changed=(id,k)=>draft&&dirtyGradeCells.has(dirtyCellKey(st.code,id,k));
+ const value=(sub,rec,k)=>changed(sub.id,k)?dirtyGradeCells.get(dirtyCellKey(st.code,sub.id,k)):rec[k]??"";
  let rows=normalizeClassSubjects(c).map(sub=>{
   const rec=findGradeEntry(raw,sub)[1]||{};
   sub={...sub,secondRound:rec.secondRound??""};
-  if(!sub.autoType){
-   const term1=rec.term1??"",midyear=rec.midyear??"",term2=rec.term2??"";
-   return{...sub,term1,midyear,term2,annual:rawText(rec?.annual)!==""?rec.annual:computeAnnual(term1,midyear,term2)}
-  }
-  const hasStored=["term1","midyear","term2","annual"].some(k=>rawText(rec[k])!=="");
-  const boardAuto=rec?.autoCalculatedByBoard===true||String(rec?.updatedSource||"")==="gradeboard_auto_activity";
-  const preserveStored=hasStored&&!boardAuto;
-  if(preserveStored){
-   const term1=rec.term1??"",midyear=rec.midyear??"",term2=rec.term2??"",computed=computeAnnual(term1,midyear,term2);
-   return{...sub,term1,midyear,term2,annual:rawText(rec?.annual)!==""?rec.annual:computed,storedActivity:true}
-  }
-  return{...sub,term1:"",midyear:"",term2:"",annual:"",storedActivity:false}
+  const [term1,midyear,term2]=terms.map(k=>value(sub,rec,k));
+  const edited=terms.some(k=>changed(sub.id,k));
+  const annual=!edited&&rawText(rec.annual)!==""?rec.annual:computeAnnual(term1,midyear,term2);
+  if(!sub.autoType)return{...sub,term1,midyear,term2,annual};
+  const stored=rec.activityLocked===true||(!rec.autoCalculatedByBoard&&rec.updatedSource!=="gradeboard_auto_activity"&&[...terms,"annual"].some(k=>rawText(rec[k])!==""));
+  const autoFields=terms.filter(k=>!changed(sub.id,k)&&(stored?rec.activityAutoFields?.[k]===true:true));
+  return{...sub,term1,midyear,term2,annual,autoFields,manualActivity:edited||rec.activityManual===true}
  });
  const academic=rows.filter(r=>!r.autoType);
- rows=rows.map(r=>{
-  if(!r.autoType)return r;
-  if(r.storedActivity){const x={...r};delete x.storedActivity;return x}
-  const term1=activityGrade(academic,"term1"),midyear=activityGrade(academic,"midyear"),term2=activityGrade(academic,"term2");
-  const x={...r,term1,midyear,term2,annual:computeAnnual(term1,midyear,term2)};delete x.storedActivity;return x
- });
+ for(const r of rows){
+  if(!r.autoFields?.length)continue;
+  for(const k of r.autoFields)r[k]=activityGrade(academic,k);
+  r.annual=computeAnnual(r.term1,r.midyear,r.term2)
+ }
  return{student:st,rows,academic:rows.filter(r=>!r.autoType)}
 }
 function rowForSubject(model,sub){return model.rows.find(r=>String(r.id)===String(sub.id)||norm(r.name)===norm(sub.name))||{...sub,term1:"",midyear:"",term2:"",annual:""}}
@@ -776,7 +785,7 @@ function generalExemptionCheck(model,rule){
 }
 function modelWithMaxActivities(model){
  const rows=(model.rows||[]).map(r=>{
-  if(["sport","art"].includes(String(r.autoType||""))){
+  if(!r.manualActivity&&["sport","art"].includes(String(r.autoType||""))){
    const max=Math.max(0,Number(r.maxGrade||100));
    return{...r,term1:max,midyear:max,term2:max,annual:max}
   }
@@ -914,6 +923,7 @@ async function saveBoardRules(){
      if(!after.complete||!after.eligible)continue;
 
      for(const sub of activitySubs){
+      if(rowForSubject(model,sub).manualActivity)continue;
       const max=Math.max(0,Number(sub.maxGrade||100)),[oldKey,oldRec]=findGradeEntry(raw,sub),base=`grades/${st.code}/${sub.id}`;
       updates[base]={
        ...(oldRec||{}),
@@ -1042,23 +1052,15 @@ function getDirtyOrStored(code,subject,field,fallback){
  const key=dirtyCellKey(code,subject,field);
  return dirtyGradeCells.has(key)?dirtyGradeCells.get(key):fallback
 }
-function liveRow(item,sub){
- const base=rowForSubject(item.model,sub);
- if(sub.autoType)return base;
- const term1=getDirtyOrStored(item.student.code,sub.id,"term1",base.term1);
- const midyear=getDirtyOrStored(item.student.code,sub.id,"midyear",base.midyear);
- const term2=getDirtyOrStored(item.student.code,sub.id,"term2",base.term2);
- return{...base,term1,midyear,term2,annual:["term1","midyear","term2"].some(k=>dirtyGradeCells.has(dirtyCellKey(item.student.code,sub.id,k)))?computeAnnual(term1,midyear,term2):base.annual}
-}
 function liveModel(item,subjects){
- const rows=subjects.map(s=>liveRow(item,s)),academic=rows.filter(r=>!r.autoType);
- return{student:item.student,rows,academic}
+ const st=item.student;
+ return dirtyGradeStudents.has(st.code)?buildStudentModel(st,DATA.classes[st.classId]||{subjects},DATA.grades[st.code]||{},true):item.model
 }
 function boardInputCell(code,row,field){
- const value=row[field],state=gradeState(value,row,false),auto=!!row.autoType,cellCls=`grade-cell term ${state}`;
+ const value=row[field],state=gradeState(value,row,false),auto=!!row.autoType&&!["sport","art"].includes(row.autoType),cellCls=`grade-cell term ${state}`;
  if(auto||field==="secondRound"||!EDIT_MODE)return`<td class="${cellCls}"><span class="readonly-grade">${esc(gradeDisplay(value))}</span></td>`;
  return`<td class="${cellCls}">
-  <input class="board-grade-input ${state}" type="text" inputmode="decimal"
+  <input class="board-grade-input ${state} ${dirtyGradeCells.has(dirtyCellKey(code,row.id,field))?"dirty":""}" type="text" inputmode="decimal"
    value="${esc(rawText(value))}"
    data-code="${esc(code)}" data-subject="${esc(row.id)}" data-field="${field}"
    data-pass="${Number(row.passGrade??50)}" data-max="${Number(row.maxGrade||100)}"
@@ -1074,7 +1076,7 @@ function renderBoardGroup(g){
   return`<tr data-student-code="${esc(item.student.code)}">
    <td class="seq">${i+1}</td>
    <td class="name ${changed?"grade-changed":""}">${esc(item.student.name||"—")}</td>
-   ${lm.rows.map(r=>fields.map(k=>k==="annual"?annualCell(item.student.code,r):boardInputCell(item.student.code,r,k)).join("")).join("")}
+   ${lm.rows.map(r=>visibleGrades().map(k=>k==="annual"?annualCell(item.student.code,r):boardInputCell(item.student.code,r,k)).join("")).join("")}
    ${resultsOn()?`   <td class="average average-cell" data-average-code="${esc(item.student.code)}">${avg===""?"—":avg}</td>
    <td class="average average-cell" data-fail-count-code="${esc(item.student.code)}">${fails}</td>
    ${showMinisterial?`<td class="rule-status status ${minister.css}" data-ministerial-code="${esc(item.student.code)}" title="${esc(minister.details||"")}">${esc(minister.text)}</td>`:""}
@@ -1085,7 +1087,7 @@ function renderBoardGroup(g){
  return`<section class="board-group single ${g.gender}" data-group-key="${esc(g.key)}">
   <div class="board-group-head ${g.gender}">
    <div><h4>${esc(g.c.name||"الصف")} — ${g.gender==="female"?"بنات":"بنين"}</h4><p>${esc(classStageLabel(g.c))} | ${esc(roomLabel(g.c.roomNumber))} | ${subjects.length} مادة | ${baseItems.length} اسم</p></div>
-   <div class="group-average">${titleOfBoard()}</div>
+   <div class="group-average">${visibleGrades().map(k=>periods[k]).join(" · ")}</div>
   </div>
   <div class="board-viewport"><div class="board-stage">
    <table class="grade-board">
@@ -1099,8 +1101,9 @@ function renderAllBoards(){
  if(!ACTIVE_GROUPS.length)return;
  const totalStudents=ACTIVE_GROUPS.reduce((n,g)=>n+g.students.length,0),totalSubjects=ACTIVE_GROUPS.reduce((n,g)=>n+normalizeClassSubjects(g.c).length,0);
  for(const b of $("periods").children)b.setAttribute("aria-pressed",String(b.dataset.grade==="all"?fields.length===keys.length:fields.includes(b.dataset.grade)));
- $("editGradesBtn").disabled=!fields.some(k=>["term1","midyear","term2"].includes(k));
+ $("editGradesBtn").disabled=!EDIT_MODE&&fields.length===1&&fields[0]==="secondRound";
  $("summary").innerHTML=`<span class="badge blue">${fields.length} من ٥</span><span class="badge green">${totalStudents} اسم</span><span class="badge orange">${fields.map(k=>shortLabels[k]+" = "+periods[k]).join(" · ")}</span>`;
+ if(EDIT_MODE)$("summary").innerHTML+=`<span class="badge green">يمكن تعديل الرياضة والفنية. يظهر السعي فور اكتمال الدرجات الثلاث. اضغط حفظ الدرجات لتثبيت التعديل.</span>`;
  $("boardGroups").innerHTML=ACTIVE_GROUPS.map(renderBoardGroup).join("");
  requestAnimationFrame(()=>requestAnimationFrame(fitAllBoards))
 }
@@ -1139,6 +1142,14 @@ function refreshStudentComputedCells(code){
  const g=ACTIVE_GROUPS.find(x=>x.classId===st.classId&&x.students.some(s=>s.code===code));if(!g)return;
  const subjects=normalizeClassSubjects(g.c),baseItem={student:st,model:buildStudentModel(st,g.c,DATA.grades[code]||{})},baseModel=liveModel(baseItem,subjects),rules=effectiveRulesForClass(g.c),lm=displayModelForRules(baseModel,rules);
  for(const r of lm.rows){
+  if(r.autoType){
+   for(const input of document.querySelectorAll(`input[data-code="${CSS.escape(code)}"][data-subject="${CSS.escape(String(r.id))}"]`)){
+    const k=input.dataset.field;
+    if(input===document.activeElement||dirtyGradeCells.has(dirtyCellKey(code,r.id,k)))continue;
+    input.value=rawText(r[k]);const state=gradeState(r[k],r);
+    input.className="board-grade-input "+state;input.closest("td").className="grade-cell term "+state
+   }
+  }
   const cell=document.querySelector(`[data-annual-code="${CSS.escape(code)}"][data-annual-subject="${CSS.escape(String(r.id))}"]`);
   if(cell){
    const state=gradeState(r.annual,r,true);
@@ -1154,10 +1165,17 @@ function refreshStudentComputedCells(code){
  if(eCell){eCell.className=`rule-status status ${e.css}`;eCell.textContent=e.text;eCell.title=e.details||""}
 }
 function boardGradeChanged(input){
+ const normalized=input.value.replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)%16)).replace(/[٫,]/g,".");
+ if(normalized!==input.value)input.value=normalized;
  const code=input.dataset.code,subject=input.dataset.subject,field=input.dataset.field,max=Number(input.dataset.max||100),pass=Number(input.dataset.pass||50),raw=input.value.trim(),n=Number(raw);
- const invalid=raw!==""&&Number.isFinite(n)&&(n<0||n>max),td=input.closest("td");
+ const activity=normalizeClassSubjects(DATA.classes[DATA.students[code]?.classId]).some(s=>s.id===subject&&["sport","art"].includes(s.autoType));
+ const invalid=raw!==""&&(Number.isFinite(n)?n<0||n>max:activity),td=input.closest("td");
+ input.setAttribute("aria-invalid",String(invalid));
  input.style.borderColor=invalid?"#d92d20":"";
- if(invalid)return toast(`الدرجة يجب أن تكون بين 0 و ${max}`,"error");
+ if(invalid){
+  const span=input.closest("tr")?.querySelector(`[data-annual-subject="${CSS.escape(subject)}"] .readonly-grade`);
+  if(span)span.textContent="—";
+  return toast(`الدرجة يجب أن تكون بين 0 و ${max}`,"error");}
  const state=gradeState(raw,{passGrade:pass,maxGrade:max},false);
  if(td)td.className=`grade-cell term ${state}`;
  input.className=`board-grade-input ${state} dirty`;
@@ -1167,7 +1185,11 @@ function boardGradeChanged(input){
  refreshStudentComputedCells(code)
 }
 async function saveBoardGrades(){
+ const bad=document.querySelector('.board-grade-input[aria-invalid="true"]');
+ if(bad){bad.focus();return toast("صحّح الدرجة المحددة قبل الحفظ.","error")}
  if(!dirtyGradeStudents.size)return toast("لا توجد درجات معدلة للحفظ.","warn");
+ const inputs=document.querySelectorAll(".board-grade-input");
+ inputs.forEach(input=>input.readOnly=true);
  const btn=$("saveGradesBtn");btn.disabled=true;btn.textContent="جاري الحفظ...";
  try{
   const updates={},now=Date.now();
@@ -1202,22 +1224,32 @@ async function saveBoardGrades(){
     if(oldKey&&oldKey!==sub.id){updates[`grades/${code}/${oldKey}`]=null;delete workingRaw[oldKey]}
    }
 
-   // الرياضة والفنية تُحسب بنفس خوارزمية البورد وتُحفظ كسجل أساسي مشترك.
-   const liveModel=buildStudentModel(st,c,workingRaw);
+   const draft=buildStudentModel(st,c,raw,true);
    for(const sub of allSubjects.filter(s=>s.autoType)){
-    const row=rowForSubject(liveModel,sub),[oldKey,oldRec]=findGradeEntry(raw,sub),base=`grades/${code}/${sub.id}`;
-    const annual=rawText(row.annual)===""?computeAnnual(row.term1,row.midyear,row.term2):row.annual;
-    const record={
-     ...(oldRec||{}),
-     subjectId:sub.id,subjectName:sub.name,autoType:sub.autoType,maxGrade:Number(sub.maxGrade||100),passGrade:Number(sub.passGrade??50),classId:st.classId,
-     term1:storedGradeValue(row.term1),midyear:storedGradeValue(row.midyear),term2:storedGradeValue(row.term2),annual:annual===""?null:Number(annual),
-     autoCalculatedByBoard:true,autoCalculatedAt:now,autoCalculatedBy:adminCode(),
-     updatedAt:now,updatedBy:adminCode(),updatedSource:"gradeboard_auto_activity",canonicalVersion:1
-    };
-    // إذا كان السجل مثبتاً من قاعدة إعفاء أو تعديل صريح فلا نستبدله بالحساب التلقائي.
-    const lockedActivity=oldRec?.exemptionAdjustment||oldRec?.activityLocked===true||String(oldRec?.updatedSource||"")==="gradeboard_exemption";
-    if(!lockedActivity){updates[base]=record;workingRaw[sub.id]=record}
-    if(oldKey&&oldKey!==sub.id&&!lockedActivity)updates[`grades/${code}/${oldKey}`]=null
+    const row=rowForSubject(draft,sub),[oldKey,oldRec]=findGradeEntry(raw,sub);
+    const edited=terms.filter(k=>dirtyGradeCells.has(dirtyCellKey(code,sub.id,k)));
+    if(!edited.length&&!row.autoFields.length)continue;
+    const manual=row.manualActivity;
+    const record={...oldRec,subjectId:sub.id,subjectName:sub.name,autoType:sub.autoType,
+     maxGrade:sub.maxGrade,passGrade:sub.passGrade,classId:st.classId,
+     term1:storedGradeValue(row.term1),midyear:storedGradeValue(row.midyear),term2:storedGradeValue(row.term2),
+     annual:storedGradeValue(row.annual),autoCalculatedByBoard:!manual,
+     updatedAt:now,updatedBy:adminCode(),updatedSource:manual?"gradeboard":"gradeboard_auto_activity",canonicalVersion:1};
+    if(manual){
+     record.activityManual=true;record.activityLocked=true;
+     record.activityAutoFields=Object.fromEntries(row.autoFields.map(k=>[k,true]));
+     delete record.autoCalculatedAt;delete record.autoCalculatedBy;
+     if(edited.length){
+      delete record.exemptionAdjustment;delete record.exemptionAdjustedAt;delete record.exemptionAdjustedBy;
+      record.adminEditedAt=now;record.adminEditedBy=adminCode();
+      record.gradeOverrides={...oldRec.gradeOverrides};record.components={...oldRec.components};
+      for(const k of edited){
+       delete record.components[k];record.gradeOverrides[k]={source:"gradeboard",updatedAt:now,updatedBy:adminCode()}
+      }
+     }
+    }else{record.autoCalculatedAt=now;record.autoCalculatedBy=adminCode()}
+    updates[`grades/${code}/${sub.id}`]=record;
+    if(oldKey&&oldKey!==sub.id)updates[`grades/${code}/${oldKey}`]=null
    }
 
    updates[`students/${code}/gradeBoardGradeChanged`]=true;
@@ -1233,6 +1265,7 @@ async function saveBoardGrades(){
   $("editGradesBtn").textContent="تعديل الدرجات";$("saveGradesBtn").disabled=true;$("saveGradesBtn").textContent="حفظ الدرجات";
   renderAllBoards();toast("تم حفظ الدرجات والرياضة والفنية كسجل أساسي موحد للكرت وصفحة الطالب.","success")
  }catch(e){console.error("GRADEBOARD_SAVE_ERROR",e);toast("تعذر حفظ الدرجات.","error");btn.disabled=false;btn.textContent=`حفظ الدرجات (${dirtyGradeStudents.size})`}
+ finally{inputs.forEach(input=>input.readOnly=false)}
 }
 
 async function clearGradeChangedMarkers(){
