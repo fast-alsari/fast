@@ -217,6 +217,22 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
 .sheet .board-a4-table .pdf-grade.critical{color:#984100;text-decoration:underline}
 .sheet .board-a4-table .pdf-grade.annual.critical{color:#111;text-decoration:underline}
 .sheet .board-a4-table .pdf-grade.fail{color:#b00020;text-decoration:underline}
+#specialPanel{scroll-margin-top:85px;font-size:14px}
+#specialPanel .panel-body{max-width:1050px;margin:auto}
+#specialPanel p{font-size:13px;line-height:1.8;color:#465773;margin:10px 0}
+#specialPanel details{background:#eef5ff;border-radius:12px;padding:12px;margin-bottom:15px}
+#specialInfo{cursor:pointer;font-weight:700;color:#064ca8}
+#specialInfo:after{content:" · مراجعة الأسماء"}
+#specialNames{max-height:225px;overflow:auto;padding-right:35px;line-height:2}
+#specialNames small{color:#526580;margin-right:8px}
+.specialRow:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.specialRow label{font-size:13px;font-weight:700}
+.specialRow input,.specialRow select{display:block;width:100%;background:white;color:#152742;padding:8px;border:1px solid #b9cbde;border-radius:10px;min-height:43px;margin-top:5px;font-size:15px}
+#specialInputs{border-top:1px solid #dde7f2;margin-bottom:16px}
+#specialSubmit,#specialBtn{font-size:12px}
+.specialPaper .board-a4-table th.subgrade{white-space:normal;overflow-wrap:anywhere;line-height:1.25;padding:3px 1px}
+.specialPaper .board-a4-title h3{overflow-wrap:anywhere}
+@media(max-width:520px){#specialPanel form>.specialRow{grid-template-columns:1fr}#specialSubmit{width:100%}}
 </style>
 </head>
 
@@ -251,12 +267,30 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
     <strong id="selectionSummary">لم يتم تحديد أي صف.</strong>
     <div class="class-enter-actions">
      <button class="btn btn-soft" onclick="clearClassSelection()">إلغاء التحديد</button>
+     <button id="specialBtn" class="btn btn-v" onclick="openSpecial()" disabled>تحميل بورد خاص</button>
      <button id="enterBoardBtn" class="btn btn-p" onclick="enterSelectedBoards()" disabled>دخول إلى البورد</button>
     </div>
    </div>
   </div>
  </section>
 
+ <section class="panel hidden" id="specialPanel">
+  <div class="panel-head"><div><h3>بورد خاص</h3><p>تُدمج أسماء القاعات المحددة أعلاه في قائمة أبجدية واحدة.</p></div>
+   <button class="btn btn-soft" onclick="$('specialPanel').classList.add('hidden')">إغلاق</button></div>
+  <form class="panel-body" onsubmit="downloadSpecial(event)">
+   <details><summary id="specialInfo"></summary><p id="specialSubjects"></p><ol id="specialNames"></ol></details>
+   <div class="specialRow">
+    <label>اسم الصف على الورقة<input id="specialTitle" required maxlength="90" placeholder="مثلاً الثاني المتوسط"></label>
+    <label>العام الدراسي<input id="specialYear" maxlength="24"></label>
+    <label>عدد الأعمدة لكل مادة<select id="specialCount" onchange="updateSpecialColumns()"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    <label>توزيع الورقة<select id="specialSize"><option value="wide">كل المواد بعرض الورقة</option><option value="large">خط أكبر وتقسيم المواد عند الحاجة</option></select></label>
+   </div>
+   <p>اكتب العناوين مرة واحدة لتتكرر تحت كل مادة. اترك الخانات فارغة أو اختر الدرجة التي تريد إدراجها تحت كل عنوان.</p>
+   <div id="specialInputs"></div>
+   <button class="btn btn-p" id="specialSubmit" type="submit">تحميل البورد الخاص PDF</button>
+  </form>
+ </section>
+ <div class="pdf-host" id="specialHost"></div>
  <section id="boardPanel" class="panel hidden">
   <div class="panel-head">
    <div><h3>2) البورد</h3><p id="boardSubtitle">—</p></div>
@@ -618,7 +652,8 @@ function clearClassSelection(){SELECTED_KEYS.clear();renderClasses()}
 function updateSelectionSummary(){
  const n=SELECTED_KEYS.size;
  $("selectionSummary").textContent=n?`تم تحديد ${n} صف/مجموعة.`:"لم يتم تحديد أي صف.";
- $("enterBoardBtn").disabled=!n
+ $("enterBoardBtn").disabled=!n; $("specialBtn").disabled=!n;
+ if(!$("specialPanel").classList.contains("hidden"))updateSpecialRoster()
 }
 function selectedGroups(){
  return[...SELECTED_KEYS].map(parseGroupKey).map(x=>({
@@ -1448,6 +1483,127 @@ function fitPaper(page){
  }
  if(table.offsetHeight>height+1)throw Error("PAGE_OVERFLOW")
 }
+const rosterSort=new Intl.Collator("ar",{sensitivity:"base",numeric:true});
+function rosterKey(name){
+ return String(name??"").normalize("NFKC").replace(/[\u0640\u064b-\u065f\u0670\u200b-\u200f]/g,"").replace(/[آأإٱ]/g,"ا").replace(/ى/g,"ي").replace(/\s+/g," ").trim()
+}
+function specialRoster(groups){
+ const people=new Map(),subjects=new Map();
+ for(const g of groups){
+  for(const st of g.students)if(!people.has(st.code))people.set(st.code,{student:st,c:g.c});
+  for(const sub of normalizeClassSubjects(g.c)){
+   const key=norm(rosterKey(sub.name));
+   if(!subjects.has(key))subjects.set(key,{key,name:sub.name})
+  }
+ }
+ const list=[...people.values()].sort((a,b)=>rosterSort.compare(rosterKey(a.student.name),rosterKey(b.student.name))||rosterSort.compare(a.student.code,b.student.code));
+ return {list,subjects:[...subjects.values()]}
+}
+function updateSpecialRoster(){
+ const groups=selectedGroups(),{list,subjects}=specialRoster(groups);
+ $("specialInfo").textContent=groups.length+" مجموعة · "+list.length+" اسم · "+subjects.length+" مادة";
+ $("specialSubjects").textContent=subjects.map(s=>s.name).join("  ·  ");
+ $("specialNames").innerHTML=list.map(({student,c})=>`<li>${esc(student.name)} <small>${esc(c.name)} · ${esc(roomLabel(c.roomNumber))}</small></li>`).join("");
+ $("specialSubmit").disabled=!list.length||specialBusy;
+}
+let specialBusy=false;
+function openSpecial(){
+ if(!selectedGroups().length)return toast("حدّد صفاً أو قاعة فيها أسماء أولاً.","warn");
+ $("specialPanel").classList.remove("hidden");
+ if(!$("specialInputs").children.length){
+  $("specialYear").value=$("schoolYear").value;
+  $("specialInputs").innerHTML=keys.map((k,i)=>`<div class="specialRow">
+   <label>عنوان العمود ${i+1}<input type="text" required maxlength="32" placeholder="مثلاً ${periods[k]}" value="${shortLabels[k]}"></label>
+   <label>محتوى الخانات<select><option value="">فارغة للكتابة</option>${keys.map(f=>`<option value="${f}">${periods[f]}</option>`).join("")}</select></label></div>`).join("");
+ }
+ updateSpecialColumns();updateSpecialRoster();
+ $("specialPanel").scrollIntoView({block:"start",behavior:"smooth"})
+}
+function updateSpecialColumns(){
+ [...$("specialInputs").children].forEach((row,i)=>{
+  row.hidden=i>=Number($("specialCount").value);
+  row.querySelectorAll("input,select").forEach(el=>el.disabled=row.hidden)
+ })
+}
+function specialPlans(roster,opts,records){
+ const {list,subjects}=roster;
+ const items=list.map(({student,c})=>{
+  const values=new Map();
+  if(records){
+   const model=buildStudentModel(student,c,records.get(student.code));
+   for(const r of model.rows)values.set(norm(rosterKey(r.name)),r)
+  }
+  return {student,values}
+ });
+ const plans=[];let start=0;
+ const cap=opts.large?26:56;
+ const parts=chunks(subjects,Math.min(opts.large?12:20,Math.floor(cap/opts.columns.length)));
+ for(const group of chunks(items,opts.large?24:32)){
+  let offset=0;
+  for(const part of parts){
+   plans.push({group,part,start,offset,opts});
+   offset+=part.length
+  }
+  start+=group.length
+ }
+ return plans
+}
+function specialHTML({group,part,start,offset,opts},i,total){
+ const n=opts.columns.length,cols=part.length*n,width=850/cols;
+ const headings=part.map((s,j)=>`<th class="subject-head" colspan="${n}"${pdfTint(offset+j,2)}>${esc(s.name)}</th>`).join("");
+ const labels=part.map((s,j)=>opts.columns.map(col=>`<th class="subgrade"${pdfTint(offset+j,1)}>${esc(col.label)}</th>`).join("")).join("");
+ const body=group.map(({student,values},r)=>{
+  const cells=part.map((s,j)=>{
+   const row=values.get(s.key);
+   return opts.columns.map(col=>row&&col.field?pdfGradeCell(row[col.field],row,col.field==="annual",offset+j):`<td${pdfTint(offset+j)}></td>`).join("")
+  }).join("");
+  return `<tr><td>${start+r+1}</td><td class="a4-name">${esc(student.name)}</td>${cells}</tr>`
+ }).join("");
+ return `<section class="board-a4 sheet specialPaper" style="--num:${Math.min(19,(width-1.8)/1.72,470/group.length)}px;--label:${Math.min(14,width/2.25)}px;--name:${Math.min(16,400/group.length)}px">
+ <div class="board-a4-head"><img src="logo.png" alt=""><div class="board-a4-title"><h2>مدرسة التحدي الأهلية المختلطة</h2><h3>${esc(opts.title)}</h3></div><div class="board-a4-meta">${esc(opts.year)}<br>صفحة ${i+1} من ${total}</div></div>
+ <table class="board-a4-table"><colgroup><col style="width:31px"><col style="width:205px">${"<col>".repeat(cols)}</colgroup>
+ <thead><tr><th rowspan="2">ت</th><th class="a4-name" rowspan="2">اسم الطالب</th>${headings}</tr><tr>${labels}</tr></thead><tbody>${body}</tbody></table>
+ <div class="board-a4-foot"><span>قسم الحوكمة</span><span>من ${start+1} إلى ${start+group.length}</span></div></section>`
+}
+async function downloadSpecial(event){
+ event.preventDefault();
+ if(specialBusy)return;
+ const groups=selectedGroups(),roster=specialRoster(groups);
+ if(!roster.list.length)return toast("حدّد صفاً أو قاعة فيها أسماء.","warn");
+ const opts={title:$("specialTitle").value.trim(),year:$("specialYear").value.trim(),large:$("specialSize").value==="large",
+ columns:[...$("specialInputs").children].filter(r=>!r.hidden).map(r=>({label:r.querySelector("input").value.trim(),field:r.querySelector("select").value}))};
+ if(!opts.title||!opts.columns.length||opts.columns.some(x=>!x.label))return toast("اكتب اسم الصف وكل عناوين الأعمدة.","warn");
+ const needsGrades=opts.columns.some(col=>col.field);
+ if(needsGrades&&dirtyGradeStudents.size)return toast("احفظ الدرجات المعدلة قبل إدراجها في البورد الخاص.","warn");
+ const btn=$("specialSubmit"),host=$("specialHost");
+ specialBusy=true;btn.disabled=true;
+ try{
+  let records=null;
+  if(needsGrades){
+   btn.textContent="جاري قراءة الدرجات…";
+   records=new Map(await tahadiLimitedReads(roster.list,8,async ({student})=>{
+    const data=await dbGet("grades/"+encodeURIComponent(student.code));
+    if(data!==null&&(typeof data!=="object"||Array.isArray(data)))throw Error("INVALID_GRADES");
+    return [student.code,data||{}]
+   }))
+  }
+  const plans=specialPlans(roster,opts,records);
+  const pdf=new window.jspdf.jsPDF({orientation:"landscape",unit:"mm",format:"a4",compress:true});
+  for(let i=0;i<plans.length;i++){
+   btn.textContent=`تجهيز الصفحة ${i+1} من ${plans.length}`;
+   host.innerHTML=specialHTML(plans[i],i,plans.length);
+   const page=host.firstElementChild;
+   await waitImages(page);await document.fonts?.ready;await waitPaint();fitPaper(page);
+   const canvas=await html2canvas(page,{scale:3,useCORS:true,backgroundColor:"#fff",logging:false,width:1123,height:794,windowWidth:1123,windowHeight:794});
+   if(i)pdf.addPage("a4","landscape");
+   pdf.addImage(canvas.toDataURL("image/png"),"PNG",0,0,297,210,undefined,"FAST");
+   canvas.width=canvas.height=1
+  }
+  pdf.save("بورد_"+fileSafe(opts.title)+".pdf");toast("تم تجهيز البورد الخاص.","success")
+ }catch(e){console.error("SPECIAL_BOARD",e);toast("تعذر تجهيز البورد الخاص. تحقق من الاتصال وحاول مجدداً.","error")}
+ finally{host.innerHTML="";specialBusy=false;btn.textContent="تحميل البورد الخاص PDF";btn.disabled=!selectedGroups().length}
+}
+
 async function downloadBoardPDF(){
  if(!ACTIVE_GROUPS.length)return toast("ادخل إلى البورد أولاً.","warn");
  if(dirtyGradeStudents.size)return toast("احفظ الدرجات المعدلة قبل تحميل PDF.","warn");
