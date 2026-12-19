@@ -214,6 +214,9 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
  .single .grade-board .subgrade{min-width:31px;width:32px}
  .single .grade-board .board-grade-input{width:32px}
 }
+.sheet .board-a4-table .pdf-grade.critical{color:#984100;text-decoration:underline}
+.sheet .board-a4-table .pdf-grade.annual.critical{color:#111;text-decoration:underline}
+.sheet .board-a4-table .pdf-grade.fail{color:#b00020;text-decoration:underline}
 </style>
 </head>
 
@@ -438,11 +441,19 @@ function visibleGrades(){
  const hasTerm=terms.some(k=>fields.includes(k));
  return keys.filter(k=>fields.includes(k)||k==="annual"||(!hasTerm&&terms.includes(k)))
 }
-function headers(subjects,person,print=false){
+function pdfTint(index,level=0){
+ const hue=Math.round((208+index*137.508)%360);
+ return ` style="background-color:hsl(${hue},68%,${[93,86,78][level]}%)"`
+}
+function pdfText(v){
+ const text=rawText(v);
+ return !text||/^[-–—−]+$/.test(text)?"":esc(text)
+}
+function headers(subjects,person,print=false,offset=0){
  const fields=print?selectedForPrint():visibleGrades();
  const n=fields.length,span=n>1?2:1;
- const subjectHeads=subjects.map(s=>`<th colspan="${n}" class="subject-head">${esc(s.name)}</th>`).join("");
- const sub=n===1?"":`<tr>${subjects.map(()=>fields.map(k=>`<th class="subgrade" title="${periods[k]}">${shortLabels[k]}</th>`).join("")).join("")}</tr>`;
+ const subjectHeads=subjects.map((s,i)=>`<th${print?pdfTint(offset+i,2):""} colspan="${n}" class="subject-head">${esc(s.name)}</th>`).join("");
+ const sub=n===1?"":`<tr>${subjects.map((s,i)=>fields.map(k=>`<th${print?pdfTint(offset+i,1):""} class="subgrade" title="${periods[k]}">${shortLabels[k]}</th>`).join("")).join("")}</tr>`;
  const prefix=print?"a4-":"";
  return `<thead><tr><th rowspan="${span}" class="${prefix}seq">ت</th><th rowspan="${span}" class="${prefix}name">اسم ${esc(person)}</th>${subjectHeads}<!--results--></tr>${sub}</thead>`
 }
@@ -455,8 +466,8 @@ function results(model,rules){
  const avg=boardAverageForRules(model,rules);
  return [avg===""?"—":avg,failedSubjectCount(model),...(rules.ministerial.enabled?[ministerialStatus(model,rules.ministerial).text]:[]),...(rules.exemption.enabled?[exemptionStatus(model,rules.exemption).text]:[])]
 }
-function boardHead(subjects,person,rules,print=false){
- return headers(subjects,person,print).replace("<!--results-->",resultLabels(rules).map(x=>`<th class="result-head" rowspan="${(print?fields:visibleGrades()).length>1?2:1}">${x}</th>`).join(""))
+function boardHead(subjects,person,rules,print=false,offset=0){
+ return headers(subjects,person,print,offset).replace("<!--results-->",resultLabels(rules).map(x=>`<th class="result-head" rowspan="${(print?fields:visibleGrades()).length>1?2:1}">${x}</th>`).join(""))
 }
 let RULE_PREVIEW=null;
 let toastTimer=0;
@@ -1386,9 +1397,9 @@ function downloadExcel(){
 function waitImages(root){return Promise.all([...root.querySelectorAll("img")].map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve})))}
 function waitPaint(){return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))}
 function fileSafe(v){return String(v||"بورد").replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g,"_")}
-function pdfGradeCell(value,row,annual=false){
+function pdfGradeCell(value,row,annual=false,index=0){
  const state=gradeState(value,row,annual);
- return`<td class="pdf-grade ${annual?"annual":"term"} ${state}">${esc(gradeDisplay(value))}</td>`
+ return`<td${pdfTint(index)} class="pdf-grade ${annual?"annual":"term"} ${state}">${pdfText(gradeDisplay(value))}</td>`
 }
 function chunks(list,limit){
  const count=Math.ceil(list.length/limit);
@@ -1414,11 +1425,11 @@ function pdfPageHTML({g,rules,part,group,start,offset},index,total){
  const cols=part.length*fields.length,extra=resultLabels(rules).length;
  const width=(849-extra*49)/cols;
  const size=Math.min(19,(width-1.8)/1.72,470/group.length);
- const rows=group.map((model,i)=>`<tr><td>${start+i+1}</td><td class="a4-name">${esc(model.student.name)}</td>${model.rows.slice(offset,offset+part.length).map(r=>fields.map(k=>pdfGradeCell(r[k],r,k==="annual")).join("")).join("")}${results(model,rules).map(v=>`<td class="result-cell">${esc(v)}</td>`).join("")}</tr>`).join("");
+ const rows=group.map((model,i)=>`<tr><td>${start+i+1}</td><td class="a4-name">${esc(model.student.name)}</td>${model.rows.slice(offset,offset+part.length).map((r,j)=>fields.map(k=>pdfGradeCell(r[k],r,k==="annual",offset+j)).join("")).join("")}${results(model,rules).map(v=>`<td class="result-cell">${pdfText(v)}</td>`).join("")}</tr>`).join("");
  return `<section class="board-a4 sheet" style="--num:${size}px;--label:${Math.min(13,width/2.4)}px;--name:${Math.min(16,400/group.length)}px">
  <div class="board-a4-head"><img src="logo.png" alt=""><div class="board-a4-title"><h2>مدرسة التحدي الأهلية المختلطة</h2><h3>${esc(g.c.name)} — ${g.gender==="female"?"بنات":"بنين"} · ${titleOfBoard()}</h3></div><div class="board-a4-meta">${esc($("schoolYear").value)}<br>صفحة ${index+1} من ${total}</div></div>
- <table class="board-a4-table"><colgroup><col style="width:31px"><col style="width:205px">${'<col>'.repeat(cols)}${'<col style="width:49px">'.repeat(extra)}</colgroup>${boardHead(part,personLabel(g.c,g.gender),rules,true)}<tbody>${rows}</tbody></table>
- <div class="board-a4-foot"><span>قسم الحوكمة</span><span>${fields.map(k=>shortLabels[k]+" = "+periods[k]).join("　")}</span><span>— غير مسجّلة</span></div></section>`
+ <table class="board-a4-table"><colgroup><col style="width:31px"><col style="width:205px">${'<col>'.repeat(cols)}${'<col style="width:49px">'.repeat(extra)}</colgroup>${boardHead(part,personLabel(g.c,g.gender),rules,true,offset)}<tbody>${rows}</tbody></table>
+ <div class="board-a4-foot"><span>قسم الحوكمة</span><span>${fields.map(k=>shortLabels[k]+" = "+periods[k]).join("　")}</span><span></span></div></section>`
 }
 function fitPaper(page){
  const table=page.querySelector("table"),head=page.querySelector(".board-a4-head"),foot=page.querySelector(".board-a4-foot");
