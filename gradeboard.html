@@ -195,6 +195,25 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
 .single .grade-board .board-grade-input:focus{outline:2px solid #075fcf}
 .single .grade-board td.critical .board-grade-input{background:transparent}
 .single .grade-board td.annual:not(.fail):not(.critical){background:#e6f6f0;color:#086447}
+
+.board-groups{grid-template-columns:minmax(0,1fr)}
+.board-group,.board-stage,.board-viewport{min-width:0;max-width:100%}
+.single .board-viewport{overflow-x:hidden;overflow-y:auto;scrollbar-gutter:stable}
+.single .grade-board :is(th,td){padding:4px 2px}
+.single .grade-board .subgrade{min-width:34px;width:36px;font:700 12px Arial,Tahoma}
+.single .grade-board .board-grade-input{width:38px;padding:0;font-size:16px}
+.single .grade-board .readonly-grade{min-width:29px;font-size:16px}
+.single .grade-board .subject-head{min-width:56px;width:68px;overflow-wrap:anywhere}
+.single .grade-board .subject-head[colspan]:not([colspan="1"]){width:auto}
+.single .grade-board .name{width:175px;min-width:145px;overflow-wrap:anywhere}
+.single .grade-board .seq{width:28px;min-width:25px}
+@media(max-width:600px){
+ .single .grade-board .name{min-width:98px;width:105px}
+ .single .grade-board :is(th,td){padding-inline:1px}
+ .single .grade-board .subject-head{min-width:45px;width:53px}
+ .single .grade-board .subgrade{min-width:31px;width:32px}
+ .single .grade-board .board-grade-input{width:32px}
+}
 </style>
 </head>
 
@@ -262,7 +281,7 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
     <button class="btn btn-soft" onclick="changeBoardZoom(-.25)">تصغير −</button>
     <button class="btn btn-soft" onclick="resetBoardZoom()">ملاءمة الشاشة</button>
     <button class="btn btn-soft" onclick="changeBoardZoom(.25)">تكبير +</button>
-    <span style="color:#475569;font-size:11px">اسحب الجدول أفقياً لعرض بقية المواد. الشرطة (—) تعني عدم توفر الدرجة.</span>
+    <span style="color:#475569;font-size:11px">تظهر جميع المواد بعرض الشاشة تلقائياً. بعد التكبير اضغط «ملاءمة الشاشة» للعودة. الشرطة (—) تعني عدم توفر الدرجة.</span>
    </div>
 
    <div id="rulesPanel" class="rules-panel hidden">
@@ -1105,25 +1124,60 @@ function renderAllBoards(){
  $("summary").innerHTML=`<span class="badge blue">${fields.length} من ٥</span><span class="badge green">${totalStudents} اسم</span><span class="badge orange">${fields.map(k=>shortLabels[k]+" = "+periods[k]).join(" · ")}</span>`;
  if(EDIT_MODE)$("summary").innerHTML+=`<span class="badge green">يمكن تعديل الرياضة والفنية. يظهر السعي فور اكتمال الدرجات الثلاث. اضغط حفظ الدرجات لتثبيت التعديل.</span>`;
  $("boardGroups").innerHTML=ACTIVE_GROUPS.map(renderBoardGroup).join("");
- requestAnimationFrame(()=>requestAnimationFrame(fitAllBoards))
+ fitAllBoards();
+ scheduleBoardFit()
 }
 function fitOneBoard(groupEl){
  const viewport=groupEl.querySelector(".board-viewport"),stage=groupEl.querySelector(".board-stage"),table=groupEl.querySelector(".grade-board");
- if(!viewport||!stage||!table)return;
- table.style.zoom=BOARD_ZOOM;viewport.style.overflow="auto";
- const first=table.tHead?.rows[0];if(first)table.style.setProperty("--head",first.offsetHeight+"px")
+ if(!table||!stage||!viewport||!viewport.clientWidth)return;
+ viewport.style.overflowX=BOARD_ZOOM>1?"auto":"hidden";
+ stage.style.height="";stage.style.width="";stage.style.maxWidth="none";
+ table.style.width="max-content";table.style.zoom="1";table.style.transform="none";table.style.minWidth="0";
+ const natural=Math.max(table.scrollWidth,table.getBoundingClientRect().width,1);
+ const available=Math.max(1,viewport.clientWidth-2);
+ const wide=Math.max(natural,available);
+ table.style.width=wide+"px";
+ const factor=available/wide*BOARD_ZOOM;
+ const first=table.tHead?.rows[0];
+ if(first)table.style.setProperty("--head",first.offsetHeight+"px");
+ // Use layout zoom to keep table headers sticky. Fall back to a scaled stage on older WebViews.
+ table.style.zoom=String(factor);
+ let actual=table.getBoundingClientRect().width;
+ const target=available*BOARD_ZOOM;
+ if(actual>target+1||actual<target-2){
+  table.style.zoom="1";
+  const scale=target/Math.max(1,table.getBoundingClientRect().width,table.scrollWidth);
+  table.style.transformOrigin="top right";
+  table.style.transform="scale("+scale+")";
+  stage.style.width=Math.ceil(target)+"px";
+  stage.style.height=Math.ceil(table.offsetHeight*scale)+"px";
+  stage.style.overflow="clip";
+ }else{
+  stage.style.overflow="visible";
+ }
+ if(BOARD_ZOOM<=1)viewport.scrollLeft=0
 }
-function fitAllBoards(){document.querySelectorAll(".board-group").forEach(fitOneBoard);$("zoomValue").textContent=`${Math.round(BOARD_ZOOM*100)}%`}
-function changeBoardZoom(delta){BOARD_ZOOM=Math.max(.5,Math.min(3,BOARD_ZOOM+delta));fitAllBoards()}
-function resetBoardZoom(){BOARD_ZOOM=1;
- {
-  for(const table of document.querySelectorAll(".single .grade-board")){
-   table.style.zoom=1;table.style.minWidth="0";
-   BOARD_ZOOM=Math.min(BOARD_ZOOM,table.closest(".board-viewport").clientWidth/table.offsetWidth);
-   table.style.minWidth="";
-  }
- }fitAllBoards()}
-let resizeTimer=0;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(fitAllBoards,100)});
+function fitAllBoards(){
+ document.querySelectorAll(".board-group").forEach(fitOneBoard);
+ $("zoomValue").textContent=BOARD_ZOOM===1?"ملاءمة الشاشة":Math.round(BOARD_ZOOM*100)+"%"
+}
+function changeBoardZoom(delta){BOARD_ZOOM=Math.max(.5,Math.min(8,BOARD_ZOOM+delta));fitAllBoards()}
+function resetBoardZoom(){BOARD_ZOOM=1;fitAllBoards()}
+let fitFrame=0;
+function scheduleBoardFit(){
+ if(fitFrame)return;
+ fitFrame=requestAnimationFrame(()=>{fitFrame=0;fitAllBoards()})
+}
+window.addEventListener("resize",scheduleBoardFit);
+window.addEventListener("orientationchange",scheduleBoardFit);
+if(typeof ResizeObserver!=="undefined"){
+ let lastWidth=0;
+ new ResizeObserver(entries=>{
+  const width=entries[0].contentRect.width;
+  if(width!==lastWidth){lastWidth=width;scheduleBoardFit()}
+ }).observe($("boardGroups"))
+}
+document.fonts?.ready.then(scheduleBoardFit);
 
 /* =========================
    تعديل وحفظ الدرجات
