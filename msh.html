@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -38,74 +37,46 @@
 .state-filter.active{color:#fff;background:var(--blue);border-color:var(--blue);box-shadow:0 4px 14px rgba(7,95,207,.18)}
 .state-filter span{opacity:.8;font-size:9px}
 .print-help{margin-top:9px;padding:10px 13px;border-radius:12px;color:#3c5b7a;background:#f3f8ff;font-size:10px;line-height:1.8}
-/* المعاينة تظهر صفحة A4 حقيقية قابلة للتكبير والتصغير دون تغيير قياسات الطباعة */
+/* معاينة صور التقرير وحفظها بنفس الدقة */
 .report-modal{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;background:rgba(17,30,51,.87);backdrop-filter:blur(13px)}
 .report-modal.hidden{display:none!important}
 .report-toolbar{width:100%;min-height:70px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px max(14px,calc((100vw - 1140px)/2));background:#fff;border-bottom:1px solid #dbe4ef;flex:none}
 .report-toolbar-title{min-width:0}.report-toolbar-title strong{display:block;font-size:13px;color:#172033}.report-toolbar-title small{display:block;font-size:9px;color:#667085;margin-top:5px;line-height:1.65}
 .report-toolbar-buttons{display:flex;gap:8px;flex-wrap:wrap}.report-toolbar-buttons button{min-height:42px;padding:8px 14px;white-space:nowrap}
-.report-modal-scroll{width:100%;height:100%;overflow:auto;overscroll-behavior:contain;padding:18px 8px 40px}
-.report-pages{width:100%;display:flex;align-items:center;flex-direction:column;gap:18px}
-.report-scale{position:relative;flex:none;box-shadow:0 15px 60px #0006;background:#fff;overflow:visible}
-.report-sheet{position:absolute;right:0;top:0;width:794px;height:1123px;background:#fff;overflow:hidden;direction:rtl;color:#172033;transform-origin:top right;font-family:Tahoma,Arial,sans-serif;box-sizing:border-box}
-.report-sheet:before{content:'';position:absolute;top:0;right:0;left:0;height:10px;background:linear-gradient(90deg,#064594,#075fcf,#0aa5cb)}
-.report-sheet-inner{height:100%;padding:35px 39px 30px;display:flex;flex-direction:column}
-.report-letterhead{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:2px solid #174b88;padding-bottom:14px}
-.report-school{display:flex;align-items:center;gap:13px}.report-school img{height:59px;width:59px;object-fit:contain}
-.report-school strong{display:block;font-size:19px;color:#06469c;line-height:1.4}.report-school small{display:block;font-size:11px;font-weight:800;color:#607089;margin-top:4px}
-.report-doc-id{text-align:left;font-size:10px;line-height:2;color:#526277;font-weight:900}
-.report-heading{text-align:center;margin:16px 0 14px}.report-heading h2{font-size:19px;color:#133c70;margin:0 0 7px;font-weight:900}.report-heading p{font-size:11px;color:#526277;margin:0}
-.report-details{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:7px;margin-bottom:12px}
-.report-detail{background:#f5f8fc;border:1px solid #dce6f2;padding:10px 10px;border-radius:7px}
-.report-detail small{display:block;font-size:9px;color:#68798e;margin-bottom:5px;font-weight:800}
-.report-detail strong{display:block;font-size:12px;font-weight:900;overflow-wrap:anywhere}
-.report-totals{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:14px}
-.report-total{padding:8px 2px;border-radius:7px;border:1px solid #dce6f2;text-align:center;background:#f9fbff}
-.report-total b{display:block;font-size:15px;color:#133c70}.report-total small{display:block;font-size:8px;color:#62748a;margin-top:4px;font-weight:900}
-.report-total.is-absent b{color:#c62828}.report-total.is-late b{color:#b9660b}.report-total.is-present b{color:#087e4b}.report-total.is-excused b{color:#7441ba}.report-total.is-escape b{color:#9c2237}
-.report-attendance-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}
-.report-attendance-table th{background:#075fcf;color:#fff;font-weight:900;text-align:center;padding:10px 7px;border:1px solid #075fcf}
-.report-attendance-table td{border:1px solid #d0dbe8;padding:8px 7px;text-align:center;height:28px;line-height:1.5}
-.report-attendance-table tbody tr:nth-child(even){background:#f7faff}
-.report-attendance-table td:nth-child(2){text-align:right;font-size:11px;font-weight:900}
-.report-state{display:inline-block;min-width:60px;padding:4px 7px;border-radius:5px;font-weight:900;font-size:10px}
-.report-state.is-present{color:#087e4b;background:#eaf9f0}.report-state.is-absent{color:#c62828;background:#fff0f0}.report-state.is-excused{color:#7441ba;background:#f3ecff}.report-state.is-late{color:#b9660b;background:#fff5e6}.report-state.is-escape{color:#9c2237;background:#fff0f3}
-.report-table-empty{padding:35px;text-align:center;color:#667085;border:1px solid #d9e4ef}
-.report-grow{flex:1;min-height:12px}
-.report-notes{border:1px solid #cddded;border-radius:7px;background:#f8fbff;padding:10px 12px;margin-top:10px}
-.report-notes strong{font-size:10px;color:#134678}.report-notes p{font-size:10px;line-height:1.8;color:#344054;margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.report-signature{margin-top:12px;display:flex;flex-direction:column;gap:9px;align-items:stretch}
-.report-supervisor{width:100%;border:1.7px solid #7596bb;background:#f7faff;border-radius:9px;padding:11px 15px;text-align:center}
-.report-supervisor small{font-size:10px;display:block;font-weight:900;color:#667085}
-.report-supervisor strong{font-size:14px;color:#143e70;display:block;margin-top:8px}
-.report-supervisor-note{width:100%;border:1px solid #cddded;border-radius:9px;background:#fcfdff;padding:10px 13px;text-align:right}
-.report-supervisor-note small{display:block;font-weight:900;color:#134678;font-size:10px;margin-bottom:5px}
-.report-supervisor-note p{font-size:10px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;color:#344054;margin:0}
-.report-pagefoot{margin-top:11px;padding-top:8px;border-top:1px solid #d9e2ec;display:flex;justify-content:space-between;color:#7a889c;font-size:9px;font-weight:800}
-.report-unsaved{display:inline-block;font-size:10px;background:#fff1e5;border:1px solid #f2ca94;color:#924d04;border-radius:7px;margin:8px auto 0;padding:5px 12px;font-weight:900}
-.report-long-notes{padding:20px;border:1px solid #cddded;border-radius:10px;background:#fafcff;white-space:pre-wrap;line-height:2.1;font-size:13px;overflow-wrap:anywhere}
-/* A4 report: repeated notes, compact code column, consistent margins. */
-.report-sheet-inner{padding:28px 36px 24px}
-.report-heading{margin:12px 0 10px}
-.report-heading h2{font-size:17px}
-.report-totals{margin-bottom:9px}
-.report-total{padding:6px 2px}
-.report-attendance-table th{padding:8px 5px;font-size:10px}
-.report-attendance-table td{padding:6px 5px;height:27px;font-size:10px}
-
-.report-attendance-table td:nth-child(2){font-size:10px}
-.report-signature{margin-top:7px;gap:7px}
-.report-supervisor{padding:8px 11px}
-.report-supervisor strong{margin-top:4px;font-size:12px}
-.report-supervisor-note{padding:8px 10px}
-.report-supervisor-note p{font-size:9px;line-height:1.5}
-.report-sheet.is-medium .report-supervisor-note p{font-size:8.5px;line-height:1.45}
-.report-sheet.is-long .report-supervisor-note p{font-size:8px;line-height:1.4}
-.report-sheet.is-very-long .report-supervisor-note p{font-size:7.3px;line-height:1.38}
-.report-sheet.is-very-long .report-supervisor-note{padding:7px 9px}
-.report-pagefoot{margin-top:7px;padding-top:6px}
-
-@media(max-width:600px){.main{padding:10px 9px 60px}.hero{border-radius:17px}.card{border-radius:16px;padding:13px}.card-title{align-items:flex-start;flex-wrap:wrap}.status{flex-wrap:wrap;gap:5px}.status button{min-width:115px}.class-grid{gap:8px}.class-button{min-height:105px;padding:11px 12px}.student-row{border-radius:12px}.summary{grid-template-columns:repeat(3,minmax(0,1fr))}.summary-item{padding:9px 3px}.summary-item strong{font-size:20px}.report-toolbar{padding:9px 10px;align-items:flex-start;flex-wrap:wrap}.report-toolbar-title{width:100%}.report-toolbar-buttons{width:100%}.report-toolbar-buttons button{flex:1}.report-modal-scroll{padding:12px 4px 40px}}
+.report-modal-scroll{width:100%;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:18px 8px calc(28px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+#toast{z-index:350}
+.report-toolbar{padding-top:max(11px,env(safe-area-inset-top));flex-wrap:wrap}
+.report-toolbar-title{flex:1 1 280px}.report-toolbar-title small{font-size:11px;color:#51677d}
+.report-toolbar-buttons{align-items:center;justify-content:center}
+.report-toolbar-buttons [hidden]{display:none!important}
+#reportPicker{border:1px solid #ceddeb;min-height:42px;border-radius:12px;background:#f5f8fc;color:#153c5e;font-size:12px;font-weight:700;padding:6px 10px}
+#reportDownloadPng{background:#00786b}#reportSharePng{color:#096257;background:#def6ee}
+#reportCloseBtn{color:#475467;background:#f2f5fa}
+.report-pages{width:min(100%,790px);margin:0 auto}
+.report-image{width:100%;height:auto;display:block;-webkit-touch-callout:default}
+@media screen{
+ .report-image:not(.is-current){display:none}
+ .report-image{border-radius:10px;box-shadow:0 9px 35px #0003}
+}
+@media(max-width:880px){
+ .report-toolbar{gap:8px;justify-content:center}
+ .report-toolbar-title{flex:1 1 100%;text-align:center}
+ .report-toolbar-buttons{width:100%;gap:6px}
+ .report-toolbar-buttons button,.report-toolbar-buttons select{flex:1 1 auto}
+ .report-toolbar-buttons button{padding:8px 10px}
+ .report-modal-scroll{padding:12px 5px calc(20px + env(safe-area-inset-bottom))}
+}
+@media(max-width:600px){
+ .report-toolbar{padding-right:8px;padding-left:8px}
+ .report-toolbar-title strong{font-size:12px}
+ .report-toolbar-title small{font-size:10px}
+ #reportPicker{flex-basis:100%}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .report-toolbar{padding:5px 8px;min-height:0}.report-toolbar-title{display:none}
+ .report-toolbar-buttons button,#reportPicker{min-height:35px;flex:1 1 auto}
+}
+@media(max-width:600px){.main{padding:10px 9px 60px}.hero{border-radius:17px}.card{border-radius:16px;padding:13px}.card-title{align-items:flex-start;flex-wrap:wrap}.status{flex-wrap:wrap;gap:5px}.status button{min-width:115px}.class-grid{gap:8px}.class-button{min-height:105px;padding:11px 12px}.student-row{border-radius:12px}.summary{grid-template-columns:repeat(3,minmax(0,1fr))}.summary-item{padding:9px 3px}.summary-item strong{font-size:20px}}
 @media print{
  @page{size:210mm 297mm;margin:0}
  html,body{width:210mm!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -114,69 +85,9 @@
  #reportModal .report-toolbar{display:none!important}
  #reportModal .report-modal-scroll{display:block!important;width:210mm!important;height:auto!important;overflow:visible!important;padding:0!important;margin:0!important}
  #reportModal .report-pages{display:block!important;width:210mm!important;gap:0!important}
- #reportModal .report-scale{width:210mm!important;height:297mm!important;position:relative!important;margin:0!important;padding:0!important;box-shadow:none!important;break-after:page;page-break-after:always;overflow:hidden!important}
- #reportModal .report-scale:last-child{break-after:auto;page-break-after:auto}
- #reportModal .report-sheet{position:absolute!important;right:0!important;top:0!important;width:210mm!important;height:297mm!important;transform:none!important;transform-origin:top right!important;box-shadow:none!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+ #reportModal .report-image{width:210mm!important;height:296.8mm!important;display:block!important;margin:0!important;box-shadow:none!important;border-radius:0!important;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}
+ #reportModal .report-image:last-child{break-after:auto;page-break-after:auto}
 }
-
-/* === A4 report edition: code column removed, notes emphasized, preview/print 100% === */
-.report-modal-scroll{overflow:auto!important;direction:rtl;-webkit-overflow-scrolling:touch}
-.report-pages{width:max-content!important;min-width:794px;max-width:none!important;margin:0 auto;align-items:stretch}
-.report-scale{width:794px!important;height:1123px!important;flex:0 0 1123px}
-.report-sheet{width:794px!important;height:1123px!important;transform:none!important;zoom:1!important}
-.report-attendance-table th:nth-child(2),.report-attendance-table td:nth-child(2){font-size:12px!important;text-align:right;font-weight:900}
-.report-attendance-table th{font-size:11px!important}
-.report-attendance-table td{height:29px!important}
-.report-supervisor-note{padding:12px 14px!important;background:#f3f8ff!important;border:2px solid #96bce8!important}
-.report-supervisor-note small{font-size:13px!important;font-weight:900!important;color:#0a448a!important}
-.report-supervisor-note p{font-size:14px!important;line-height:1.7!important;color:#142e51!important;font-weight:900!important}
-.report-sheet.is-medium .report-supervisor-note p{font-size:12.5px!important;line-height:1.6!important}
-.report-sheet.is-long .report-supervisor-note p{font-size:11px!important;line-height:1.5!important}
-.report-sheet.is-very-long .report-supervisor-note p{font-size:10px!important;line-height:1.45!important}
-.report-pagefoot{font-size:9px}
-@media(max-width:820px){.report-modal-scroll{padding:10px 10px 38px!important}.report-toolbar-buttons .btn{flex:1 1 120px}}
-@media print{
- @page{size:A4 portrait;margin:0}
- html,body{zoom:1!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
- #reportModal .report-pages{display:block!important;width:210mm!important;min-width:210mm!important;margin:0!important}
- #reportModal .report-scale{width:210mm!important;height:297mm!important;min-height:297mm!important;transform:none!important;zoom:1!important;break-inside:avoid!important;page-break-inside:avoid!important}
- #reportModal .report-sheet{width:210mm!important;height:297mm!important;transform:none!important;zoom:1!important}
-}
-
-
-/* حجم الملاحظة متغيّر وفق عدد السطور فعليًا، وليس مربعًا ثابتًا */
-.report-supervisor-note{
-  width:100%;
-  height:auto!important;
-  min-height:var(--note-box-height,74px);
-  box-sizing:border-box;
-  padding:10px 13px!important;
-}
-.report-supervisor-note small{margin-bottom:6px!important}
-.report-supervisor-note p,
-.report-sheet.is-medium .report-supervisor-note p,
-.report-sheet.is-long .report-supervisor-note p,
-.report-sheet.is-very-long .report-supervisor-note p{
-  font-size:var(--note-font-size,14px)!important;
-  line-height:var(--note-line-height,22.4px)!important;
-  font-weight:900!important;
-  margin:0!important;
-  white-space:pre-wrap!important;
-  overflow-wrap:anywhere!important;
-}
-.report-signature{flex:none!important;min-height:0!important}
-
-/* التقرير اليومي: عرض حالات عدم الحضور الاعتيادي فقط، ورسالة شكر عند انتظام الجميع */
-.report-totals.report-incidents-only{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:11px}
-.report-all-present{
- min-height:350px;display:flex;align-items:center;justify-content:center;
- flex-direction:column;gap:20px;margin-top:8px;padding:30px 38px;
- border:2px solid #b7d9c9;border-radius:15px;
- background:linear-gradient(160deg,#f3fff8 0%,#ffffff 90%);text-align:center;
-}
-.report-all-present-title{font-size:27px;line-height:1.65;color:#087849;font-weight:900}
-.report-all-present-text{font-size:17px;line-height:2.05;color:#203d35;font-weight:900;max-width:610px}
-.report-attendance-table th:nth-child(2),.report-attendance-table td:nth-child(2){text-align:right!important}
 
 
 /* Attendance supervisor: clear confirmations, historic dates, cumulative rankings. */
@@ -257,7 +168,19 @@
   <section class="card hidden" id="studentsCard"><div class="card-title"><div><h2>أسماء الطلاب وحالاتهم</h2><p>الحالة الافتراضية «حاضر»، غيّر فقط الطالب الغائب أو المتأخر أو المجاز أو الهارب.</p></div><span id="studentsNumber" class="pill">0 طالب</span></div><div class="summary" id="summary"></div><div class="state-filters" id="stateFilters" aria-label="تصفية حسب حالة الطالب"></div><div class="student-list" id="studentList" style="margin-top:13px"></div><div class="field" style="margin-top:16px"><label for="dayNotes">ملاحظات اليوم الخاصة بالصف</label><textarea id="dayNotes" maxlength="1500" placeholder="ملاحظات المشرف عن حضور هذا الصف في اليوم المحدد (اختياري)"></textarea></div><p id="saveInfo" class="save-note">التغييرات تُحفظ كمسودة على هذا الجهاز؛ لا تُرسل إلى سجلات المدرسة إلا بعد الضغط على «حفظ» مع توفر الإنترنت.</p><div class="actions"><button class="btn btn-success" id="saveBtn" type="button">حفظ</button><button class="btn btn-neutral" id="printBtn" type="button">معاينة تقرير اليوم</button></div></section>
 <div id="savePreviewNotice" class="hidden" aria-live="polite"></div></main>
 <div id="reportModal" class="report-modal hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
- <div class="report-toolbar"><div class="report-toolbar-title"><strong id="reportModalTitle">معاينة التقرير اليومي للصف</strong><small id="reportModalHint">صف واحد • تاريخ واحد • طباعة A4</small></div><div class="report-toolbar-buttons"><button class="btn btn-primary" type="button" id="reportPrintConfirm">طباعة A4</button><button class="btn btn-success" type="button" id="reportSharePdf">مشاركة / حفظ PDF</button><button class="btn btn-neutral" type="button" id="reportCloseBtn">إغلاق المعاينة</button></div></div>
+ <div class="report-toolbar">
+  <div class="report-toolbar-title">
+   <strong id="reportModalTitle">معاينة تقرير الحضور والغياب</strong>
+   <small id="reportModalHint" role="status" aria-live="polite"></small>
+  </div>
+  <div class="report-toolbar-buttons">
+   <select id="reportPicker" aria-label="اختيار صورة التقرير" hidden></select>
+   <button class="btn btn-success" type="button" id="reportDownloadPng" disabled>تحميل الصورة</button>
+   <button class="btn btn-neutral" type="button" id="reportSharePng" hidden>مشاركة الصورة</button>
+   <button class="btn btn-neutral" type="button" id="reportPrintConfirm" disabled>طباعة A4</button>
+   <button class="btn" type="button" id="reportCloseBtn">إغلاق</button>
+  </div>
+ </div>
  <div class="report-modal-scroll" id="reportScroll"><div class="report-pages" id="reportPages"></div></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -396,7 +319,7 @@ async function loadDay(){const gen=++loadGeneration;dayReadFailed=false;currentD
  else if(remote&&Object.keys(remote).length){for(const s of assigned){if(remote[s.code])recordStatuses[s.code]=makeStatus(remote[s.code])}dayNotes=String(Object.values(remote).find(x=>typeof x?.note==='string'&&x.note.trim())?.note||'');currentlySaved=hasRemote;dirty=!hasRemote}
  else if(localDraft){for(const s of assigned){if(VALID_STATES.includes(localDraft.statuses?.[s.code]))recordStatuses[s.code]=localDraft.statuses[s.code]}dayNotes=String(localDraft.notes||'');currentlySaved=!!localDraft.saved&&!dayReadFailed&&!navigator.onLine;dirty=!!localDraft.dirty||!currentlySaved}
  $('dayNotes').value=dayNotes;$('saveBtn').disabled=!validSchoolDay(currentDate)||!navigator.onLine;renderAll()}
-function updatePreviewGate(){const allowed=!!(currentClass&&validSchoolDay(currentDate)&&currentlySaved&&!dirty&&!dayReadFailed&&!saving);if($('previewGateNote')){$('previewGateNote').textContent=allowed?'تم حفظ السجل. يمكنك الآن معاينة التقرير وطباعته.':'لحماية السجلات، احفظ الحضور قبل معاينة التقرير.';$('previewGateNote').style.color=allowed?'var(--green)':'var(--orange)'}for(const id of ['reportPreviewBtn','printBtn']){const el=$(id);if(el){el.disabled=!allowed;el.title=allowed?'معاينة التقرير المحفوظ':'احفظ الحضور أولًا ثم افتح المعاينة'}}return allowed}
+function updatePreviewGate(){const allowed=!!(currentClass&&validSchoolDay(currentDate)&&currentlySaved&&!dirty&&!dayReadFailed&&!saving);if($('previewGateNote')){$('previewGateNote').textContent=allowed?'تم حفظ السجل. يمكنك الآن معاينة التقرير وتحميل صورته أو طباعته.':'لحماية السجلات، احفظ الحضور قبل معاينة التقرير.';$('previewGateNote').style.color=allowed?'var(--green)':'var(--orange)'}for(const id of ['reportPreviewBtn','printBtn']){const el=$(id);if(el){el.disabled=!allowed;el.title=allowed?'معاينة التقرير المحفوظ':'احفظ الحضور أولًا ثم افتح المعاينة'}}return allowed}
 function renderAll(){const valid=validSchoolDay(currentDate);const fullAlphabeticalRoster=availableStudents(currentClass);const studentOrdinal=new Map(fullAlphabeticalRoster.map((s,i)=>[String(s.code),i+1]));$('studentsNumber').textContent=availableStudents(currentClass).length+' طالب';$('studentsCard').querySelectorAll('select,textarea').forEach(x=>x.disabled=!valid);$('dayNotes').disabled=!valid;let tally={present:0,absent:0,excused:0,late:0,escape:0};for(const s of availableStudents(currentClass)){const status=recordStatuses[s.code]||'present';tally[status]++} $('summary').innerHTML=VALID_STATES.map(status=>`<div class="summary-item ${status}"><strong>${tally[status]}</strong><span>${LABELS[status]}</span></div>`).join('');$('stateFilters').innerHTML=[['all','الكل',availableStudents(currentClass).length],...VALID_STATES.map(st=>[st,LABELS[st],tally[st]])].map(([st,label,count])=>`<button type="button" class="state-filter ${rosterFilter===st?'active':''}" data-filter="${st}" aria-pressed="${rosterFilter===st}">${label} <span>(${count})</span></button>`).join('');const query=norm($('searchBox').value),rows=fullAlphabeticalRoster.filter(s=>(rosterFilter==='all'||(recordStatuses[s.code]||'present')===rosterFilter)&&(!query||norm(s.name).includes(query)||norm(s.code).includes(query)));$('studentList').innerHTML=rows.length?rows.map((s,i)=>{const v=recordStatuses[s.code]||'present';return `<div class="student-row is-${esc(v)}"><span class="student-sequence" aria-label="التسلسل ${studentOrdinal.get(String(s.code))||i+1}">${studentOrdinal.get(String(s.code))||i+1}</span><div class="student-title"><strong>${esc(s.name||'بدون اسم')}</strong><small>كود الطالب: <span class="student-code-value" dir="ltr">${esc(s.code)}</span>${s.roomNumber?' | القاعة '+esc(s.roomNumber):''}</small></div><select aria-label="حالة ${esc(s.name||s.code)}" class="student-select" data-student="${esc(s.code)}" ${valid?'':'disabled'}>${VALID_STATES.map(st=>`<option value="${st}" ${st===v?'selected':''}>${LABELS[st]}</option>`).join('')}</select></div>`}).join(''):'<div class="empty">لا يوجد طلاب يطابقون البحث.</div>';document.querySelectorAll('[data-student]').forEach(sel=>sel.addEventListener('change',()=>{const code=sel.dataset.student;if(!availableStudents(currentClass).some(s=>s.code===code))return;recordStatuses[code]=sel.value;markDirty();renderAll()}));$('draftBadge').textContent=dirty?'مسودة محلية لم تُرسل':currentlySaved?'تم تحميل سجل محفوظ':'غير محفوظ';$('draftBadge').style.background=dirty?'var(--orange-l)':currentlySaved?'var(--green-l)':'#f1f5fb';$('saveBtn').disabled=!valid||!navigator.onLine||saving||dayReadFailed;updatePreviewGate();$('saveInfo').textContent=dirty?'تم حفظ اختياراتك محليًا على هذا الجهاز. اضغط «حفظ» عند توفر الإنترنت حتى تصل إلى قاعدة المدرسة.':currentlySaved?'يعرض السجل السابق لهذا اليوم. يمكنك تعديل الحالات والضغط على «حفظ» لتحديثه.':'جميع الطلاب «حاضر» افتراضيًا؛ لن يُكتب أي سجل رسمي إلا بعد الضغط على «حفظ».'}
 $('stateFilters').addEventListener('click',event=>{const btn=event.target.closest('[data-filter]');if(!btn)return;const next=btn.dataset.filter;if(next!=='all'&&!VALID_STATES.includes(next))return;rosterFilter=next;renderAll()});
 async function saveDraft(){if(!currentClass||!currentDate||!validSchoolDay(currentDate))return;const o={statuses:{...recordStatuses},notes:dayNotes,saved:currentlySaved,dirty,updatedAt:Date.now()};try{await cacheSet(draftKey(currentClass,currentDate),o)}catch(e){console.warn('DRAFT_SAVE_FAILED',e);notify('تعذر حفظ المسودة محليًا؛ تأكد من مساحة الجهاز')}}
@@ -424,7 +347,7 @@ $('saveBtn').addEventListener('click',async()=>{if(saving||!currentClass)return;
  }catch(e){console.error('ATTENDANCE_SAVE_FAILED',e);dirty=true;await saveDraft();notify(e.message==='PERMISSION_CHANGED'?'تم تغيير صلاحيات المشرف؛ لم يتم الحفظ.':e.message==='INVALID_DAY'?'الجمعة والسبت أو التاريخ المستقبلي غير مسموح.':'تعذر الحفظ في قاعدة البيانات. المسودة موجودة على الجهاز، حاول عند توفر الإنترنت.');setBanner('لم يتم تأكيد حفظ السجلات؛ المسودة محفوظة محليًا.','error')}
  finally{saving=false;$('saveBtn').textContent='حفظ';renderAll()}
 });
-/* تقرير يوم واحد للصف المحدد، متطابق الصفحات على A4، مع تكرار الملاحظة لكل ورقة. */
+/* تقرير يومي بصيغة PNG مع نسخة مطابقة للطباعة. */
 const REPORT_DEFAULT_NOTE='لا توجد ملاحظات من قبل المشرف. تم تنزيل الغياب من السجل كما هي. السادة أولياء الأمور، التفضل بالاطلاع. مع التقدير.';
 const REPORT_NO_INCIDENT_TITLE='لا توجد غيابات لهذا اليوم';
 const REPORT_NO_INCIDENT_MESSAGE='تتقدم إدارة مدرسة التحدي الأهلية المختلطة بخالص الشكر والتقدير إلى السادة أولياء الأمور على حرصهم ومتابعتهم وحث أبنائهم على الالتزام بالدوام المدرسي والانضباط متمنين لطلبتنا دوام التوفيق والنجاح.';
@@ -439,211 +362,376 @@ function reportPrintTitle(){
 function formatReportDate(k){try{return new Intl.DateTimeFormat('ar-IQ',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Baghdad'}).format(new Date(k+'T12:00:00Z'))}catch{return k}}
 function reportChunks(items,size){const out=[];for(let i=0;i<items.length;i+=size)out.push(items.slice(i,i+size));return out.length?out:[[]]}
 function reportTallies(roster){const tally=Object.fromEntries(VALID_STATES.map(st=>[st,0]));for(const student of roster)tally[recordStatuses[student.code]||'present']++;return tally}
-function reportNoteSettings(text){
- // احسب الأسطر بعد لفّ النص بحسب العرض الحقيقي، وليس عدد الحروف وحده.
- // الصندوق يكون قصيرًا للملاحظات القصيرة ويطول مع سطور الملاحظات فقط.
- const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
- const note=String(text||REPORT_DEFAULT_NOTE);
- let font=14,lines=[],lineHeight=22.4,boxHeight=74,rows=13;
- while(font>=9.5){
-  lines=pdfWrap(ctx,note,660,font);
-  lineHeight=Math.round(font*1.6*10)/10;
-  boxHeight=Math.max(74,Math.ceil(51+lines.length*lineHeight));
-  // PDF: table starts at 350; header 32; each student 29; between blocks 18+59+12.
-  // The note ends at y=1064, above the page footer.
-  rows=Math.min(16,Math.floor((1064-350-32-18-59-12-boxHeight)/29));
-  if(rows>=1)break;
-  font-=0.5;
+/* Each preview uses the same PNG bytes that are saved, shared or printed. */
+const REPORT_W=2480, REPORT_H=3508, DESIGN_W=1000, DESIGN_H=1414;
+const REPORT_PALETTE={
+ absent:['#b72e46','#fce8ed'],late:['#985304','#fff0d7'],
+ excused:['#1461a0','#e3f1ff'],escape:['#75429f','#f1e8fc']
+};
+let reportRun=0, reportFiles=[], reportSnapshot=null;
+function validReport(){
+ return !!(updatePreviewGate()&&currentClass&&assignedIds.includes(currentClass)&&validSchoolDay(currentDate))
+}
+function captureReport(){
+ const gender=classGender(classes[currentClass]), roster=reportIncidents();
+ return {id:currentClass,date:currentDate,klass:className(currentClass),label:reportPrintTitle(),
+  dateLabel:formatReportDate(currentDate),section:gender==='female'?'بنات':gender==='mixed'?'مختلط':'بنين',
+  teacher:supervisor.name||'مشرف الحضور والغياب',note:dayNotes.trim()||REPORT_DEFAULT_NOTE,
+  tally:reportTallies(roster),rows:roster.map(s=>({name:s.name||'بدون اسم',state:recordStatuses[s.code]}))}
+}
+function reportFont(size,weight=700){return weight+' '+size+'px Tahoma, Arial, "Noto Sans Arabic", "DejaVu Sans", sans-serif'}
+function writeReport(ctx,value,x,y,size,color,limit,align='right',weight=700,dir='rtl'){
+ ctx.save();ctx.font=reportFont(size,weight);ctx.direction=dir;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=color;
+ const text=String(value??'');
+ const measured=ctx.measureText(text).width;
+ if(measured>limit)ctx.font=reportFont(Math.max(size*.66,size*limit/measured),weight);
+ ctx.fillText(text,x,y,limit);ctx.restore()
+}
+function wrapReport(ctx,value,limit,size){
+ ctx.font=reportFont(size,500);ctx.direction='rtl';
+ const lines=[];
+ for(const paragraph of String(value).replace(/\r\n?/g,'\n').split('\n')){
+  if(!paragraph.trim()){lines.push('');continue}
+  let line='';
+  for(const token of paragraph.trim().split(/\s+/)){
+   const next=line?line+' '+token:token;
+   if(ctx.measureText(next).width<=limit){line=next;continue}
+   if(line)lines.push(line);
+   line=token;
+   if(ctx.measureText(line).width>limit){
+    line='';
+    for(const char of Array.from(token)){
+     if(line&&ctx.measureText(line+char).width>limit){lines.push(line);line=''}
+     line+=char
+    }
+   }
+  }
+  if(line)lines.push(line)
  }
- // If there are many manually inserted new lines, never render over the page edge.
- if(rows<1){throw new Error('REPORT_NOTES_TOO_LONG')}
- return {rows,klass:font<12?'is-very-long':font<14?'is-long':'is-short',
-  font,lineHeight,boxHeight,lines};
+ return lines
 }
-function buildReportPage(roster,chunk,page,totalPages,tally,rowStart,noteText,noteSettings){
- const gender=classGender(classes[currentClass]);
- const hasIncidents=roster.length>0;
- const rows=chunk.map((student,index)=>{
-   const st=recordStatuses[student.code]||'present';
-   return `<tr><td>${rowStart+index+1}</td><td>${esc(student.name||'بدون اسم')}</td><td><span class="report-state is-${st}">${esc(LABELS[st])}</span></td></tr>`;
- }).join('');
- const sums=REPORT_INCIDENT_STATES.map(st=>[LABELS[st],tally[st],st]);
- const rosterBlock=hasIncidents?
- `<div class="report-totals report-incidents-only">${sums.map(([label,val,st])=>`<div class="report-total is-${st}"><b>${val}</b><small>${label}</small></div>`).join('')}</div>
- <table class="report-attendance-table"><colgroup><col style="width:8%"><col style="width:70%"><col style="width:22%"></colgroup><thead><tr><th>ت</th><th>اسم الطالب</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table>`:
- `<div class="report-all-present"><strong class="report-all-present-title">${esc(REPORT_NO_INCIDENT_TITLE)}</strong><p class="report-all-present-text">${esc(REPORT_NO_INCIDENT_MESSAGE)}</p></div>`;
- return `<div class="report-scale"><article class="report-sheet ${noteSettings.klass}" style="--note-font-size:${noteSettings.font}px;--note-line-height:${noteSettings.lineHeight}px;--note-box-height:${noteSettings.boxHeight}px" aria-label="تقرير ${esc(className(currentClass))} الصفحة ${page}"><div class="report-sheet-inner">
- <div class="report-letterhead"><div class="report-school"><img src="logo.png" alt=""><div><strong>مدرسة التحدي الأهلية المختلطة</strong><small>سجلات الحضور والغياب • تقرير يومي</small></div></div><div class="report-doc-id">العام الدراسي 2026–2027<br>صفحة ${page} من ${totalPages}</div></div>
- <div class="report-heading"><h2>${esc(reportPrintTitle())}</h2><p>تقرير الصف للتاريخ المحدد</p>${dirty?'<div class="report-unsaved">نسخة معاينة — توجد تعديلات غير محفوظة</div>':!currentlySaved?'<div class="report-unsaved">كشف مُعدّ محليًا — لم يُعتمد الحفظ</div>':''}</div>
- <div class="report-details"><div class="report-detail"><small>الصف</small><strong>${esc(className(currentClass))}</strong></div><div class="report-detail"><small>التاريخ</small><strong>${esc(formatReportDate(currentDate))}</strong></div><div class="report-detail"><small>القسم</small><strong>${gender==='female'?'بنات':gender==='mixed'?'مختلط':'بنين'}</strong></div></div>
- ${rosterBlock}
- <div class="report-grow"></div>
- <div class="report-signature"><div class="report-supervisor"><small>اسم الأستاذ المشرف على الحضور والغياب</small><strong>${esc(supervisor.name||'مشرف الحضور والغياب')}</strong></div><div class="report-supervisor-note"><small>ملاحظة المشرف لهذا اليوم</small><p>${esc(noteText)}</p></div></div>
- <div class="report-pagefoot"><span>مدرسة التحدي الأهلية المختلطة</span><span>${esc(currentDate)} • ${esc(className(currentClass))} • صفحة ${page}/${totalPages}</span></div>
- </div></article></div>`;
+function reportPlan(ctx,data){
+ let font=21,lines,step;
+ for(;font>=16;font--){
+  step=Math.ceil(font*1.63);lines=wrapReport(ctx,data.note,816,font);
+  if(lines.length*step<=405||font===16)break
+ }
+ const maxLines=Math.floor(418/step);
+ const noteParts=[lines.slice(0,maxLines)];
+ if(lines.length>maxLines)noteParts.push(...reportChunks(lines.slice(maxLines),Math.floor(805/step)));
+ const height=part=>Math.max(116,Math.ceil(75+step*part.length));
+ const noteH=height(noteParts[0]);
+ const capacity=Math.max(1,Math.floor((1213-noteH-436-46)/46));
+ const count=Math.max(1,Math.ceil(data.rows.length/capacity));
+ const pages=Array.from({length:count},(_,i)=>{
+  const start=Math.floor(data.rows.length*i/count),end=Math.floor(data.rows.length*(i+1)/count);
+  return {start,rows:data.rows.slice(start,end),lines:noteParts[0],font,step,noteH,extra:false,continued:noteParts.length>1}
+ });
+ for(let i=1;i<noteParts.length;i++)pages.push({extra:true,lines:noteParts[i],step,font,noteH:height(noteParts[i]),continued:i+1<noteParts.length});
+ return pages
 }
-function scaleReportPreview(){const box=$('reportScroll');if(!box||$('reportModal').classList.contains('hidden'))return;$('reportPages').querySelectorAll('.report-scale').forEach(wrapper=>{wrapper.style.width='794px';wrapper.style.height='1123px';wrapper.querySelector('.report-sheet').style.transform='none'});}
-function showReportPreview(){
- if(!updatePreviewGate()){notify('احفظ سجل حضور هذا اليوم أولًا، ثم افتح معاينة التقرير.');return}
- if(!currentClass||!assignedIds.includes(currentClass)){notify('اختر الصف أولًا');return}
- if(!validSchoolDay(currentDate)){notify('لا يمكن طباعة كشف ليوم الجمعة أو السبت أو تاريخ مستقبلي');return}
- const roster=reportIncidents(),note=dayNotes.trim()||REPORT_DEFAULT_NOTE;
- let setting;
- try{setting=reportNoteSettings(note)}catch(e){notify('الملاحظات طويلة جدًا لتظهر كاملة في ورقة A4؛ يرجى تقليل الأسطر الفارغة');return}
- const chunks=reportChunks(roster,setting.rows),total=chunks.length,tally=reportTallies(roster);
- $('reportPages').innerHTML=chunks.map((ch,i)=>buildReportPage(roster,ch,i+1,total,tally,i*setting.rows,note,setting)).join('');
- $('reportModalTitle').textContent=reportPrintTitle();
- $('reportModalHint').textContent=`${formatReportDate(currentDate)} • ${roster.length?roster.length+' حالة تتطلب متابعة':'لا توجد غيابات'} • ${total} ورقة A4 • نفس الملاحظة على كل ورقة • عرض 100%`;
- $('reportModal').classList.remove('hidden');document.body.style.overflow='hidden';$('reportScroll').scrollTop=0;scaleReportPreview();
+function reportBox(ctx,x,y,w,h,r,fill,stroke){
+ const end=x+w,bottom=y+h;
+ ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(end,y,end,bottom,r);ctx.arcTo(end,bottom,x,bottom,r);
+ ctx.arcTo(x,bottom,x,y,r);ctx.arcTo(x,y,end,y,r);ctx.closePath();
+ if(fill){ctx.fillStyle=fill;ctx.fill()}
+ if(stroke){ctx.lineWidth=1.2;ctx.strokeStyle=stroke;ctx.stroke()}
 }
-function closeReportPreview(){if($('reportModal').classList.contains('hidden'))return;$('reportModal').classList.add('hidden');document.body.style.overflow='';if(!printingReport)document.title=ORIGINAL_PAGE_TITLE}
+function reportLine(ctx,points,color,width=1){
+ ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+ ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke()
+}
+function reportCircle(ctx,x,y,r,fill){
+ ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill()
+}
+function drawReport(canvas,data,p,index,total,logo){
+ const ctx=canvas.getContext('2d',{alpha:false});
+ if(!ctx)throw Error('CANVAS_FAILED');
+ ctx.save();ctx.scale(canvas.width/DESIGN_W,canvas.height/DESIGN_H);
+ const ink='#102f4c',slate='#50687c',teal='#00796f',white='#ffffff';
+ const txt=(...a)=>writeReport(ctx,...a),box=(...a)=>reportBox(ctx,...a),line=(...a)=>reportLine(ctx,...a),dot=(...a)=>reportCircle(ctx,...a);
+ ctx.fillStyle='#f1f6fa';ctx.fillRect(0,0,1000,1414);
+ const bg=ctx.createLinearGradient(0,0,970,254);
+ bg.addColorStop(0,'#075f71');bg.addColorStop(.6,'#0e3858');bg.addColorStop(1,'#0b2949');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,1000,260);
+ ctx.save();ctx.beginPath();ctx.rect(0,0,1000,260);ctx.clip();
+ for(let i=0;i<11;i++){
+  ctx.beginPath();ctx.arc(-76,295,180+i*18,0,Math.PI*2);
+  ctx.lineWidth=1.5;ctx.strokeStyle='rgba(153,241,228,.12)';ctx.stroke()
+ }
+ for(let i=0;i<5;i++)for(let j=0;j<5;j++)dot(425+j*13,24+i*13,1.45,'rgba(184,232,230,.16)');
+ ctx.restore();
+ dot(908,70,40,white);
+ if(logo){
+  const scale=67/Math.max(logo.naturalWidth,logo.naturalHeight),w=logo.naturalWidth*scale,h=logo.naturalHeight*scale;
+  ctx.save();ctx.imageSmoothingQuality='high';ctx.drawImage(logo,908-w/2,70-h/2,w,h);ctx.restore()
+ }else{
+  line([[908,63],[886,56],[886,80],[908,87],[930,80],[930,56],[908,63],[908,87]],ink,3.3);
+  line([[894,49],[908,54],[922,49]],teal,3.5)
+ }
+ txt('مدرسة التحدي الأهلية المختلطة',850,58,25,white,452);
+ txt('العام الدراسي ٢٠٢٦-٢٠٢٧',850,91,17,'#c3e7ea',410,'right',500);
+ txt('التقرير اليومي',52,52,18,'#a3eae2',300,'left');
+ txt(data.dateLabel,52,85,22,white,370,'left');
+ line([[53,128],[947,128]],'rgba(219,247,255,.23)',1.3);
+ txt('تقرير الحضور والغياب',946,175,41,white,715);
+ if(total>1)txt('صورة '+index+' من '+total,53,177,17,'#d9f6fa',197,'left');
+ box(50,225,900,92,18,'#dce6ed');
+ box(50,220,900,93,18,white,'#dce7ee');
+ txt('الصف',919,266,18,slate,70);
+ txt(String(data.klass).replace(/[–—]/g,'-'),840,266,27,ink,490);
+ line([[310,242],[310,292]],'#dbe6ee',1.8);
+ txt('القسم',276,266,18,slate,72);
+ txt(data.section,132,266,24,teal,132,'center');
+ const noteY=1233-p.noteH,contentEnd=noteY-23;
+ if(!p.extra&&data.rows.length){
+  REPORT_INCIDENT_STATES.forEach((state,i)=>{
+   const x=737-i*229,[color,pale]=REPORT_PALETTE[state];
+   box(x,336,213,79,15,pale);
+   dot(x+187,376,5.3,color);
+   txt(LABELS[state],x+171,375,20,color,93);
+   txt(data.tally[state],x+42,376,31,color,65,'center')
+  });
+  const h=contentEnd-436,headerH=46;
+  if(data.rows.length===1){
+   const student=p.rows[0],[color,pale]=REPORT_PALETTE[student.state];
+   const center=436+h/2,u=Math.min(1,h/438);
+   box(50,436,900,h,21,white,'#dbe6ed');
+   ctx.save();ctx.clip();
+   for(let i=0;i<7;i++){
+    ctx.beginPath();ctx.arc(58,434,75+23*i,0,Math.PI/2);
+    ctx.strokeStyle='#eff5fa';ctx.lineWidth=2;ctx.stroke()
+   }
+   ctx.restore();
+   const cy=center-106*u;
+   dot(500,cy,72*u,'#eef6f9');
+   dot(500,cy-17*u,19*u,ink);
+   ctx.beginPath();ctx.arc(500,cy+33*u,33*u,Math.PI,Math.PI*2);
+   ctx.fillStyle=ink;ctx.fill();
+   txt(data.section==='بنات'?'اسم الطالبة':'اسم الطالب',500,center+10*u,21,slate,430,'center');
+   txt(student.name,500,center+69*u,38,ink,797,'center');
+   box(389,center+124*u,222,60*u,30*u,pale);
+   txt(LABELS[student.state],500,center+154*u,26,color,180,'center')
+  }else if(p.rows.length<=4&&h/p.rows.length>115){
+   const gap=16,row=(h-gap*(p.rows.length-1))/p.rows.length;
+   p.rows.forEach((s,i)=>{
+    const [color,pale]=REPORT_PALETTE[s.state],top=436+(row+gap)*i,y=top+row/2;
+    box(50,top,900,row,18,white,'#dbe6ed');
+    dot(881,y,31,'#eef4fa');
+    txt(p.start+i+1,881,y,22,slate,53,'center');
+    txt(s.name,814,y,31,ink,508);
+    box(89,y-27,179,54,27,pale);
+    txt(LABELS[s.state],178,y,24,color,151,'center')
+   })
+  }else{
+   box(50,436,900,h,17,white,'#dbe6ed');
+   ctx.save();ctx.clip();
+   ctx.fillStyle=ink;ctx.fillRect(50,436,900,headerH);
+   txt('ت',903,459,17,white,60,'center');
+   txt(data.section==='بنات'?'اسم الطالبة':'اسم الطالب',841,459,18,white,526);
+   txt('الحالة',171,459,18,white,205,'center');
+   const rowH=(h-headerH)/p.rows.length;
+   p.rows.forEach((s,i)=>{
+    const top=482+rowH*i,y=top+rowH/2;
+    if(i%2){ctx.fillStyle='#f6f9fc';ctx.fillRect(50,top,900,rowH)}
+    if(i)line([[73,top],[927,top]],'#e1eaf1');
+    const [color,pale]=REPORT_PALETTE[s.state]||[slate,'#edf1f6'];
+    const size=Math.max(19,Math.min(26,rowH*.405));
+    txt(p.start+i+1,903,y,Math.min(size,20),slate,66,'center');
+    txt(s.name,841,y,size,ink,554);
+    const bh=Math.min(42,rowH*.72);
+    box(96,y-bh/2,150,bh,bh/2,pale);
+    txt(LABELS[s.state]||s.state,171,y,Math.min(21,size-1),color,126,'center')
+   });
+   ctx.restore()
+  }
+ }else if(!p.extra){
+  const h=contentEnd-338;
+  box(50,338,900,h,21,'#f9fffd','#c2e4dc');
+  const center=338+h*.33,r=Math.min(68,h*.125);
+  dot(500,center,r+14,'#e0f7ee');dot(500,center,r,'#09816a');
+  line([[500-r*.43,center],[500-r*.11,center+r*.31],[500+r*.44,center-r*.32]],white,Math.max(6,r*.135));
+  txt(REPORT_NO_INCIDENT_TITLE,500,center+r+64,36,'#066554',804,'center');
+  const msg=wrapReport(ctx,REPORT_NO_INCIDENT_MESSAGE,748,h>480?23:18);
+  msg.forEach((text,i)=>txt(text,500,center+r+120+i*(h>480?43:32),h>480?23:18,ink,775,'center',500))
+ }
+ const ny=p.extra?338:noteY;
+ box(50,ny,900,p.extra?1233-ny:p.noteH,17,white,'#dbe6ed');
+ box(937,ny+19,5,29,2,teal);
+ txt(p.extra?'تتمة ملاحظات المشرف':'ملاحظات المشرف',915,ny+33,21,teal,636);
+ if(p.continued)txt('للملاحظات تتمة',83,ny+33,15,slate,260,'left');
+ p.lines.forEach((text,i)=>txt(text,913,ny+59+p.step/2+i*p.step,p.font,ink,823,'right',500));
+ box(50,1254,900,92,16,'#e1ebf4');
+ txt('مشرف الحضور والغياب',915,1300,19,slate,270);
+ line([[638,1278],[638,1322]],'#b8ccdd',2);
+ txt(data.teacher,606,1300,25,ink,524);
+ txt('مدرسة التحدي الأهلية المختلطة',945,1380,15,slate,560);
+ txt(data.date,53,1380,16,slate,280,'left',600,'ltr');
+ ctx.restore()
+}
+function fileFromCanvas(canvas){
+ return new Promise((resolve,reject)=>{
+  const finish=blob=>blob?.size&&blob.type==='image/png'?resolve(blob):reject(Error('PNG_ENCODING_FAILED'));
+  if(typeof canvas.toBlob==='function'){canvas.toBlob(finish,'image/png');return}
+  const bin=atob(canvas.toDataURL('image/png').split(',')[1]);
+  finish(new Blob([Uint8Array.from(bin,c=>c.charCodeAt(0))],{type:'image/png'}))
+ })
+}
+async function reportLogo(){
+ const img=document.querySelector('.identity img');
+ if(!img)return null;
+ try{
+  if(!img.complete&&img.decode)await Promise.race([img.decode(),new Promise(r=>setTimeout(r,1200))]);
+  if(!img.naturalWidth||!img.naturalHeight)return null;
+  // A blocked or cross-origin logo must not prevent saving the image.
+  const test=document.createElement('canvas');
+  test.width=test.height=1;
+  const ctx=test.getContext('2d');
+  ctx.drawImage(img,0,0,1,1);ctx.getImageData(0,0,1,1);
+  return img
+ }catch{return null}
+}
+function reportFileName(data,n,total){
+ const safe=String(data.klass||'الصف').replace(/[\\/:*?"<>|\u0000-\u001f\u202a-\u202e\u2066-\u2069]+/g,' ').trim().replace(/\s+/g,'_').slice(0,60);
+ return 'حضور_وغياب_'+safe+'_'+data.date+(total>1?'_'+String(n).padStart(String(total).length,'0')+'-من-'+total:'')+'.png'
+}
+function clearReportFiles(){
+ $('reportPages').textContent='';$('reportPicker').textContent='';
+ for(const f of reportFiles){
+  const url=f.url;
+  if(f.downloaded)setTimeout(()=>URL.revokeObjectURL(url),30000);
+  else URL.revokeObjectURL(url)
+ }
+ reportFiles=[];reportSnapshot=null;
+ $('reportPicker').hidden=true;$('reportSharePng').hidden=true;
+ $('reportPrintConfirm').disabled=true;$('reportDownloadPng').disabled=true
+}
+function reportReady(){
+ const ok=reportSnapshot&&reportFiles.length&&!$('reportModal').classList.contains('hidden')&&
+  !$('reportDownloadPng').disabled&&validReport()&&JSON.stringify(reportSnapshot)===JSON.stringify(captureReport());
+ if(!ok)notify('تأكد من حفظ السجل ثم افتح المعاينة من جديد.');
+ return !!ok
+}
+function filesForShare(){
+ if(!navigator.share||typeof File!=='function'||!reportFiles.length)return [];
+ try{
+  const items=reportFiles.map(f=>new File([f.blob],f.name,{type:'image/png'}));
+  if(!navigator.canShare||navigator.canShare({files:items}))return items;
+  const selected=[items[$('reportPicker').selectedIndex]];
+  if(items.length>1&&navigator.canShare({files:selected}))return selected
+ }catch{}
+ return []
+}
+function selectReportPage(){
+ const index=$('reportPicker').selectedIndex;
+ reportFiles.forEach((f,i)=>f.image.classList.toggle('is-current',i===index));
+ $('reportScroll').scrollTop=0;
+ const files=filesForShare();
+ $('reportSharePng').hidden=!files.length;
+ $('reportSharePng').textContent=files.length>1?'مشاركة الكل':'مشاركة الصورة';
+ $('reportDownloadPng').textContent=reportFiles.length>1?'تحميل الصورة '+(index+1):'تحميل الصورة'
+}
+let reportOpener=null;
+async function showReportPreview(){
+ if(!validReport()){notify('اختر صفًا واحفظ حضور اليوم المحدد قبل فتح المعاينة.');return}
+ if(!$('reportModal').classList.contains('hidden'))return;
+ const run=++reportRun;
+ clearReportFiles();
+ const data=captureReport();
+ reportSnapshot=data;reportOpener=document.activeElement;
+ $('reportModalTitle').textContent=data.label;
+ $('reportModalHint').textContent='جارٍ تجهيز صورة التقرير…';
+ $('reportModal').classList.remove('hidden');document.body.style.overflow='hidden';
+ $('reportScroll').scrollTop=0;$('reportCloseBtn').focus({preventScroll:true});
+ const loader=document.createElement('div');loader.className='spinner';$('reportPages').append(loader);
+ const canvas=document.createElement('canvas');
+ try{
+  const [logo]=await Promise.all([reportLogo(),document.fonts?.ready]);
+  if(run!==reportRun)return;
+  canvas.width=REPORT_W;canvas.height=REPORT_H;
+  const ctx=canvas.getContext('2d',{alpha:false});
+  if(!ctx)throw Error('NO_CANVAS');
+  const plan=reportPlan(ctx,data),total=plan.length;
+  for(let i=0;i<total;i++){
+   if(run!==reportRun)return;
+   $('reportModalHint').textContent='جارٍ تجهيز الصورة '+(i+1)+' من '+total+'…';
+   drawReport(canvas,data,plan[i],i+1,total,logo);
+   const blob=await fileFromCanvas(canvas);
+   if(run!==reportRun)return;
+   const name=reportFileName(data,i+1,total),url=URL.createObjectURL(blob);
+   const image=document.createElement('img');
+   reportFiles.push({blob,url,name,image});
+   image.src=url;image.width=REPORT_W;image.height=REPORT_H;
+   image.alt=data.label+'، '+data.dateLabel+'، الصورة '+(i+1)+' من '+total;
+   image.className='report-image';
+   const item=document.createElement('option');item.textContent='الصورة '+(i+1)+' من '+total;
+   $('reportPicker').append(item)
+  }
+  if(!validReport()||JSON.stringify(data)!==JSON.stringify(captureReport())){
+   closeReportPreview();notify('تغيّر السجل أثناء التجهيز. افتح المعاينة من جديد.');return
+  }
+  loader.remove();
+  for(const f of reportFiles)$('reportPages').append(f.image);
+  $('reportPicker').selectedIndex=0;
+  $('reportPicker').hidden=total===1;
+  selectReportPage();
+  $('reportDownloadPng').disabled=false;$('reportPrintConfirm').disabled=false;
+  $('reportModalHint').textContent='PNG • 2480 × 3508 بكسل • '+(total>1?'اختر رقم الصورة لتحميلها. ':'')+'يمكنك أيضًا الضغط مطولًا على الصورة لحفظها.'
+ }catch(error){
+  if(run!==reportRun)return;
+  console.error('PNG_EXPORT_FAILED',error);closeReportPreview();
+  notify('تعذر تجهيز صورة التقرير. أغلق النوافذ غير المستخدمة ثم حاول مجددًا.')
+ }finally{canvas.width=canvas.height=1}
+}
+function closeReportPreview(){
+ if($('reportModal').classList.contains('hidden'))return;
+ ++reportRun;$('reportModal').classList.add('hidden');
+ document.body.style.overflow='';clearReportFiles();
+ if(!printingReport)document.title=ORIGINAL_PAGE_TITLE;
+ if(reportOpener?.isConnected)reportOpener.focus({preventScroll:true});
+ reportOpener=null
+}
+$('reportDownloadPng').addEventListener('click',()=>{
+ if(!reportReady())return;
+ const file=reportFiles[$('reportPicker').selectedIndex];
+ const a=document.createElement('a');
+ if(!('download' in a)){notify('اضغط مطولًا على الصورة واختر حفظ الصورة.');return}
+ a.href=file.url;a.download=file.name;file.downloaded=true;
+ document.body.append(a);
+ try{a.click()}catch{notify('اضغط مطولًا على الصورة لحفظها، أو استخدم زر المشاركة.')}finally{a.remove()}
+});
+$('reportSharePng').addEventListener('click',async()=>{
+ if(!reportReady())return;
+ const files=filesForShare();
+ if(!files.length){notify('المشاركة غير متاحة. استخدم تحميل الصورة.');return}
+ try{await navigator.share({files,title:reportSnapshot.label})}
+ catch(e){if(e?.name!=='AbortError')notify('تعذرت المشاركة. حمّل الصورة وشاركها من جهازك.')}
+});
+$('reportPicker').addEventListener('change',selectReportPage);
 $('printBtn').addEventListener('click',showReportPreview);
 $('reportPreviewBtn').addEventListener('click',showReportPreview);
 $('reportCloseBtn').addEventListener('click',closeReportPreview);
-$('reportPrintConfirm').addEventListener('click',()=>{
- if($('reportModal').classList.contains('hidden')||!updatePreviewGate()){notify('يجب حفظ الحضور قبل الطباعة');return}
- printingReport=true;document.title=reportPrintTitle();
- // @page A4 and fixed 210×297mm sheets guide mobile and desktop print dialogs.
- window.print();
-});
 $('reportModal').addEventListener('click',event=>{if(event.target===$('reportModal'))closeReportPreview()});
-window.addEventListener('keydown',event=>{if(event.key==='Escape')closeReportPreview()});
-window.addEventListener('resize',scaleReportPreview);
-window.addEventListener('beforeprint',()=>{if(!$('reportModal').classList.contains('hidden')){printingReport=true;document.title=reportPrintTitle()}});
-window.addEventListener('afterprint',()=>{printingReport=false;setTimeout(()=>{document.title=ORIGINAL_PAGE_TITLE;scaleReportPreview()},850)});
-
-
-/* Export an actual A4 PDF from a local canvas: no browser URL, no third-party libraries, works offline.
-   The PDF is rendered as a high-resolution image per page to support Arabic text and fixed geometry.
-   This does not expose student login codes. */
-function pdfRounded(ctx,x,y,w,h,r,fill,stroke){
- ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}
-}
-function pdfText(ctx,text,x,y,size=13,color='#172033',weight='900',align='right'){
- ctx.save();ctx.font=`${weight} ${size}px Tahoma, Arial, sans-serif`;ctx.fillStyle=color;ctx.direction='rtl';ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(String(text??''),x,y);ctx.restore();
-}
-function pdfWrap(ctx,text,maxWidth,fontSize){
- ctx.font=`900 ${fontSize}px Tahoma, Arial, sans-serif`;
- const lines=[];
- for(const paragraph of String(text||'').split(/\r?\n/)){
-   if(!paragraph.trim()){lines.push('');continue}
-   let line='';
-   for(const token of paragraph.split(/\s+/)){
-     const next=line?line+' '+token:token;
-     if(ctx.measureText(next).width<=maxWidth){line=next;continue}
-     if(line)lines.push(line);
-     if(ctx.measureText(token).width<=maxWidth){line=token;continue}
-     let partial='';
-     for(const char of Array.from(token)){
-       if(partial&&ctx.measureText(partial+char).width>maxWidth){lines.push(partial);partial=char}else partial+=char;
-     }
-     line=partial;
-   }
-   if(line)lines.push(line);
+window.addEventListener('keydown',e=>{
+ if($('reportModal').classList.contains('hidden'))return;
+ if(e.key==='Escape'){closeReportPreview();return}
+ if(e.key==='Tab'){
+  const buttons=Array.from($('reportModal').querySelectorAll('select,button')).filter(el=>!el.hidden&&!el.disabled);
+  const first=buttons[0],last=buttons[buttons.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
  }
- return lines;
-}
-function drawPdfPage(roster,chunk,page,totalPages,tally,rowStart,noteText,noteSettings){
- const c=document.createElement('canvas');c.width=1191;c.height=1685;
- const ctx=c.getContext('2d',{alpha:false});ctx.scale(1.5,1.5);
- ctx.fillStyle='#fff';ctx.fillRect(0,0,794,1123);
- const bar=ctx.createLinearGradient(0,0,794,0);bar.addColorStop(0,'#075fcf');bar.addColorStop(1,'#064594');ctx.fillStyle=bar;ctx.fillRect(0,0,794,9);
- const logo=document.querySelector('.identity img');
- if(logo&&logo.complete&&logo.naturalWidth){try{ctx.drawImage(logo,40,39,58,58)}catch(_){}}
- pdfText(ctx,'مدرسة التحدي الأهلية المختلطة',754,66,19,'#06469c');
- pdfText(ctx,'سجلات الحضور والغياب · تقرير يومي',754,88,10,'#63758b');
- pdfText(ctx,'العام الدراسي 2026–2027',40,119,10,'#526277','900','left');
- pdfText(ctx,`صفحة ${page} من ${totalPages}`,754,119,10,'#526277');
- ctx.strokeStyle='#2c6297';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(36,130);ctx.lineTo(758,130);ctx.stroke();
- pdfText(ctx,reportPrintTitle(),397,163,19,'#123e73','900','center');
- pdfText(ctx,'تقرير الصف للتاريخ المحدد',397,184,10,'#63758b','800','center');
- if(dirty||!currentlySaved){pdfRounded(ctx,222,191,350,23,5,'#fff3e5','#ead3a2');pdfText(ctx,dirty?'نسخة معاينة — توجد تعديلات غير محفوظة':'كشف مُعدّ محليًا — لم يُعتمد الحفظ',397,207,10,'#96520b','900','center')}
- const gender=classGender(classes[currentClass]);const meta=[['الصف',className(currentClass)],['التاريخ',formatReportDate(currentDate)],['القسم',gender==='female'?'بنات':gender==='mixed'?'مختلط':'بنين']];
- meta.forEach(([label,value],i)=>{const x=40+(2-i)*240;pdfRounded(ctx,x,223,233,51,6,'#f4f8fd','#dbe5f0');pdfText(ctx,label,x+218,241,9,'#66768d');pdfText(ctx,value,x+218,260,11,'#21374c')});
- const hasIncidents=roster.length>0;
- const stats=REPORT_INCIDENT_STATES.map(st=>[LABELS[st],tally[st]]);
- if(hasIncidents){
-  stats.forEach(([name,count],i)=>{const x=40+i*181;pdfRounded(ctx,x,287,174,47,5,'#f9fbff','#dbe4ee');pdfText(ctx,String(count),x+87,308,17,'#075fcf','900','center');pdfText(ctx,name,x+87,326,9,'#66768d','900','center')});
- }else{
-  // عند انتظام الجميع تستبدل القائمة برسالة شكر كبيرة وواضحة.
-  pdfRounded(ctx,40,297,714,390,14,'#f2fff7','#a9dac0');
-  pdfText(ctx,REPORT_NO_INCIDENT_TITLE,397,391,28,'#087849','900','center');
-  const appreciation=pdfWrap(ctx,REPORT_NO_INCIDENT_MESSAGE,600,17);
-  appreciation.forEach((line,i)=>pdfText(ctx,line,397,453+i*38,17,'#203d35','900','center'));
- }
- const tx=40,tw=714,ty=350,rowH=29,headH=32,colA=52,colB=503,colC=159;
- if(hasIncidents){
-  ctx.fillStyle='#075fcf';ctx.fillRect(tx,ty,tw,headH);
-  pdfText(ctx,'ت',tx+tw-colA/2,ty+22,11,'#fff','900','center');
-  pdfText(ctx,'اسم الطالب',tx+tw-colA-12,ty+22,11,'#fff');
-  pdfText(ctx,'الحالة',tx+colC/2,ty+22,11,'#fff','900','center');
-  const stateColors={absent:'#c62828',excused:'#7441ba',late:'#b9660b',escape:'#9c2237'};
-  chunk.forEach((student,i)=>{
-   const y=ty+headH+i*rowH;const st=recordStatuses[student.code]||'present';
-   ctx.fillStyle=i%2?'#f7faff':'#fff';ctx.fillRect(tx,y,tw,rowH);
-   ctx.strokeStyle='#d0dbe8';ctx.lineWidth=.8;ctx.strokeRect(tx,y,tw,rowH);
-   ctx.beginPath();ctx.moveTo(tx+colC,y);ctx.lineTo(tx+colC,y+rowH);ctx.moveTo(tx+colC+colB,y);ctx.lineTo(tx+colC+colB,y+rowH);ctx.stroke();
-   pdfText(ctx,String(rowStart+i+1),tx+tw-colA/2,y+19,11,'#344054','900','center');
-   pdfText(ctx,String(student.name||'بدون اسم'),tx+tw-colA-12,y+19,12,'#172033');
-   pdfText(ctx,LABELS[st]||'حاضر',tx+colC/2,y+19,11,stateColors[st]||'#344054','900','center');
-  });
- }
- const endTable=ty+headH+chunk.length*rowH;
- // The box grows only when the supervisor writes more lines. Both PDF and preview
- // use the same measurements; short notes never reserve a huge empty frame.
- const layout=noteSettings||reportNoteSettings(noteText);
- const noteH=layout.boxHeight,noteBottom=1064,noteY=noteBottom-noteH;
- const supervisorY=noteY-71;
- if(hasIncidents&&supervisorY<endTable+17){throw new Error('REPORT_PAGE_OVERFLOW')}
- if(!hasIncidents&&supervisorY<702){throw new Error('REPORT_NOTES_TOO_LONG')}
- pdfRounded(ctx,40,supervisorY,714,59,7,'#f3f8ff','#91b5df');
- pdfText(ctx,'اسم الأستاذ المشرف على الحضور والغياب',397,supervisorY+21,11,'#446380','900','center');
- pdfText(ctx,supervisor.name||'مشرف الحضور والغياب',397,supervisorY+45,16,'#103e73','900','center');
- pdfRounded(ctx,40,noteY,714,noteH,8,'#f3f8ff','#87add9');
- pdfText(ctx,'ملاحظة المشرف لهذا اليوم',735,noteY+23,13,'#0b488b');
- ctx.save();ctx.beginPath();ctx.rect(58,noteY+34,678,Math.max(0,noteH-38));ctx.clip();
- layout.lines.forEach((line,i)=>pdfText(ctx,line,735,noteY+45+i*layout.lineHeight,layout.font,'#183a60'));
- ctx.restore();
- ctx.beginPath();ctx.moveTo(40,1080);ctx.lineTo(754,1080);ctx.strokeStyle='#d9e2ec';ctx.stroke();
- pdfText(ctx,'مدرسة التحدي الأهلية المختلطة',754,1097,9,'#63758b');
- pdfText(ctx,`${currentDate}  ·  ${className(currentClass)}  ·  ${page}/${totalPages}`,40,1097,9,'#63758b','800','left');
- return c;
-}
-function assembleA4Pdf(canvases){
- const encoder=new TextEncoder(),parts=[],offsets=[0];let cursor=0;
- function push(part){parts.push(part);cursor+=part.length}
- function str(t){push(encoder.encode(t))}
- str('%PDF-1.4\n%\xC3\xA4\xC3\xBC\n');
- const n=2+canvases.length*3;const firstPageObject=3;
- const objects={1:()=>str('<< /Type /Catalog /Pages 2 0 R >>'),2:()=>str(`<< /Type /Pages /Count ${canvases.length} /Kids [${canvases.map((_,i)=>(firstPageObject+3*i)+' 0 R').join(' ')}] >>`)};
- canvases.forEach((canvas,i)=>{
-   const pageNum=firstPageObject+i*3,contentNum=pageNum+1,imageNum=pageNum+2;
-   objects[pageNum]=()=>str(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${imageNum} 0 R >> >> /Contents ${contentNum} 0 R >>`);
-   objects[contentNum]=()=>{const stream=`q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n`;const data=encoder.encode(stream);str(`<< /Length ${data.length} >>\nstream\n`);push(data);str('\nendstream')};
-   objects[imageNum]=()=>{const data=atob(canvas.toDataURL('image/jpeg',.94).split(',')[1]);const bytes=Uint8Array.from(data,c=>c.charCodeAt(0));str(`<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`);push(bytes);str('\nendstream')};
- });
- for(let i=1;i<=n;i++){offsets[i]=cursor;str(`${i} 0 obj\n`);objects[i]();str('\nendobj\n')}
- const xref=cursor;str(`xref\n0 ${n+1}\n0000000000 65535 f \n`);for(let i=1;i<=n;i++)str(`${String(offsets[i]).padStart(10,'0')} 00000 n \n`);
- str(`trailer\n<< /Size ${n+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
- return new Blob(parts,{type:'application/pdf'});
-}
-function reportPdfFile(){
- if(!updatePreviewGate())throw new Error('UNSAVED_REPORT');
- if(!currentClass||!assignedIds.includes(currentClass)||!validSchoolDay(currentDate))throw new Error('INVALID_REPORT');
- const roster=reportIncidents(),note=dayNotes.trim()||REPORT_DEFAULT_NOTE,settings=reportNoteSettings(note),chunks=reportChunks(roster,settings.rows),tally=reportTallies(roster);
- const canvases=chunks.map((ch,i)=>drawPdfPage(roster,ch,i+1,chunks.length,tally,i*settings.rows,note,settings));
- return new File([assembleA4Pdf(canvases)],reportPrintTitle()+'.pdf',{type:'application/pdf'});
-}
-$('reportSharePdf').addEventListener('click',()=>{
- try{
-  if($('reportModal').classList.contains('hidden')||!updatePreviewGate()){notify('يجب حفظ الحضور قبل مشاركة التقرير');return}
-  const file=reportPdfFile();
-  if(navigator.share && (!navigator.canShare || navigator.canShare({files:[file]}))){
-    navigator.share({files:[file],title:reportPrintTitle()}).catch(err=>{if(err&&err.name!=='AbortError')savePdfFile(file)});
-  }else savePdfFile(file);
- }catch(err){console.error('PDF_EXPORT_FAILED',err);notify('تعذر إنشاء PDF على هذا الجهاز. استخدم زر طباعة A4.')}
 });
-function savePdfFile(file){const url=URL.createObjectURL(file);const link=document.createElement('a');link.href=url;link.download=file.name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);notify('تم تجهيز ملف PDF باسم التقرير والصف')}
+$('reportPrintConfirm').addEventListener('click',()=>{
+ if(!reportReady())return;
+ if(typeof window.print!=='function'){notify('الطباعة غير متاحة على هذا الجهاز.');return}
+ window.print()
+});
+window.addEventListener('beforeprint',()=>{
+ if(reportSnapshot&&!$('reportModal').classList.contains('hidden')){printingReport=true;document.title=reportSnapshot.label}
+});
+window.addEventListener('afterprint',()=>{printingReport=false;document.title=ORIGINAL_PAGE_TITLE});
+
 
 
 /* Historical attendance: choose multiple assigned classes and school dates.
@@ -849,7 +937,7 @@ $('logoutBtn').onclick=async()=>{
  for(const key of ['tahadi_session','tahadi_code','tahadi_role']){try{sessionStorage.removeItem(key)}catch(_){}}
  try{localStorage.removeItem('tahadi_remembered_login')}catch(_){}
  session={};supervisor={};students=[];classes={};assignedIds=[];recordStatuses={};
- $('reportModal').classList.add('hidden');$('unlockOverlay').classList.add('hidden');
+ closeReportPreview();$('unlockOverlay').classList.add('hidden');
  document.body.style.overflow='';
  location.replace('index.html');
 };
