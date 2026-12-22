@@ -410,6 +410,11 @@ function wrapReport(ctx,value,limit,size){
  }
  return lines
 }
+// Use the same space between the summary and notes for both table layouts.
+const REPORT_TABLE_Y=436, REPORT_HEADER_H=46, REPORT_TABLE_BOTTOM=1233-23;
+function reportRowsHeight(noteH){
+ return REPORT_TABLE_BOTTOM-noteH-REPORT_TABLE_Y-REPORT_HEADER_H
+}
 function reportPlan(ctx,data){
  let font=21,lines,step;
  for(;font>=16;font--){
@@ -421,11 +426,14 @@ function reportPlan(ctx,data){
  if(lines.length>maxLines)noteParts.push(...reportChunks(lines.slice(maxLines),Math.floor(805/step)));
  const height=part=>Math.max(116,Math.ceil(75+step*part.length));
  const noteH=height(noteParts[0]);
- const capacity=Math.max(1,Math.floor((1213-noteH-436-46)/46));
+ const room=reportRowsHeight(noteH);
+ const singleCapacity=Math.max(1,Math.floor((room+3)/46));
+ const capacity=2*Math.max(1,Math.floor(room/29));
  const count=Math.max(1,Math.ceil(data.rows.length/capacity));
  const pages=Array.from({length:count},(_,i)=>{
   const start=Math.floor(data.rows.length*i/count),end=Math.floor(data.rows.length*(i+1)/count);
-  return {start,rows:data.rows.slice(start,end),lines:noteParts[0],font,step,noteH,extra:false,continued:noteParts.length>1}
+  const columns=end-start>singleCapacity?2:1;
+  return {start,columns,rows:data.rows.slice(start,end),lines:noteParts[0],font,step,noteH,extra:false,continued:noteParts.length>1}
  });
  for(let i=1;i<noteParts.length;i++)pages.push({extra:true,lines:noteParts[i],step,font,noteH:height(noteParts[i]),continued:i+1<noteParts.length});
  return pages
@@ -443,6 +451,31 @@ function reportLine(ctx,points,color,width=1){
 }
 function reportCircle(ctx,x,y,r,fill){
  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill()
+}
+function drawColumnName(ctx,name,x,y,size,color,width,rowHeight){
+ // Prefer a single line. Split very long names at a space when both lines fit.
+ const text=String(name).trim();
+ if(rowHeight>=38){
+  const words=text.split(/\s+/),small=Math.min(17,rowHeight*.37);
+  ctx.save();ctx.font=reportFont(small);ctx.direction='rtl';
+  const measure=t=>ctx.measureText(t).width;
+  let best=measure(text),parts=null;
+  if(best>width){
+   for(let i=1;i<words.length;i++){
+    const a=words.slice(0,i).join(' '),b=words.slice(i).join(' ');
+    const wide=Math.max(measure(a),measure(b));
+    if(wide<best){best=wide;parts=[a,b]}
+   }
+  }
+  ctx.restore();
+  if(parts){
+   const offset=small*.63;
+   writeReport(ctx,parts[0],x,y-offset,small,color,width);
+   writeReport(ctx,parts[1],x,y+offset,small,color,width);
+   return
+  }
+ }
+ writeReport(ctx,text,x,y,size,color,width)
 }
 function drawReport(canvas,data,p,index,total,logo){
  const ctx=canvas.getContext('2d',{alpha:false});
@@ -492,7 +525,7 @@ function drawReport(canvas,data,p,index,total,logo){
    txt(LABELS[state],x+171,375,20,color,93);
    txt(data.tally[state],x+42,376,31,color,65,'center')
   });
-  const h=contentEnd-436,headerH=46;
+  const h=contentEnd-REPORT_TABLE_Y,headerH=REPORT_HEADER_H;
   if(data.rows.length===1){
    const student=p.rows[0],[color,pale]=REPORT_PALETTE[student.state];
    const center=436+h/2,u=Math.min(1,h/438);
@@ -524,26 +557,39 @@ function drawReport(canvas,data,p,index,total,logo){
     txt(LABELS[s.state],178,y,24,color,151,'center')
    })
   }else{
-   box(50,436,900,h,17,white,'#dbe6ed');
-   ctx.save();ctx.clip();
-   ctx.fillStyle=ink;ctx.fillRect(50,436,900,headerH);
-   txt('ت',903,459,17,white,60,'center');
-   txt(data.section==='بنات'?'اسم الطالبة':'اسم الطالب',841,459,18,white,526);
-   txt('الحالة',171,459,18,white,205,'center');
-   const rowH=(h-headerH)/p.rows.length;
-   p.rows.forEach((s,i)=>{
-    const top=482+rowH*i,y=top+rowH/2;
-    if(i%2){ctx.fillStyle='#f6f9fc';ctx.fillRect(50,top,900,rowH)}
-    if(i)line([[73,top],[927,top]],'#e1eaf1');
-    const [color,pale]=REPORT_PALETTE[s.state]||[slate,'#edf1f6'];
-    const size=Math.max(19,Math.min(26,rowH*.405));
-    txt(p.start+i+1,903,y,Math.min(size,20),slate,66,'center');
-    txt(s.name,841,y,size,ink,554);
-    const bh=Math.min(42,rowH*.72);
-    box(96,y-bh/2,150,bh,bh/2,pale);
-    txt(LABELS[s.state]||s.state,171,y,Math.min(21,size-1),color,126,'center')
-   });
-   ctx.restore()
+   // Read down the right column first, then continue on the left.
+   const two=p.columns===2,columns=two?2:1;
+   const perColumn=Math.ceil(p.rows.length/columns);
+   const rowH=reportRowsHeight(p.noteH)/perColumn;
+   const width=two?443:900,gap=14;
+   const numberW=two?36:66,nameW=two?282:554,pillW=two?88:150;
+   const size=two?Math.min(20,Math.max(16.5,rowH*.49)):Math.max(19,Math.min(26,rowH*.405));
+   const badgeH=two?Math.min(34,rowH*.76):Math.min(42,rowH*.72);
+   for(let col=0;col<columns;col++){
+    const first=col*perColumn,rows=p.rows.slice(first,first+perColumn);
+    const x=950-width-col*(width+gap),right=x+width;
+    const numX=right-(two?25:47),nameX=right-(two?51:109),stateX=x+(two?54:121);
+    const tableH=headerH+rows.length*rowH;
+    box(x,REPORT_TABLE_Y,width,tableH,17,white,'#dbe6ed');
+    ctx.save();ctx.clip();
+    ctx.fillStyle=ink;ctx.fillRect(x,REPORT_TABLE_Y,width,headerH);
+    txt('ت',numX,459,17,white,numberW,'center');
+    txt(data.section==='بنات'?'اسم الطالبة':'اسم الطالب',nameX,459,18,white,two?nameW:526);
+    txt('الحالة',stateX,459,18,white,two?pillW:205,'center');
+    rows.forEach((s,i)=>{
+     const top=REPORT_TABLE_Y+headerH+rowH*i,y=top+rowH/2;
+     if(i%2){ctx.fillStyle='#f6f9fc';ctx.fillRect(x,top,width,rowH)}
+     const inset=two?12:23;
+     if(i)line([[x+inset,top],[right-inset,top]],'#e1eaf1');
+     const [color,pale]=REPORT_PALETTE[s.state]||[slate,'#edf1f6'];
+     txt(p.start+first+i+1,numX,y,Math.min(size,two?17:20),slate,numberW,'center');
+     if(two)drawColumnName(ctx,s.name,nameX,y,size,ink,nameW,rowH);
+     else txt(s.name,nameX,y,size,ink,nameW);
+     box(stateX-pillW/2,y-badgeH/2,pillW,badgeH,badgeH/2,pale);
+     txt(LABELS[s.state]||s.state,stateX,y,Math.min(two?17:21,size-1),color,two?74:126,'center')
+    });
+    ctx.restore()
+   }
   }
  }else if(!p.extra){
   const h=contentEnd-338;
