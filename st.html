@@ -599,6 +599,74 @@
 .capture-processing{pointer-events:none;opacity:.72}.capture-fallback-input,#studentProfileImage,.identity-scan-card input[data-doc-key]{display:none!important}
 .capture-tip{margin-top:9px;text-align:center;color:#667085;font-size:7.5px;font-weight:800;line-height:1.7}
 @media(max-width:520px){.capture-studio{padding-left:8px;padding-right:8px}.capture-video-wrap{min-height:360px}.capture-actions{grid-template-columns:1fr}.capture-profile-frame{width:74%}.capture-id-frame{width:91%}}
+/* إكمال ملف الطالب */
+#completeScreen{padding:clamp(12px,4vh,44px) 10px max(22px,env(safe-area-inset-bottom));background:linear-gradient(160deg,#e7f1ff,#f5f8fc 68%);direction:rtl}
+#completeScreen .complete-card{max-width:540px;padding:0;overflow:hidden;box-shadow:0 14px 52px #123f7412}
+#completeScreen .flow-head{display:flex;align-items:center;gap:12px;padding:17px 20px;background:linear-gradient(120deg,#063769,#075fcf);color:#fff}
+#completeScreen .flow-head img{background:white;border-radius:14px;padding:4px;object-fit:contain;margin:0}
+.flow-head div{flex:1;min-width:0;font-size:15px;line-height:1.65}
+.flow-head small{display:block;font-size:11px;color:#d5ebff;overflow-wrap:anywhere}
+#completeScreen .flow-head .logout{position:static;width:auto;color:white;background:#ffffff1c;border:1px solid #ffffff50;padding:9px 11px;font-size:11px}
+.flow-steps{display:flex;list-style:none;justify-content:space-between;padding:19px 12px 15px;margin:0;background:#f8fbff;border-bottom:1px solid #e4edf7}
+.flow-steps li{flex:1;display:grid;gap:5px;place-items:center;font-size:12px;font-weight:800;color:#657795;position:relative}
+.flow-steps li:not(:last-child):after{content:"";position:absolute;height:2px;background:#dce7f5;right:calc(50% + 22px);width:calc(100% - 44px);top:16px}
+.flow-steps i{display:grid;place-items:center;font:700 15px Arial;background:#e6edf6;border-radius:50%;width:33px;height:33px}
+.flow-steps .current{color:#075fcf}.flow-steps .current i{color:#fff;background:#075fcf;box-shadow:0 0 0 4px #ddecff}
+.flow-steps .done{color:#04755f}.flow-steps .done i{background:#dbf5ed}.flow-steps .skipped{color:#74839a}
+.flow-body{padding:21px;text-align:right}
+#completeScreen h2{font-size:19px;line-height:1.55;margin:0;text-align:right;outline:none}
+#completeScreen p,#completeScreen .flow-body small{font-size:12px;color:#52657b;line-height:1.85;margin:6px 0 0;text-align:right;font-weight:500}
+#completeScreen .field label{font-size:12px;font-weight:800}
+#completeScreen .fields{gap:14px}
+#completeScreen .primary-btn{font-size:14px;min-height:49px;height:auto;padding:12px;border-radius:13px}
+#completeScreen button:disabled,#captureStudio button:disabled{cursor:default;opacity:.6}
+#completeScreen .field input{font-size:16px;max-width:100%;min-width:0}
+#completeScreen .flow-body .optional-line-field{padding:12px;border-radius:16px;background:#f2f7fc;border:1px solid #dfeaf7}
+#completeScreen .optional-line-field span{color:#07755d}
+#completeScreen .flow-count{margin:15px 0 9px;font-size:12px;font-weight:700;color:#1261b7}
+#identityScanGrid{display:grid;gap:9px}
+.flow-doc{display:flex;gap:12px;align-items:center;background:white;border:1px solid #cfdef1;border-radius:14px;text-align:right;padding:14px 12px;width:100%;color:#103358}
+.flow-doc>i{width:36px;height:36px;display:grid;place-items:center;color:#075fcf;background:#e8f3ff;border-radius:11px;flex:none;font-style:normal}
+.flow-doc strong{font-size:13px;flex:1;line-height:1.65}
+.flow-doc span{font-size:11px;color:#075fcf;font-weight:bold}
+#completeScreen .flow-doc.saved{opacity:1;background:#f1fbf7;border-color:#beead9;color:#046651}
+.flow-doc.saved span,.flow-doc.saved i{color:#04755f}.flow-doc.saved i{background:#d6f5ea;font-size:20px}
+#completeScreen .flow-tip,#completeScreen #completionWarning{margin-top:15px;color:#52657b}
+.flow-portrait{background:#f4f9ff;border-radius:18px;border:1px solid #dbe9f9;color:#075fcf;display:flex;align-items:center;flex-direction:column;padding:18px 14px;margin-top:16px;gap:5px}
+.flow-portrait strong{font-size:14px}
+#flowProgress,#flowDone,#flowError{padding:15px;border-radius:15px;font-size:13px;line-height:1.85;font-weight:700;margin-top:15px}
+#flowProgress{color:#10487e;background:#f0f7ff}
+.flow-meter{display:flex;align-items:center;gap:14px;margin:12px 0 4px}
+.flow-meter progress{display:block;flex:1;width:100%;min-width:0;height:11px;accent-color:#075fcf;border:0;border-radius:14px;overflow:hidden;background:#d9e5f5}
+.flow-meter progress::-webkit-progress-bar{background:#d9e5f5}
+.flow-meter progress::-webkit-progress-value{background:linear-gradient(90deg,#079790,#0861ca);border-radius:12px}
+.flow-meter b{min-width:46px;font:700 17px Arial;text-align:center}
+#flowDone{color:#07614c;background:#e7f9f2}
+#flowError{color:#9b2937;background:#fff2f2;overflow-wrap:anywhere}
+#captureStudio .capture-head-copy p,#captureStudio .capture-instructions ul,#captureStudio .capture-tip,#captureLightStatus{font-size:12px;line-height:1.7}
+#captureStudio .capture-video-wrap{min-height:0;height:auto;width:100%;margin:auto;max-height:none;aspect-ratio:4/3}
+#captureStudio .profile-mode{aspect-ratio:3/4;max-width:min(100%,43vh)}
+#captureStudio .capture-video{position:absolute;inset:0;min-height:0;max-height:none;object-fit:cover;object-position:50% 50%}
+#captureStudio .capture-id-frame{width:89%;aspect-ratio:1600/1008;box-sizing:border-box;border-radius:12px}
+#captureStudio .capture-id-label{bottom:7px;font-size:11px;max-width:96%;display:none}
+#captureStudio .capture-shot,#captureStudio .capture-fallback{font-size:13px}
+#captureStudio .capture-actions{grid-template-columns:1fr}
+#captureStudio .capture-actions button{min-height:46px}
+#captureStudio .capture-instructions{padding:9px 15px}
+#captureStudio .capture-instructions h3{font-size:13px}
+#captureStudio .capture-instructions ul{margin-top:3px}
+#captureStudio .capture-light-status{padding:8px}
+#captureStudio .capture-tip{margin-bottom:14px}
+#captureStudio .capture-actions{position:sticky;bottom:0;padding:4px 0;background:#fff;z-index:2}
+#toast{z-index:90000}
+@media(max-width:390px){.flow-body{padding:17px 13px}.flow-steps li{font-size:11px}.flow-doc{gap:8px;padding:12px 9px}.flow-doc strong{font-size:12px}.flow-doc span{font-size:10px}}
+@media(orientation:landscape) and (max-height:540px){
+ #captureStudio .capture-shell{display:grid;grid-template-columns:1fr 1.35fr;gap:5px 14px;max-width:950px;width:100%}
+ #captureStudio .capture-video-wrap{grid-column:2;grid-row:1/6;max-width:116vh}
+ #captureStudio .capture-video-wrap.profile-mode{max-width:65vh}
+ #captureStudio .capture-instructions,#captureStudio .capture-head,#captureStudio .capture-actions,#captureStudio .capture-light-status{margin:0}
+ #captureStudio .capture-tip{display:none}
+}
 </style>
 </head><body><div
     id="loaderScreen"
@@ -609,62 +677,49 @@
             alt="الشعار"
         ><div class="loader"></div><p>
             جاري تحميل حساب الطالب
-        </p></div></div><section
-    id="completeScreen"
-    class="full-screen hidden"
-><div class="screen-card complete-card"><button class="logout complete-logout" type="button" onclick="logout()">تسجيل الخروج</button><img
-            src="logo.png"
-            class="screen-logo"
-            alt="الشعار"
-        ><h2>
-            إكمال بيانات الطالب
-        </h2><p>
-            يرجى إكمال البيانات المطلوبة للانتقال إلى منصة الطالب.
-        </p><div
-            id="completeFields"
-            class="fields"
-        ></div><div id="profilePhotoCompletionSection" class="profile-photo-section"><div class="profile-photo-title">
-                الصورة الشخصية للطالب
-            </div><div class="profile-photo-note">
-                ضع صورة لك يظهر فيها
-                <strong>
-                    وجهك بالكامل وبدون فلتر
-                </strong>
-                لاستخدامها في معاملات المدرسة.
-            </div><label class="profile-photo-upload"><span id="photoUploadText">
-                    فتح كاميرا الصورة الشخصية
-                </span><input
-                    id="studentProfileImage"
-                    type="file"
-                    accept="image/*"
-                ></label><div
-                id="profilePhotoPreviewWrap"
-                class="profile-photo-preview-wrap"
-            ><img
-                    id="profilePhotoPreview"
-                    class="profile-photo-preview"
-                    alt=""
-                ><div
-                    id="profilePhotoStatus"
-                    class="profile-photo-status"
-                >
-                    تم اختيار الصورة
-                </div></div><div class="profile-photo-required">
-                تم تفعيل إلزام الصورة الشخصية والهويات لهذا الحساب من إدارة المدرسة.<br>
-                بعد الاختيار يتم كشف الوجه، حذف الخلفية، توسيط الوجه وضبط الحجم تلقائياً على صورة معاملات بخلفية بيضاء بنسبة 3:4.
-            </div></div><div id="identityCompletionSection" class="identity-scan-section"><div class="identity-scan-title">صور الهويات الرسمية</div><div class="identity-scan-note">أضف أربع صور: هوية الطالب وجه وظهر، وهوية الأب وجه وظهر. صوّر البطاقة كاملة على سطح ثابت وبإضاءة واضحة؛ النظام يكتشف حدود البطاقة ويقصها ويعدل الميل ويحسنها بشكل Scanner قبل الرفع.</div><div id="identityScanGrid" class="identity-scan-grid"><label id="scanCardStudentFront" class="identity-scan-card"><div class="identity-scan-head"><strong>هوية الطالب - الوجه</strong><span>مطلوب</span></div><div id="scanPreviewStudentFront" class="identity-scan-preview"><img id="scanImgStudentFront" alt=""><div class="identity-scan-placeholder">اضغط لفتح الكاميرا<br>وجه الهوية</div></div><input id="scanInputStudentFront" type="file" accept="image/*" capture="environment" data-doc-key="studentFront"><div id="scanStatusStudentFront" class="identity-scan-status">لم تتم الإضافة</div></label><label id="scanCardStudentBack" class="identity-scan-card"><div class="identity-scan-head"><strong>هوية الطالب - الظهر</strong><span>مطلوب</span></div><div id="scanPreviewStudentBack" class="identity-scan-preview"><img id="scanImgStudentBack" alt=""><div class="identity-scan-placeholder">اضغط لفتح الكاميرا<br>ظهر الهوية</div></div><input id="scanInputStudentBack" type="file" accept="image/*" capture="environment" data-doc-key="studentBack"><div id="scanStatusStudentBack" class="identity-scan-status">لم تتم الإضافة</div></label><label id="scanCardFatherFront" class="identity-scan-card"><div class="identity-scan-head"><strong>هوية الأب - الوجه</strong><span>مطلوب</span></div><div id="scanPreviewFatherFront" class="identity-scan-preview"><img id="scanImgFatherFront" alt=""><div class="identity-scan-placeholder">اضغط لفتح الكاميرا<br>وجه هوية الأب</div></div><input id="scanInputFatherFront" type="file" accept="image/*" capture="environment" data-doc-key="fatherFront"><div id="scanStatusFatherFront" class="identity-scan-status">لم تتم الإضافة</div></label><label id="scanCardFatherBack" class="identity-scan-card"><div class="identity-scan-head"><strong>هوية الأب - الظهر</strong><span>مطلوب</span></div><div id="scanPreviewFatherBack" class="identity-scan-preview"><img id="scanImgFatherBack" alt=""><div class="identity-scan-placeholder">اضغط لفتح الكاميرا<br>ظهر هوية الأب</div></div><input id="scanInputFatherBack" type="file" accept="image/*" capture="environment" data-doc-key="fatherBack"><div id="scanStatusFatherBack" class="identity-scan-status">لم تتم الإضافة</div></label></div></div><div id="completionWarning" class="form-warning">
-            يرجى التأكد من صحة البيانات قبل الحفظ.
-        </div><button
-            id="saveProfileBtn"
-            class="primary-btn"
-            type="button"
-        >
-            حفظ ومتابعة
-        </button></div></section><section id="captureStudio" class="capture-studio hidden">
+        </p></div></div>
+<section id="completeScreen" class="full-screen hidden" aria-labelledby="wizardTitle">
+ <div class="screen-card complete-card">
+  <div class="flow-head">
+   <img src="logo.png" alt="" width="42" height="42">
+   <div><b>ملف الطالب</b><small id="flowStudent"></small></div>
+   <button class="logout" id="flowLogout" type="button" onclick="logout()">تسجيل الخروج</button>
+  </div>
+  <ol class="flow-steps" id="flowSteps" aria-label="مراحل إكمال الملف"></ol>
+  <div class="flow-body">
+   <h2 id="wizardTitle" tabindex="-1">إكمال البيانات</h2>
+   <p id="wizardCaption"></p>
+   <div id="completeFields" class="fields hidden"></div>
+   <div id="identityCompletionSection" class="hidden">
+    <div class="flow-count" id="identityCount"></div>
+    <div id="identityScanGrid"></div>
+    <p class="flow-tip">ضع البطاقة على سطح ثابت. طابق زواياها الأربع مع الإطار وتجنّب انعكاس الضوء على الكتابة.</p>
+   </div>
+   <div id="profilePhotoCompletionSection" class="hidden">
+    <div class="flow-portrait">
+     <svg viewBox="0 0 80 86" width="76" height="80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 22V13Q7 6 14 6H26M54 6H66Q73 6 73 13V22M73 64V74Q73 80 66 80H54M26 80H14Q7 80 7 74V64"/><circle cx="40" cy="31" r="13"/><path d="M17 67Q19 49 40 49T63 67"/></svg>
+     <strong>صورة معاملات بخلفية بيضاء</strong>
+     <small>واجه الكاميرا بإضاءة متوازنة، وأظهر رأسك وكتفيك بوضوح من دون فلاتر.</small>
+     <button type="button" class="primary-btn" id="openPhotoStudio">فتح كاميرا الصورة الشخصية</button>
+    </div>
+   </div>
+   <div id="flowProgress" class="hidden" role="status" aria-live="polite">
+    <strong id="flowProgressText"></strong>
+    <div class="flow-meter"><progress id="flowMeter" max="100" value="0"></progress><b id="flowPercent" dir="ltr">0%</b></div>
+    <small id="flowProgressDetail"></small>
+   </div>
+   <div id="flowError" class="hidden" role="alert"></div>
+   <div id="flowDone" class="hidden" role="status"></div>
+   <p id="completionWarning"></p>
+   <button id="saveProfileBtn" class="primary-btn" type="button">حفظ ومتابعة</button>
+  </div>
+ </div>
+</section>
+<section id="captureStudio" class="capture-studio hidden" role="dialog" aria-modal="true" aria-labelledby="captureStudioTitle">
  <div class="capture-shell">
   <div class="capture-head">
    <div class="capture-head-copy"><h2 id="captureStudioTitle">التقاط الصورة</h2><p id="captureStudioSubtitle">ضع الصورة داخل الإطار ثم التقطها.</p></div>
-   <button id="closeCaptureStudioBtn" class="capture-close" type="button">×</button>
+   <button id="closeCaptureStudioBtn" aria-label="إغلاق الكاميرا" class="capture-close" type="button">×</button>
   </div>
   <div class="capture-instructions"><h3 id="captureInstructionTitle">تعليمات التصوير</h3><ul id="captureInstructionList"></ul></div>
   <div id="captureVideoWrap" class="capture-video-wrap">
@@ -677,10 +732,10 @@
   <div id="captureLightStatus" class="capture-light-status warn">جاري فحص الإضاءة...</div>
   <div class="capture-actions">
    <button id="captureShotBtn" class="capture-shot" type="button">التقاط ومعالجة الصورة</button>
-   <button id="captureFallbackBtn" class="capture-fallback" type="button">اختيار صورة من الجهاز</button>
+   <button id="captureFallbackBtn" class="capture-fallback hidden" type="button">اختيار ورفع صورة شخصية من الجهاز</button>
   </div>
   <div id="captureTip" class="capture-tip">بعد الالتقاط تتم المعالجة تلقائياً ولا تُحفظ الصورة الأصلية داخل قاعدة البيانات.</div>
-  <input id="captureFallbackInput" class="capture-fallback-input" type="file" accept="image/*">
+  <input id="captureFallbackInput" class="capture-fallback-input" disabled type="file" accept="image/*">
  </div>
 </section><section
     id="inactiveScreen"
@@ -965,8 +1020,8 @@ async function tahadiLimitedReads(items,limit,readOne){
 
 const DB = "https://tahadi-school-default-rtdb.europe-west1.firebasedatabase.app";
 const IMAGE_UPLOAD_WORKER_URL = "https://floral-pine-2aa7.ahmed-a-ahmed00457.workers.dev/";
-const BG_REMOVAL_MODULE_URL="https://esm.sh/@imgly/background-removal@1.7.0?bundle",FACE_VISION_MODULE_URL="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/+esm",FACE_WASM_URL="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/wasm",FACE_MODEL_URL="https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/latest/blaze_face_short_range.tflite",PHOTO_PROCESS_VERSION="transaction-photo-v3",PHOTO_W=900,PHOTO_H=1200,PHOTO_FACE_HEIGHT_RATIO=.36,PHOTO_HEAD_TOP_RATIO=.075,PHOTO_MAX_INPUT_SIDE=2200;
-const IDENTITY_SCAN_VERSION="identity-scan-local-v2",IDENTITY_SCAN_W=1600,IDENTITY_SCAN_H=1008,IDENTITY_DOCS={studentFront:{label:"هوية الطالب - الوجه",owner:"student",side:"front",card:"scanCardStudentFront",preview:"scanPreviewStudentFront",img:"scanImgStudentFront",status:"scanStatusStudentFront"},studentBack:{label:"هوية الطالب - الظهر",owner:"student",side:"back",card:"scanCardStudentBack",preview:"scanPreviewStudentBack",img:"scanImgStudentBack",status:"scanStatusStudentBack"},fatherFront:{label:"هوية الأب - الوجه",owner:"father",side:"front",card:"scanCardFatherFront",preview:"scanPreviewFatherFront",img:"scanImgFatherFront",status:"scanStatusFatherFront"},fatherBack:{label:"هوية الأب - الظهر",owner:"father",side:"back",card:"scanCardFatherBack",preview:"scanPreviewFatherBack",img:"scanImgFatherBack",status:"scanStatusFatherBack"}};
+const BG_REMOVAL_MODULE_URL="https://esm.sh/@imgly/background-removal@1.7.0?bundle",FACE_VISION_MODULE_URL="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs",FACE_WASM_URL="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm",FACE_MODEL_URL="https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/latest/blaze_face_short_range.tflite",PHOTO_PROCESS_VERSION="transaction-photo-v4",PHOTO_W=900,PHOTO_H=1200,PHOTO_FACE_HEIGHT_RATIO=.36,PHOTO_HEAD_TOP_RATIO=.075,PHOTO_MAX_INPUT_SIDE=1440;
+const IDENTITY_SCAN_VERSION="identity-camera-frame-v3",IDENTITY_SCAN_W=1600,IDENTITY_SCAN_H=1008,IDENTITY_DOCS={studentFront:{label:"هوية الطالب - الوجه",owner:"student",side:"front"},studentBack:{label:"هوية الطالب - الظهر",owner:"student",side:"back"},fatherFront:{label:"هوية الأب - الوجه",owner:"father",side:"front"},fatherBack:{label:"هوية الأب - الظهر",owner:"father",side:"back"}};
 let session = {};
 let user = {};
 let student = {};
@@ -989,10 +1044,7 @@ let attendanceStats={present:0,absent:0,excused:0,late:0,escape:0};
 let lessonSubjects=[],lessonExams=[],lessonSubmissions={},lessonPolling=null,activeLessonSubjectId="";
 let activeExamChatLock=null;
 const EXAM_RUNTIME_URL="examples.html";
-let selectedProfilePhotoFile = null;
-let profilePhotoPreviewURL = "";
-let photoProcessing=false,photoProcessToken=0,bgRemovalModulePromise=null,faceDetectorPromise=null,existingPhotoProcessing=false;
-let identityDocuments={},selectedIdentityFiles={},identityPreviewURLs={},identityProcessing={};
+let bgRemovalModulePromise=null,faceDetectorPromise=null,identityDocuments={};
 let activeMessageActionId = null;
 let replyingTo = null;
 let gradeModel = null;
@@ -1001,7 +1053,7 @@ let gradeSearchToken = 0;
 let currentResultField = "";
 let animatedMessageIds = new Set();
 let mentionState = { active:false, start:-1, query:"" };
-const COMPLETABLE_FIELDS = [ { key:"motherName", label:"اسم الأم", type:"text" }, { key:"birthDate", label:"تاريخ الميلاد", type:"date" }, { key:"guardianPhone", label:"رقم ولي الأمر", type:"tel" }, { key:"studentPhone", label:"رقم الطالب", type:"tel" }, { key:"previousSchool", label:"المدرسة القادم منها", type:"text" }, { key:"address", label:"عنوان السكن بالتفصيل", type:"text" } ];
+const COMPLETABLE_FIELDS = [ { key:"name", label:"الاسم الرباعي", type:"text" }, { key:"motherName", label:"اسم الأم", type:"text" }, { key:"birthDate", label:"تاريخ الميلاد", type:"date" }, { key:"guardianPhone", label:"رقم ولي الأمر", type:"tel" }, { key:"studentPhone", label:"رقم الطالب", type:"tel" }, { key:"previousSchool", label:"المدرسة القادم منها", type:"text" }, { key:"address", label:"عنوان السكن بالتفصيل", type:"text" } ];
 const OPTIONAL_LINE_FIELD={key:"lineNumber",label:"رقم الخط",type:"tel"};
 const DEFAULT_BLOCKED_WORDS=["حمار","حماره","كلب","كلبه","غبي","غبيه","اهبل","ابله","سافل","واطي","منحط","قذر","قذره","تافه","تافهه","زباله","خنزير","قحبه","قحبة","شرموط","شرموطه","شرموطة","منيوك","كس","كسمك","زب","طيز","نيك","7mar","7mara","kalb","8abi","ghabi"];
 const DEFAULT_BLOCKED_PHRASES=["عديم الادب","قليل الادب","روح انقلع","اسكت يا","يا حيوان","يا غبي","ابن القحبه","ابن القحبة","ابن الشرموطه","ابن الشرموطة","كس امك","كسمك"];
@@ -1022,57 +1074,414 @@ async function dbGet(path){ const response = await tahadiFirebaseReadFetch( `${D
 async function dbPatch( path, data ){ const response = await tahadiFirebaseReadFetch( `${DB}/${path}.json`, { method:"PATCH", headers:{ "Content-Type": "application/json" }, body: JSON.stringify(data) } ); if(!response.ok){ throw new Error( "DATABASE_PATCH_FAILED" ); } return response.json(); }
 async function dbPost( path, data ){ const response = await tahadiFirebaseReadFetch( `${DB}/${path}.json`, { method:"POST", headers:{ "Content-Type": "application/json" }, body: JSON.stringify(data) } ); if(!response.ok){ throw new Error( "DATABASE_POST_FAILED" ); } return response.json(); }
 async function dbPut( path, data ){ const response = await tahadiFirebaseReadFetch( `${DB}/${path}.json`, { method:"PUT", headers:{ "Content-Type": "application/json" }, body: JSON.stringify(data) } ); if(!response.ok){ throw new Error( "DATABASE_PUT_FAILED" ); } return response.json(); }
-async function uploadImage(file){if(!file)return"";if(!file.type||!file.type.startsWith("image/")){toast("يرجى اختيار صورة فقط");return"";}if(file.size>5*1024*1024){toast("حجم الصورة يجب أن يكون أقل من 5MB");return"";}try{const formData=new FormData();formData.append("file",file);const response=await fetch(IMAGE_UPLOAD_WORKER_URL,{method:"POST",body:formData});if(!response.ok)throw new Error("UPLOAD_FAILED");const data=await response.json();return data.url||data.fullResponse?.url||"";}catch(error){console.error(error);toast("تعذر رفع الصورة");return"";}}
-function photoStatus(text){const e=$("profilePhotoStatus");if(e)e.textContent=text;}
-function setPhotoProcessing(active,text=""){photoProcessing=!!active;const input=$("studentProfileImage"),save=$("saveProfileBtn");if(input)input.disabled=!!active;if(save&&!save.dataset.saving)save.disabled=!!active;if(text)photoStatus(text);}
 function canvasBlob(canvas,type="image/jpeg",quality=.95){return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("CANVAS_EXPORT_FAILED")),type,quality));}
-async function sourceBlob(source){if(source instanceof Blob)return source;if(typeof source==="string"&&source){const r=await fetch(source,{cache:"no-store",mode:"cors"});if(!r.ok)throw new Error("IMAGE_FETCH_FAILED");return r.blob();}throw new Error("INVALID_IMAGE_SOURCE");}
 async function blobImage(blob){const url=URL.createObjectURL(blob);try{const img=new Image();img.decoding="async";await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});return img;}finally{URL.revokeObjectURL(url);}}
-async function normalizePhotoBlob(source){const blob=await sourceBlob(source),img=await blobImage(blob),iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;if(!iw||!ih)throw new Error("INVALID_IMAGE");const scale=Math.min(1,PHOTO_MAX_INPUT_SIDE/Math.max(iw,ih)),w=Math.max(1,Math.round(iw*scale)),h=Math.max(1,Math.round(ih*scale)),canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d",{alpha:false});ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(img,0,0,w,h);return{blob:await canvasBlob(canvas,"image/jpeg",.96),width:w,height:h};}
-async function getBackgroundRemovalEngine(){if(!bgRemovalModulePromise)bgRemovalModulePromise=import(BG_REMOVAL_MODULE_URL);const mod=await bgRemovalModulePromise;if(typeof mod.removeBackground!=="function")throw new Error("BG_ENGINE_NOT_AVAILABLE");return mod.removeBackground;}
-async function getFaceDetector(){if(!faceDetectorPromise)faceDetectorPromise=(async()=>{const visionModule=await import(FACE_VISION_MODULE_URL),vision=await visionModule.FilesetResolver.forVisionTasks(FACE_WASM_URL),base={baseOptions:{modelAssetPath:FACE_MODEL_URL},runningMode:"IMAGE",minDetectionConfidence:.55};try{return await visionModule.FaceDetector.createFromOptions(vision,{...base,baseOptions:{...base.baseOptions,delegate:"GPU"}});}catch(gpuError){console.warn("FACE_GPU_FALLBACK",gpuError);return visionModule.FaceDetector.createFromOptions(vision,base);}})();return faceDetectorPromise;}
-async function detectTransactionFace(blob,width,height){const img=await blobImage(blob),detector=await getFaceDetector(),result=detector.detect(img),detections=(result?.detections||[]).filter(d=>d?.boundingBox?.width>0&&d?.boundingBox?.height>0);if(!detections.length)throw new Error("FACE_NOT_FOUND");const sorted=detections.sort((a,b)=>(b.boundingBox.width*b.boundingBox.height)-(a.boundingBox.width*a.boundingBox.height)),main=sorted[0],box=main.boundingBox,second=sorted[1];if(second&&(second.boundingBox.width*second.boundingBox.height)>(box.width*box.height*.22))throw new Error("MULTIPLE_FACES");const face={x:Number(box.originX||0),y:Number(box.originY||0),w:Number(box.width||0),h:Number(box.height||0)};if(face.h<110||face.w<90)throw new Error("FACE_TOO_SMALL");if(face.h/height>.67||face.w/width>.72)throw new Error("FACE_TOO_CLOSE");if(face.x+face.w*.35<0||face.x+face.w*.65>width||face.y+face.h*.45<0||face.y+face.h>height)throw new Error("FACE_CUT");return face;}
-async function makeTransactionPhoto(normalized,face,fileName){photoStatus("جاري حذف الخلفية...");const removeBackground=await getBackgroundRemovalEngine(),transparent=await removeBackground(normalized.blob),person=await blobImage(transparent),canvas=document.createElement("canvas");canvas.width=PHOTO_W;canvas.height=PHOTO_H;const ctx=canvas.getContext("2d",{alpha:false});ctx.fillStyle="#fff";ctx.fillRect(0,0,PHOTO_W,PHOTO_H);const desiredFaceH=PHOTO_H*PHOTO_FACE_HEIGHT_RATIO,scale=desiredFaceH/face.h,estimatedHeadTop=face.y-face.h*.38,targetHeadTop=PHOTO_H*PHOTO_HEAD_TOP_RATIO,faceCenterX=face.x+face.w/2,dx=PHOTO_W/2-faceCenterX*scale,dy=targetHeadTop-estimatedHeadTop*scale;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.filter="brightness(1.025) contrast(1.025) saturate(.98)";ctx.drawImage(person,dx,dy,normalized.width*scale,normalized.height*scale);ctx.filter="none";const blob=await canvasBlob(canvas,"image/jpeg",.96),safe=String(fileName||"student").replace(/\.[^.]+$/,"").replace(/[^\w\u0600-\u06ff-]+/g,"_");return new File([blob],`${safe}_transaction.jpg`,{type:"image/jpeg",lastModified:Date.now()});}
-async function prepareTransactionPhoto(source,fileName="student-photo"){photoStatus("جاري تصحيح اتجاه وحجم الصورة...");const normalized=await normalizePhotoBlob(source);photoStatus("جاري كشف الوجه وضبط موضعه...");const face=await detectTransactionFace(normalized.blob,normalized.width,normalized.height);photoStatus("جاري تجهيز صورة المعاملة...");return makeTransactionPhoto(normalized,face,fileName);}
-function showProcessedPhoto(file,status="جاهزة: خلفية بيضاء والوجه بالوسط"){if(profilePhotoPreviewURL)URL.revokeObjectURL(profilePhotoPreviewURL);profilePhotoPreviewURL=URL.createObjectURL(file);$("profilePhotoPreview").src=profilePhotoPreviewURL;$("profilePhotoPreviewWrap").classList.add("show");$("photoUploadText").textContent="تغيير الصورة";photoStatus(status);}
+async function getBackgroundRemovalEngine(){if(!bgRemovalModulePromise)bgRemovalModulePromise=import(BG_REMOVAL_MODULE_URL).catch(e=>{bgRemovalModulePromise=null;throw e});const mod=await bgRemovalModulePromise;if(typeof mod.removeBackground!=="function")throw new Error("BG_ENGINE_NOT_AVAILABLE");return mod.removeBackground;}
+function validatedFace(result,width,height){const detections=(result?.detections||[]).filter(d=>d?.boundingBox?.width>0&&d?.boundingBox?.height>0);if(!detections.length)throw new Error("FACE_NOT_FOUND");const sorted=detections.sort((a,b)=>(b.boundingBox.width*b.boundingBox.height)-(a.boundingBox.width*a.boundingBox.height)),main=sorted[0],box=main.boundingBox,second=sorted[1];if(second&&(second.boundingBox.width*second.boundingBox.height)>(box.width*box.height*.22))throw new Error("MULTIPLE_FACES");const face={x:Number(box.originX||0),y:Number(box.originY||0),w:Number(box.width||0),h:Number(box.height||0)};if(face.h<110||face.w<90)throw new Error("FACE_TOO_SMALL");if(face.h/height>.67||face.w/width>.72)throw new Error("FACE_TOO_CLOSE");if(face.x+face.w*.35<0||face.x+face.w*.65>width||face.y+face.h*.45<0||face.y+face.h>height)throw new Error("FACE_CUT");return face;}
 function photoErrorMessage(error){const code=String(error?.message||error);if(code.includes("FACE_NOT_FOUND"))return"لم يتم العثور على وجه واضح. اختر صورة أمامية يظهر فيها الوجه بالكامل.";if(code.includes("MULTIPLE_FACES"))return"يجب أن تحتوي الصورة على الطالب فقط بدون أشخاص آخرين.";if(code.includes("FACE_TOO_SMALL"))return"الوجه بعيد جداً أو دقة الصورة ضعيفة. اختر صورة أقرب وأوضح.";if(code.includes("FACE_TOO_CLOSE"))return"الصورة قريبة جداً. اختر صورة يظهر فيها الرأس والكتفان حتى تصبح مثل صورة المعاملة.";if(code.includes("FACE_CUT"))return"جزء من الوجه خارج الصورة. اختر صورة يظهر فيها الرأس بالكامل.";return"تعذر تجهيز صورة المعاملة. تأكد من الإنترنت واختر صورة واضحة ثم حاول مرة أخرى.";}
-$("studentProfileImage").addEventListener("change",async function(){const file=this.files?.[0];if(!file)return;if(!file.type.startsWith("image/")){this.value="";toast("اختر صورة فقط");return;}if(file.size>5*1024*1024){this.value="";toast("حجم الصورة أكبر من 5MB");return;}const token=++photoProcessToken;selectedProfilePhotoFile=null;setPhotoProcessing(true,"جاري فحص الصورة...");$("profilePhotoPreviewWrap").classList.add("show");try{const processed=await prepareTransactionPhoto(file,`${STUDENT_CODE||"student"}_${Date.now()}`);if(token!==photoProcessToken)return;selectedProfilePhotoFile=processed;showProcessedPhoto(processed);toast("تم تجهيز الصورة بشكل معاملات");}catch(error){console.error("TRANSACTION_PHOTO_ERROR",error);if(token===photoProcessToken){this.value="";selectedProfilePhotoFile=null;photoStatus("الصورة غير مناسبة");toast(photoErrorMessage(error));}}finally{if(token===photoProcessToken)setPhotoProcessing(false);}});
-async function processExistingProfilePhoto(){if(existingPhotoProcessing||!STUDENT_CODE||!studentHasProfileImage()||student.profileImageProcessVersion===PHOTO_PROCESS_VERSION)return;existingPhotoProcessing=true;try{const processed=await prepareTransactionPhoto(student.profileImage,`${STUDENT_CODE}_profile`),newURL=await uploadImage(processed);if(!newURL)throw new Error("PROCESSED_UPLOAD_FAILED");const patch={profileImage:newURL,profileImageUploadedAt:Date.now(),profileImageProcessedAt:Date.now(),profileImageProcessVersion:PHOTO_PROCESS_VERSION,profileImageWhiteBackground:true,profileImageCenteredFace:true,profileImagePhotoType:"transaction",profileImageWidth:PHOTO_W,profileImageHeight:PHOTO_H};await dbPatch(`students/${encodeURIComponent(STUDENT_CODE)}`,patch);Object.assign(student,patch);if(!$("completeScreen").classList.contains("hidden"))renderExistingProfilePhoto();if(!$("app").classList.contains("hidden"))renderHome();console.info("EXISTING_TRANSACTION_PHOTO_UPDATED",STUDENT_CODE);}catch(error){console.error("EXISTING_TRANSACTION_PHOTO_ERROR",error);}finally{existingPhotoProcessing=false;}}
-function scheduleExistingProfilePhotoProcessing(){if(studentHasProfileImage()&&student.profileImageProcessVersion!==PHOTO_PROCESS_VERSION)setTimeout(()=>processExistingProfilePhoto(),1000);}
-
-function identitySaved(key){return!!identityDocuments?.[key]?.url;}
-function identityReady(key){return identitySaved(key)||!!selectedIdentityFiles[key];}
-function identityDocumentsComplete(){return Object.keys(IDENTITY_DOCS).every(identitySaved);}
-function identityDocumentsReadyForSave(){return Object.keys(IDENTITY_DOCS).every(identityReady);}
-function identityAnyProcessing(){return Object.values(identityProcessing).some(Boolean);}
-function setIdentityStatus(key,text,type=""){const c=IDENTITY_DOCS[key],el=c?$(c.status):null;if(!el)return;el.textContent=text;el.className=`identity-scan-status ${type}`.trim();}
-function setIdentityProcessing(key,active,text=""){identityProcessing[key]=!!active;const c=IDENTITY_DOCS[key],card=c?$(c.card):null,input=document.querySelector(`input[data-doc-key="${key}"]`);if(card)card.classList.toggle("processing",!!active);if(input)input.disabled=!!active;if(text)setIdentityStatus(key,text,active?"":"ready");}
-function showIdentityPreview(key,source,status="جاهزة للحفظ"){const c=IDENTITY_DOCS[key];if(!c)return;const preview=$(c.preview),img=$(c.img);if(!preview||!img)return;if(source instanceof Blob){if(identityPreviewURLs[key])URL.revokeObjectURL(identityPreviewURLs[key]);identityPreviewURLs[key]=URL.createObjectURL(source);img.src=identityPreviewURLs[key];}else img.src=String(source||"");preview.classList.add("has-image");setIdentityStatus(key,status,"ready");}
-function renderIdentityDocuments(){Object.keys(IDENTITY_DOCS).forEach(key=>{const doc=identityDocuments?.[key];if(doc?.url)showIdentityPreview(key,doc.url,doc.scannerVersion===IDENTITY_SCAN_VERSION?"محفوظة بنظام Scanner":"محفوظة مسبقاً");else if(!selectedIdentityFiles[key])setIdentityStatus(key,"لم تتم الإضافة");});}
-function distPoint(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
-function orderCardPoints(points){const pts=points.map(p=>({x:Number(p.x),y:Number(p.y)})),sum=p=>p.x+p.y,diff=p=>p.y-p.x,tl=pts.reduce((a,b)=>sum(a)<sum(b)?a:b),br=pts.reduce((a,b)=>sum(a)>sum(b)?a:b),tr=pts.reduce((a,b)=>diff(a)<diff(b)?a:b),bl=pts.reduce((a,b)=>diff(a)>diff(b)?a:b);let q=[tl,tr,br,bl];if(distPoint(q[0],q[1])<distPoint(q[0],q[3]))q=[bl,tl,tr,br];return q;}
-function fallbackCardPoints(w,h){const target=IDENTITY_SCAN_W/IDENTITY_SCAN_H,current=w/h;let x=0,y=0,cw=w,ch=h;if(current>target){cw=h*target;x=(w-cw)/2;}else{ch=w/target;y=(h-ch)/2;}const mx=cw*.035,my=ch*.055;return[{x:x+mx,y:y+my},{x:x+cw-mx,y:y+my},{x:x+cw-mx,y:y+ch-my},{x:x+mx,y:y+ch-my}];}
-async function loadIdentityImage(file){if(typeof createImageBitmap==="function"){try{return await createImageBitmap(file,{imageOrientation:"from-image"});}catch(e){try{return await createImageBitmap(file);}catch(_){}}}const url=URL.createObjectURL(file);try{const img=new Image();img.decoding="async";await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error("IMAGE_DECODE_FAILED"));img.src=url;});return img;}finally{setTimeout(()=>URL.revokeObjectURL(url),1000);}}
-async function imageSourceCanvas(file,maxSide=2200){const image=await loadIdentityImage(file),iw=image.width||image.naturalWidth,ih=image.height||image.naturalHeight;if(!iw||!ih)throw new Error("IMAGE_DECODE_FAILED");const scale=Math.min(1,maxSide/Math.max(iw,ih)),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(iw*scale));canvas.height=Math.max(1,Math.round(ih*scale));const ctx=canvas.getContext("2d",{alpha:false,willReadFrequently:true});ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(image,0,0,canvas.width,canvas.height);image.close?.();return canvas;}
-function dilateBinary(src,w,h,passes=2){let a=src,b=new Uint8Array(src.length);for(let p=0;p<passes;p++){b.fill(0);for(let y=1;y<h-1;y++){const row=y*w;for(let x=1;x<w-1;x++){const i=row+x;if(!a[i])continue;b[i]=1;b[i-1]=b[i+1]=b[i-w]=b[i+w]=1;b[i-w-1]=b[i-w+1]=b[i+w-1]=b[i+w+1]=1;}}const t=a;a=b;b=t;}return a;}
-function detectCardQuad(canvas){const maxSide=760,scale=Math.min(1,maxSide/Math.max(canvas.width,canvas.height)),w=Math.max(120,Math.round(canvas.width*scale)),h=Math.max(120,Math.round(canvas.height*scale)),work=document.createElement("canvas");work.width=w;work.height=h;const ctx=work.getContext("2d",{alpha:false,willReadFrequently:true});ctx.drawImage(canvas,0,0,w,h);const rgba=ctx.getImageData(0,0,w,h).data,n=w*h,gray=new Uint8Array(n),grad=new Uint8Array(n),hist=new Uint32Array(256);for(let i=0,j=0;i<n;i++,j+=4)gray[i]=(rgba[j]*77+rgba[j+1]*150+rgba[j+2]*29)>>8;for(let y=1;y<h-1;y++){const r=y*w;for(let x=1;x<w-1;x++){const i=r+x,gx=-gray[i-w-1]-2*gray[i-1]-gray[i+w-1]+gray[i-w+1]+2*gray[i+1]+gray[i+w+1],gy=-gray[i-w-1]-2*gray[i-w]-gray[i-w+1]+gray[i+w-1]+2*gray[i+w]+gray[i+w+1],g=Math.min(255,(Math.abs(gx)+Math.abs(gy))>>3);grad[i]=g;hist[g]++;}}let total=(w-2)*(h-2),target=Math.floor(total*.84),acc=0,threshold=38;for(let i=0;i<256;i++){acc+=hist[i];if(acc>=target){threshold=Math.max(34,i);break;}}let edge=new Uint8Array(n);for(let i=0;i<n;i++)if(grad[i]>=threshold)edge[i]=1;edge=dilateBinary(edge,w,h,2);const visited=new Uint8Array(n),queue=new Int32Array(n),targetRatio=IDENTITY_SCAN_W/IDENTITY_SCAN_H;let best=null,bestScore=0;for(let sy=2;sy<h-2;sy+=2){for(let sx=2;sx<w-2;sx+=2){const seed=sy*w+sx;if(!edge[seed]||visited[seed])continue;let qh=0,qt=0,count=0,minx=w,maxx=0,miny=h,maxy=0,tl=null,tr=null,br=null,bl=null,minSum=1e9,maxSum=-1e9,minDiff=1e9,maxDiff=-1e9;queue[qt++]=seed;visited[seed]=1;while(qh<qt){const i=queue[qh++],y=(i/w)|0,x=i-y*w;count++;if(x<minx)minx=x;if(x>maxx)maxx=x;if(y<miny)miny=y;if(y>maxy)maxy=y;const sum=x+y,diff=y-x;if(sum<minSum){minSum=sum;tl={x,y}}if(sum>maxSum){maxSum=sum;br={x,y}}if(diff<minDiff){minDiff=diff;tr={x,y}}if(diff>maxDiff){maxDiff=diff;bl={x,y}}for(let yy=Math.max(1,y-1);yy<=Math.min(h-2,y+1);yy++)for(let xx=Math.max(1,x-1);xx<=Math.min(w-2,x+1);xx++){const ni=yy*w+xx;if(edge[ni]&&!visited[ni]){visited[ni]=1;queue[qt++]=ni;}}}if(count<170)continue;const bw=maxx-minx+1,bh=maxy-miny+1,boxArea=bw*bh,cover=boxArea/n;if(cover<.10||cover>.96)continue;const ar=bw/bh,ratioFit=Math.max(Math.min(ar/targetRatio,targetRatio/ar),Math.min((1/ar)/targetRatio,targetRatio/(1/ar))),centerX=(minx+maxx)/2,centerY=(miny+maxy)/2,centerFit=1-Math.min(1,Math.hypot(centerX-w/2,centerY-h/2)/Math.hypot(w/2,h/2)),edgeFit=Math.min(1,count/Math.max(1,2*(bw+bh))),score=boxArea*(.52+.28*ratioFit+.12*centerFit+.08*edgeFit);if(score>bestScore&&tl&&tr&&br&&bl){bestScore=score;best=[tl,tr,br,bl];}}}if(!best)return null;const inv=1/scale,pad=.008*Math.max(canvas.width,canvas.height),ordered=orderCardPoints(best.map(p=>({x:p.x*inv,y:p.y*inv}))),cx=ordered.reduce((a,p)=>a+p.x,0)/4,cy=ordered.reduce((a,p)=>a+p.y,0)/4;return ordered.map(p=>{const dx=p.x-cx,dy=p.y-cy,len=Math.hypot(dx,dy)||1;return{x:Math.max(0,Math.min(canvas.width-1,p.x+dx/len*pad)),y:Math.max(0,Math.min(canvas.height-1,p.y+dy/len*pad))};});}
-function quadProjector(q){const p=orderCardPoints(q),x0=p[0].x,y0=p[0].y,x1=p[1].x,y1=p[1].y,x2=p[2].x,y2=p[2].y,x3=p[3].x,y3=p[3].y,dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1;if(Math.abs(den)<1e-7)return(u,v)=>({x:x0+(x1-x0)*u+(x3-x0)*v,y:y0+(y1-y0)*u+(y3-y0)*v});const g=(sx*dy2-dx2*sy)/den,h=(dx1*sy-sx*dy1)/den,a=x1-x0+g*x1,b=x3-x0+h*x3,c=x0,d=y1-y0+g*y1,e=y3-y0+h*y3,f=y0;return(u,v)=>{const z=g*u+h*v+1;return{x:(a*u+b*v+c)/z,y:(d*u+e*v+f)/z};};}
-function warpCardCanvas(source,quad){const sw=source.width,sh=source.height,sctx=source.getContext("2d",{willReadFrequently:true}),src=sctx.getImageData(0,0,sw,sh).data,ww=1200,wh=Math.round(ww*IDENTITY_SCAN_H/IDENTITY_SCAN_W),temp=document.createElement("canvas");temp.width=ww;temp.height=wh;const tctx=temp.getContext("2d",{alpha:false}),out=tctx.createImageData(ww,wh),dst=out.data,project=quadProjector(quad);for(let y=0;y<wh;y++){const v=y/(wh-1);for(let x=0;x<ww;x++){const u=x/(ww-1),p=project(u,v),sx=Math.max(0,Math.min(sw-1,Math.round(p.x))),sy=Math.max(0,Math.min(sh-1,Math.round(p.y))),si=(sy*sw+sx)*4,di=(y*ww+x)*4;dst[di]=src[si];dst[di+1]=src[si+1];dst[di+2]=src[si+2];dst[di+3]=255;}}tctx.putImageData(out,0,0);const final=document.createElement("canvas");final.width=IDENTITY_SCAN_W;final.height=IDENTITY_SCAN_H;const fctx=final.getContext("2d",{alpha:false});fctx.fillStyle="#fff";fctx.fillRect(0,0,final.width,final.height);fctx.imageSmoothingEnabled=true;fctx.imageSmoothingQuality="high";fctx.filter="brightness(1.025) contrast(1.07) saturate(.96)";fctx.drawImage(temp,0,0,final.width,final.height);fctx.filter="none";return final;}
-async function scanIdentityDocument(file,key){setIdentityStatus(key,"جاري قراءة الصورة...");const inputCanvas=await imageSourceCanvas(file);setIdentityStatus(key,"جاري كشف حدود البطاقة...");let points=detectCardQuad(inputCanvas),autoDetected=true;if(!points){points=fallbackCardPoints(inputCanvas.width,inputCanvas.height);autoDetected=false;}setIdentityStatus(key,autoDetected?"جاري تصحيح الميل والمنظور...":"لم تظهر الحدود بوضوح، جاري القص الذكي...");await new Promise(r=>setTimeout(r,20));const outCanvas=warpCardCanvas(inputCanvas,points),blob=await canvasBlob(outCanvas,"image/jpeg",.95),safe=String(`${STUDENT_CODE||"student"}_${key}`).replace(/[^\w-]+/g,"_");return new File([blob],`${safe}_scan.jpg`,{type:"image/jpeg",lastModified:Date.now()});}
-function identityScanError(error){const code=String(error?.message||error);if(code.includes("IMAGE_DECODE"))return"تعذر قراءة الصورة. اختر صورة JPG أو PNG واضحة وحاول مرة أخرى.";return"تعذر تجهيز الهوية. صوّر البطاقة كاملة وبإضاءة واضحة ثم حاول مرة أخرى.";}
-async function handleIdentityDocumentChange(key,input){const file=input.files?.[0];if(!file)return;if(!file.type?.startsWith("image/")){input.value="";toast("اختر صورة للهوية فقط");return;}if(file.size>15*1024*1024){input.value="";toast("حجم صورة الهوية كبير جداً");return;}setIdentityProcessing(key,true,"جاري تشغيل الماسح المحلي وكشف حدود البطاقة...");try{const scanned=await scanIdentityDocument(file,key);selectedIdentityFiles[key]=scanned;showIdentityPreview(key,scanned,"تم المسح والقص وتصحيح الميل والتحسين");toast(`تم تجهيز ${IDENTITY_DOCS[key].label}`);}catch(error){console.error("IDENTITY_SCAN_ERROR",key,error);input.value="";delete selectedIdentityFiles[key];setIdentityStatus(key,"تعذر المسح","error");toast(identityScanError(error));}finally{setIdentityProcessing(key,false);}}
-Object.keys(IDENTITY_DOCS).forEach(key=>{const input=document.querySelector(`input[data-doc-key="${key}"]`);if(input)input.addEventListener("change",()=>handleIdentityDocumentChange(key,input));});
-async function uploadPendingIdentityDocuments(){for(const key of Object.keys(IDENTITY_DOCS)){const file=selectedIdentityFiles[key];if(!file)continue;setIdentityStatus(key,"جاري رفع النسخة الممسوحة...");const url=await uploadImage(file);if(!url)throw new Error(`IDENTITY_UPLOAD_FAILED_${key}`);const cfg=IDENTITY_DOCS[key],data={url,label:cfg.label,owner:cfg.owner,side:cfg.side,scannerVersion:IDENTITY_SCAN_VERSION,width:IDENTITY_SCAN_W,height:IDENTITY_SCAN_H,uploadedAt:Date.now(),updatedAt:Date.now()};await dbPut(`studentDocuments/${encodeURIComponent(STUDENT_CODE)}/${key}`,data);identityDocuments[key]=data;delete selectedIdentityFiles[key];setIdentityStatus(key,"تم الحفظ","ready");}return identityDocumentsComplete();}
+// The portrait pipeline runs on the device. Only the final JPEG goes to the existing upload worker.
+const SEGMENT_MODEL_URL="https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite";
+let visionReady=null,segmentReady=null;
+function loadVision(){
+ if(!visionReady)visionReady=(async()=>{
+  const entry=await import(FACE_VISION_MODULE_URL),module=entry.FilesetResolver?entry:entry.default;
+  const files=await module.FilesetResolver.forVisionTasks(FACE_WASM_URL);
+  return {module,files}
+ })().catch(e=>{visionReady=null;throw e});
+ return visionReady
+}
+function getFaceDetector(){
+ if(!faceDetectorPromise)faceDetectorPromise=loadVision().then(({module,files})=>
+  module.FaceDetector.createFromOptions(files,{baseOptions:{modelAssetPath:FACE_MODEL_URL},runningMode:"IMAGE",minDetectionConfidence:.55})
+ ).catch(e=>{faceDetectorPromise=null;throw e});
+ return faceDetectorPromise
+}
+function getPortraitMask(){
+ if(!segmentReady)segmentReady=loadVision().then(({module,files})=>
+  module.ImageSegmenter.createFromOptions(files,{baseOptions:{modelAssetPath:SEGMENT_MODEL_URL},runningMode:"IMAGE",outputConfidenceMasks:true,outputCategoryMask:false})
+ ).catch(e=>{segmentReady=null;throw e});
+ return segmentReady
+}
+function warmPortrait(){
+ // The two tasks share the same package. Start loading before the camera shutter is pressed.
+ getFaceDetector().then(getPortraitMask).catch(()=>{});
+}
+function releasePortrait(){
+ for(const engine of [faceDetectorPromise,segmentReady])if(engine)engine.then(t=>t.close?.()).catch(()=>{});
+ faceDetectorPromise=null;segmentReady=null
+}
+function flowCanvas(w,h){
+ const c=document.createElement('canvas');c.width=w;c.height=h;return c
+}
+function maskPortrait(frame,face,segmenter){
+ const w=frame.width,h=frame.height;
+ const small=flowCanvas(Math.max(1,Math.round(w*512/Math.max(w,h))),Math.max(1,Math.round(h*512/Math.max(w,h))));
+ small.getContext("2d").drawImage(frame,0,0,small.width,small.height);
+ let matte;
+ segmenter.segment(small,result=>{
+  const masks=result.confidenceMasks||[],mask=masks.length>1?masks[1]:masks[0];
+  if(!mask)throw Error("NO_MASK");
+  const mw=mask.width,mh=mask.height,v=mask.getAsFloat32Array();
+  const centerX=Math.min(mw-1,Math.max(0,Math.floor((face.x+face.w/2)*mw/w)));
+  const centerY=Math.min(mh-1,Math.max(0,Math.floor((face.y+face.h/2)*mh/h)));
+  const reverse=v[centerY*mw+centerX]<.5;
+  matte=flowCanvas(mw,mh);
+  const ctx=matte.getContext("2d"),pixels=ctx.createImageData(mw,mh);
+  let inside=0,outer=0;
+  for(let i=0;i<v.length;i++){
+   const confidence=reverse?1-v[i]:v[i];
+   if(confidence>.78)inside++;if(confidence<.2)outer++;
+   const f=Math.min(1,Math.max(0,(confidence-.24)/.52));
+   pixels.data[i*4+3]=Math.round(255*f*f*(3-2*f))
+  }
+  if(inside<v.length*.025||outer<v.length*.025)throw Error("BAD_MASK");
+  ctx.putImageData(pixels,0,0)
+ });
+ if(!matte)throw Error("NO_MASK");
+ const person=flowCanvas(w,h),ctx=person.getContext("2d");
+ ctx.drawImage(frame,0,0);
+ ctx.globalCompositeOperation="destination-in";
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+ ctx.drawImage(matte,0,0,w,h);
+ ctx.globalCompositeOperation="source-over";
+ return person
+}
+async function preparePortrait(frame){
+ flowProgress(12,"جارٍ تحديد الوجه وضبط موضعه");
+ const detector=await getFaceDetector();
+ const result=detector.detect(frame);
+ const face=validatedFace(result,frame.width,frame.height);
+ flowProgress(27,"جارٍ عزل الخلفية");
+ await yieldForPaint();
+ let person;
+ try{person=maskPortrait(frame,face,await getPortraitMask())}
+ catch(error){
+  flowProgress(30,"جارٍ تجهيز المعالجة البديلة للخلفية");
+  const remove=await getBackgroundRemovalEngine();
+  person=await blobImage(await remove(await canvasBlob(frame,"image/jpeg",.94)))
+ }
+ flowProgress(48,"جارٍ تطبيق الخلفية البيضاء وضبط مقاس الصورة");
+ await yieldForPaint();
+ const canvas=flowCanvas(PHOTO_W,PHOTO_H),ctx=canvas.getContext("2d",{alpha:false});
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,PHOTO_W,PHOTO_H);
+ const scale=PHOTO_H*PHOTO_FACE_HEIGHT_RATIO/face.h;
+ const dx=PHOTO_W/2-(face.x+face.w/2)*scale,dy=PHOTO_H*PHOTO_HEAD_TOP_RATIO-(face.y-face.h*.38)*scale;
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+ ctx.drawImage(person,dx,dy,frame.width*scale,frame.height*scale);
+ return canvasBlob(canvas,"image/jpeg",.94)
+}
+const flowStages=["data","identity","photo"];
+const flowLabels={data:"البيانات",identity:"الهويات",photo:"الصورة الشخصية"};
+let flowStage="",flowBusy=false,flowVersion=0,legacyPortrait=false,docsUnreadable=false;
+let flowReady=false,accessPending=null,studentAppOpening=false;
+const flowPath=()=>`students/${encodeURIComponent(STUDENT_CODE)}`;
+const flowDocPath=()=>`studentDocuments/${encodeURIComponent(STUDENT_CODE)}`;
+const yieldForPaint=()=>new Promise(resolve=>setTimeout(resolve,22));
+function flowRequired(field,st=student){
+ return typeof st?.[field]==="boolean"?st[field]:st?.mediaCompletionRequired===true
+}
+function needsPhoto(st=student){return flowRequired("profileImageRequired",st)}
+function needsIdentity(st=student){return flowRequired("identityDocumentsRequired",st)}
+function savedDocument(value){return !!String(typeof value==="string"?value:value?.url||"").trim()}
+function identitySaved(key){return savedDocument(identityDocuments?.[key])}
+function identityDocumentsComplete(){return !docsUnreadable&&Object.keys(IDENTITY_DOCS).every(identitySaved)}
+function studentHasProfileImage(){return !!String(student?.profileImage||"").trim()||legacyPortrait}
+function requiredSteps(){
+ const steps=[];
+ if(getMissingProfileFields().length)steps.push("data");
+ if(needsIdentity()&&!identityDocumentsComplete())steps.push("identity");
+ if(needsPhoto()&&!studentHasProfileImage())steps.push("photo");
+ return steps
+}
+function profileNeedsCompletion(){return requiredSteps().length>0}
+function flowError(text=""){
+ $("flowError").textContent=text;$("flowError").classList.toggle("hidden",!text)
+}
+function flowProgress(percent,detail){
+ const n=Math.max(0,Math.min(100,Math.round(percent)));
+ $("flowProgress").classList.remove("hidden");
+ $("flowProgressText").textContent=flowStage==="photo"?"انتظر ريثما نعالج صورتك ونضع خلفية بيضاء ونجهّزها للمعاملات.":"جارٍ تجهيز صورة الهوية وحفظها";
+ $("flowMeter").value=n;$("flowPercent").textContent=n+"%";$("flowProgressDetail").textContent=detail;
+ if(n===100)$("flowProgressText").textContent=flowStage==="photo"?"✓ تم تحميل الصورة الشخصية":"✓ تم تحميل صورة الهوية"
+}
+function setFlowBusy(on){
+ flowBusy=on;
+ if(on){flowVersion++;flowError();$("flowDone").classList.add("hidden")}
+ $("flowLogout").disabled=on;
+ $("saveProfileBtn").disabled=on;
+ $("openPhotoStudio").disabled=on;
+ $("completeFields").querySelectorAll("input").forEach(input=>input.disabled=on);
+ $("identityScanGrid").querySelectorAll("button").forEach(b=>b.disabled=on||identitySaved(b.dataset.side)||docsUnreadable);
+ $("completeScreen").setAttribute("aria-busy",String(on))
+}
+function renderSteps(){
+ const pending=requiredSteps();
+ $("flowSteps").innerHTML=flowStages.map((key,i)=>{
+  const done=key==="data"?!getMissingProfileFields().length:key==="identity"?identityDocumentsComplete():studentHasProfileImage();
+  const current=key===flowStage&&pending.includes(key),skipped=!current&&!done&&!pending.includes(key);
+  const state=current?"current":done?"done":skipped?"skipped":"";
+  return `<li class="${state}" ${current?'aria-current="step"':''} aria-label="${flowLabels[key]} ${done?'مكتملة':skipped?'غير مطلوبة':current?'الخطوة الحالية':'مطلوبة'}"><i aria-hidden="true">${done?'✓':skipped?'–':i+1}</i>${flowLabels[key]}</li>`
+ }).join("")
+}
+function renderCompletionForm(fields,preserve=false){
+ const values={};
+ if(preserve)$("completeFields").querySelectorAll("input[data-key]").forEach(input=>values[input.dataset.key]=input.value);
+ $("completeFields").innerHTML=fields.map(field=>`<div class="field"><label for="need_${field.key}">${esc(field.label)}</label><input id="need_${field.key}" type="${field.type}" data-key="${field.key}" required value="${esc(values[field.key]??'')}" autocomplete="off"></div>`).join("")+
+ `<div class="field optional-line-field"><label for="need_lineNumber">رقم خط النقل <span>اختياري</span></label><input type="tel" id="need_lineNumber" data-key="lineNumber" maxlength="30" autocomplete="tel" placeholder="اتركه فارغًا إذا لم يكن لديك خط" value="${esc(values.lineNumber??student.lineNumber??'')}"><small>رقم سائق السيارة التي تنقلك إلى المدرسة. يمكنك إضافته أو تغييره لاحقًا من ملفك.</small></div>`
+}
+function renderIdentityDocuments(){
+ const keys=Object.keys(IDENTITY_DOCS),count=keys.filter(identitySaved).length;
+ $("identityCount").textContent=docsUnreadable?"تعذر التحقق من الهويات المحفوظة.":`تم تحميل ${count} من ${keys.length} صور`;
+ $("identityScanGrid").innerHTML=docsUnreadable?"":keys.map(key=>{
+  const ok=identitySaved(key);
+  return `<button type="button" data-side="${key}" class="flow-doc ${ok?'saved':''}" ${ok||flowBusy?'disabled':''}><i aria-hidden="true">${ok?'✓':'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6.5H7L9 4H15L17 6.5H21Q22 6.5 22 8V18Q22 20 20 20H4Q2 20 2 18V8Q2 6.5 3 6.5Z"/><circle cx="12" cy="13" r="4"/></svg>'}</i><strong>${esc(IDENTITY_DOCS[key].label)}</strong><span>${ok?'تم التحميل':'فتح الكاميرا'}</span></button>`
+ }).join("")
+}
+function presentFlow(step=requiredSteps()[0],preserve=false){
+ if(!step)return;
+ const same=flowStage===step&&preserve;
+ flowStage=step;
+ $("app").classList.add("hidden");$("inactiveScreen").classList.add("hidden");
+ $("completeScreen").classList.remove("hidden");
+ $("completionWarning").classList.remove("hidden");
+ $("flowStudent").textContent=[student.name,className()].filter(Boolean).join(" • ");
+ renderSteps();flowError();
+ $("flowProgress").classList.add("hidden");$("flowDone").classList.add("hidden");
+ $("completeFields").classList.toggle("hidden",step!=="data");
+ $("identityCompletionSection").classList.toggle("hidden",step!=="identity");
+ $("profilePhotoCompletionSection").classList.toggle("hidden",step!=="photo");
+ const btn=$("saveProfileBtn");
+ btn.classList.toggle("hidden",step==="photo"||(step==="identity"&&!docsUnreadable));
+ btn.disabled=false;btn.textContent=step==="identity"?"إعادة تحميل السجل":"حفظ ومتابعة";
+ if(step==="data"){
+  $("wizardTitle").textContent="أكمل بياناتك الناقصة";
+  $("wizardCaption").textContent="تظهر هنا الحقول الناقصة فقط. تحقّق منها قبل المتابعة.";
+  renderCompletionForm(getMissingProfileFields(),same)
+ }else if(step==="identity"){
+  $("wizardTitle").textContent="هوية "+studentTermDefinite()+" وهوية الأب";
+  $("wizardCaption").textContent="صوّر الوجه والظهر لكل هوية بالكاميرا مباشرة. تُحفظ كل لقطة على حدة.";
+  renderIdentityDocuments()
+ }else{
+  $("wizardTitle").textContent="الصورة الشخصية";
+  $("wizardCaption").textContent="طلبت الإدارة صورة شخصية حديثة لاستكمال الملف.";
+  warmPortrait()
+ }
+ $("completionWarning").textContent=step==="data"?"يمكنك ترك رقم الخط فارغًا.":"بعد الحفظ تظهر لك علامة صح فقط. يمكن للإدارة مراجعة الصور من ملفك.";
+ if(!same)$("completeScreen").scrollTop=0
+}
+function pauseStudentApp(){
+ for(const t of [chatPolling,notificationPolling,gradeObjectionPolling,lessonPolling])clearInterval(t);
+ $("app").classList.add("hidden")
+}
+async function continueStudentFlow(){
+ if(!globalAccountActive()){showInactiveAccount();return}
+ const pending=requiredSteps();
+ if(pending.length){pauseStudentApp();presentFlow(pending[0]);return}
+ if(studentAppOpening)return;
+ studentAppOpening=true;flowStage="";$("completeScreen").classList.add("hidden");
+ try{await openApp()}finally{studentAppOpening=false}
+}
+function showFlowReceipt(kind,label){
+ renderSteps();
+ const more=requiredSteps().length>0;
+ $("flowProgress").classList.add("hidden");
+ $("flowDone").textContent="✓ "+label;
+ $("flowDone").classList.remove("hidden");
+ $("completionWarning").textContent="";
+ if(kind==="photo")$("profilePhotoCompletionSection").classList.add("hidden");
+ if(kind==="identity")renderIdentityDocuments();
+ $("saveProfileBtn").classList.remove("hidden");
+ $("saveProfileBtn").textContent=more?"متابعة إلى "+flowLabels[requiredSteps()[0]]:"الدخول إلى المنصة";
+ $("saveProfileBtn").disabled=false
+}
+async function saveBasicFields(){
+ const fields=getMissingProfileFields(),patch={};
+ for(const field of fields){
+  const input=$("need_"+field.key),value=input?.value.trim();
+  if(!value||!input.checkValidity()){input?.focus();flowError("يرجى إكمال حقل "+field.label);return}
+  patch[field.key]=value
+ }
+ const line=$("need_lineNumber")?.value.trim()||"",previousLine=String(student.lineNumber||"").trim();
+ if(line.length>30){flowError("رقم الخط طويل جدًا.");return}
+ if(line!==previousLine)Object.assign(patch,{lineNumber:line,lineNumberUpdatedBy:"student",lineNumberUpdatedAt:Date.now()});
+ setFlowBusy(true);$("saveProfileBtn").textContent="جارٍ حفظ البيانات…";
+ let ok=false;
+ try{
+  const latest=await dbGet(flowPath());if(!latest)throw Error("NO_STUDENT");
+  student=latest;
+  if(!globalAccountActive()){showInactiveAccount();return}
+  // Do not replace values that the administration has filled while the form was open.
+  for(const field of fields)if(String(latest[field.key]??"").trim())delete patch[field.key];
+  if(String(latest.lineNumber||"").trim()!==previousLine){
+   delete patch.lineNumber;delete patch.lineNumberUpdatedBy;delete patch.lineNumberUpdatedAt
+  }
+  const fresh={...student,...patch};
+  const basicsDone=COMPLETABLE_FIELDS.every(f=>String(fresh[f.key]??"").trim());
+  const complete=basicsDone&&(!needsIdentity()||identityDocumentsComplete())&&(!needsPhoto()||studentHasProfileImage());
+  Object.assign(patch,{profileCompleted:complete,profileDataCompleted:basicsDone,profileDataUpdatedAt:Date.now()});
+  if(complete)patch.profileCompletedAt=Date.now();
+  await dbPatch(flowPath(),patch);Object.assign(student,patch);ok=true
+ }catch{flowError("تعذر تأكيد حفظ البيانات. تحقق من الاتصال ثم أعد المحاولة.")}
+ finally{setFlowBusy(false);$("saveProfileBtn").textContent="حفظ ومتابعة"}
+ if(ok)await continueStudentFlow()
+}
+$("saveProfileBtn").onclick=async()=>{
+ if(flowBusy)return;
+ if(pendingCommit)return saveCapture(pendingCommit.kind,pendingCommit.key,null);
+ if(flowStage==="data")return saveBasicFields();
+ if(flowStage==="identity"&&docsUnreadable){await refreshStudentAccess();return}
+ await continueStudentFlow()
+};
+function uploadFinalJpeg(blob){
+ if(!blob?.size||blob.type!=="image/jpeg"||blob.size>5*1024*1024)throw Error("IMAGE_SIZE");
+ const body=new FormData();body.append("file",blob,"capture-"+Date.now()+".jpg");
+ const readURL=data=>{
+  const url=String(data?.url||data?.fullResponse?.url||"").trim();
+  if(!/^https:\/\//i.test(url))throw Error("UPLOAD_FAILED");
+  return url
+ };
+ const basic=async()=>{
+  const res=await fetch(IMAGE_UPLOAD_WORKER_URL,{method:"POST",body});
+  if(!res.ok)throw Error("UPLOAD_FAILED");
+  return readURL(await res.json())
+ };
+ if(typeof XMLHttpRequest==="undefined")return basic();
+ return new Promise((resolve,reject)=>{
+  const xhr=new XMLHttpRequest();
+  let sent=false;
+  xhr.open("POST",IMAGE_UPLOAD_WORKER_URL,true);xhr.timeout=90000;
+  if(xhr.upload){
+   xhr.upload.onprogress=event=>{
+    if(event.loaded>0)sent=true;
+    if(!event.lengthComputable||!event.total)return;
+    const fraction=Math.min(1,event.loaded/event.total);
+    flowProgress(60+fraction*32,"رفع الملف "+Math.floor(fraction*100)+"٪")
+   };
+   xhr.upload.onload=()=>{sent=true;flowProgress(92,"بانتظار تأكيد استلام الملف")}
+  }
+  xhr.onload=()=>{
+   try{
+    if(xhr.status<200||xhr.status>=300)throw Error("UPLOAD_FAILED");
+    resolve(readURL(JSON.parse(xhr.responseText)))
+   }catch{reject(Error("UPLOAD_FAILED"))}
+  };
+  xhr.onabort=xhr.ontimeout=()=>reject(Error("UPLOAD_FAILED"));
+  xhr.onerror=()=>{
+   // Some existing workers only support a simple POST without upload-event preflight.
+   if(!sent&&navigator.onLine!==false)basic().then(resolve,()=>reject(Error("UPLOAD_FAILED")));
+   else reject(Error("UPLOAD_FAILED"))
+  };
+  xhr.send(body)
+ })
+}
+async function portraitFromFile(file){
+ const image=await blobImage(file);
+ const w=image.naturalWidth,h=image.naturalHeight;
+ if(!w||!h)throw Error("BAD_IMAGE");
+ const factor=Math.min(1,PHOTO_MAX_INPUT_SIDE/Math.max(w,h));
+ const c=flowCanvas(Math.round(w*factor),Math.round(h*factor));
+ c.getContext("2d").drawImage(image,0,0,c.width,c.height);
+ return c
+}
+function profileCompletionPatch(hasPhoto,hasDocs,now){
+ const complete=!getMissingProfileFields().length&&(!needsPhoto()||hasPhoto)&&(!needsIdentity()||hasDocs);
+ const patch={profileCompleted:complete};
+ if(complete)patch.profileCompletedAt=now;
+ return patch
+}
+async function storeMedia(kind,key,url){
+ const now=Date.now();
+ if(kind==="photo"){
+  const patch={profileImage:url,profileImageCompleted:true,profileImageUploadedAt:now,
+   profileImageProcessedAt:now,profileImageProcessVersion:PHOTO_PROCESS_VERSION,
+   profileImageWhiteBackground:true,profileImageCenteredFace:true,profileImagePhotoType:"transaction",
+   profileImageWidth:PHOTO_W,profileImageHeight:PHOTO_H,
+   ...profileCompletionPatch(true,identityDocumentsComplete(),now)};
+  await dbPatch(flowPath(),patch);Object.assign(student,patch);
+  return
+ }
+ const doc=IDENTITY_DOCS[key];
+ const side={url,label:doc.label,owner:doc.owner,side:doc.side,width:IDENTITY_SCAN_W,height:IDENTITY_SCAN_H,scannerVersion:IDENTITY_SCAN_VERSION,uploadedAt:now,updatedAt:now,source:"studentCamera"};
+ const complete=Object.keys(IDENTITY_DOCS).every(k=>k===key||identitySaved(k));
+ const patch={identityDocumentsCompleted:complete,identityDocumentsUpdatedAt:now,identityDocumentsPath:"studentDocuments/"+STUDENT_CODE,...profileCompletionPatch(studentHasProfileImage(),complete,now)};
+ const changes={[`studentDocuments/${STUDENT_CODE}/${key}`]:side};
+ for(const [field,value] of Object.entries(patch))changes[`students/${STUDENT_CODE}/${field}`]=value;
+ await dbPatch("",changes);
+ identityDocuments[key]=side;Object.assign(student,patch)
+}
+let pendingCommit=null;
+async function saveCapture(kind,key,source){
+ if(flowBusy||flowStage!==kind||!STUDENT_CODE)return;
+ if(!globalAccountActive()){showInactiveAccount();return}
+ const photo=kind==="photo";
+ if(photo?(!needsPhoto()||studentHasProfileImage()):(!needsIdentity()||docsUnreadable||!IDENTITY_DOCS[key]||identitySaved(key)))return;
+ setFlowBusy(true);
+ $("profilePhotoCompletionSection").classList.add("hidden");
+ $("identityCompletionSection").classList.add("hidden");
+ $("completionWarning").classList.add("hidden");
+ $("saveProfileBtn").classList.add("hidden");
+ flowProgress(3,photo?"جارٍ قراءة الصورة":"جارٍ ضبط مقاس البطاقة");
+ $("completeScreen").scrollTop=0;
+ let changed=false,ok=false;
+ try{
+  await yieldForPaint();
+  const retry=pendingCommit&&pendingCommit.kind===kind&&pendingCommit.key===key&&!source;
+  let jpeg;
+  if(!retry){
+   pendingCommit=null;
+   if(photo)jpeg=await preparePortrait(source instanceof Blob?await portraitFromFile(source):source);
+   else jpeg=await canvasBlob(source,"image/jpeg",.94)
+  }
+  flowProgress(55,"جارٍ التحقق من طلب الإدارة");
+  const [fresh,freshUser,docs]=await Promise.all([dbGet(flowPath()),dbGet("users/"+encodeURIComponent(session.code)),photo&&!needsIdentity()?identityDocuments:dbGet(flowDocPath())]);
+  if(!fresh||!freshUser||!["student","st"].includes(norm(freshUser.role))||String(freshUser.studentId||session.code)!==String(STUDENT_CODE))throw Error("ACCESS_CHANGED");
+  if(photo&&!needsIdentity()&&needsIdentity(fresh)){
+   identityDocuments=await dbGet(flowDocPath())||{};docsUnreadable=false
+  }else if(!photo||needsIdentity()){
+   identityDocuments=docs||{};docsUnreadable=false
+  }
+  student=fresh;user=freshUser;
+  if(!globalAccountActive()||requiredSteps()[0]!==kind||(!photo&&identitySaved(key))){
+   changed=true;pendingCommit=null
+  }else{
+   if(!retry){
+    flowProgress(60,"جارٍ رفع الملف");
+    const url=await uploadFinalJpeg(jpeg);
+    pendingCommit={kind,key,url}
+   }
+   flowProgress(96,"جارٍ تأكيد الحفظ في سجل المدرسة");
+   await storeMedia(kind,key,pendingCommit.url);
+   pendingCommit=null;ok=true;
+   flowProgress(100,"اكتمل الحفظ");await new Promise(r=>setTimeout(r,430))
+  }
+ }catch(e){
+  if(e.message==="ACCESS_CHANGED"){pendingCommit=null;logout();return}
+  const message=pendingCommit?"لم يتأكد الحفظ في سجل المدرسة. أعد المحاولة دون تصوير جديد.":e.message==="IMAGE_SIZE"?"حجم الصورة غير مناسب. أعد الالتقاط.":
+   /UPLOAD|DATABASE|ACCESS|fetch/i.test(e.message)?"تعذر تأكيد الرفع. تحقق من الاتصال وحاول مرة أخرى.":photo?photoErrorMessage(e):"تعذر تجهيز صورة الهوية. أعد الالتقاط بإضاءة واضحة.";
+  flowError(message)
+ }finally{
+  setFlowBusy(false);
+  $("flowProgress").classList.add("hidden");$("completionWarning").classList.remove("hidden")
+ }
+ if(changed){await continueStudentFlow();return}
+ if(pendingCommit){
+  $("saveProfileBtn").textContent="إعادة محاولة الحفظ";$("saveProfileBtn").classList.remove("hidden");return
+ }
+ if(!ok){
+  $(photo?"profilePhotoCompletionSection":"identityCompletionSection").classList.remove("hidden");
+  return
+ }
+ if(photo)releasePortrait();
+ else $("identityCompletionSection").classList.remove("hidden");
+ if(!photo&&!identityDocumentsComplete()){
+  renderIdentityDocuments();toast("✓ تم تحميل "+IDENTITY_DOCS[key].label);return
+ }
+ showFlowReceipt(kind,photo?"تم تحميل الصورة الشخصية":"تم تحميل الهويات")
+}
 function loadSession(){ try{ session = JSON.parse( sessionStorage.getItem( "tahadi_session" ) || "{}" ); } catch{ session = {}; } if(!session.code){ location.replace( "index.html" ); return false; } return true; }
-function logout(){clearInterval(chatPolling);clearInterval(notificationPolling);try{sessionStorage.removeItem("tahadi_session");sessionStorage.removeItem("tahadi_code");sessionStorage.removeItem("tahadi_role");sessionStorage.clear();localStorage.removeItem("tahadi_remembered_login");}catch(error){console.error(error);}session={};user={};student={};location.replace("index.html");}
+function logout(){flowReady=false;flowVersion++;closeCaptureStudio();releasePortrait();clearInterval(chatPolling);clearInterval(notificationPolling);try{sessionStorage.removeItem("tahadi_session");sessionStorage.removeItem("tahadi_code");sessionStorage.removeItem("tahadi_role");sessionStorage.clear();localStorage.removeItem("tahadi_remembered_login");}catch(error){console.error(error);}session={};user={};student={};location.replace("index.html");}
 function getMissingProfileFields(){ return COMPLETABLE_FIELDS.filter( field => { const value = student[ field.key ]; return ( value === undefined || value === null || String(value).trim() === "" ); } ); }
-function studentHasProfileImage(){ return Boolean( String( student.profileImage || "" ).trim() ); }
-function mediaCompletionRequired(){return student?.mediaCompletionRequired===true;}
-function mediaCompletionReady(){return studentHasProfileImage()&&identityDocumentsComplete();}
-function profileNeedsCompletion(){return student.profileCompleted!==true||getMissingProfileFields().length>0||(mediaCompletionRequired()&&!mediaCompletionReady());}
-function applyCompletionMediaRequirementUI(){const required=mediaCompletionRequired(),photo=$("profilePhotoCompletionSection"),docs=$("identityCompletionSection"),warning=$("completionWarning");if(photo)photo.classList.toggle("hidden",!required);if(docs)docs.classList.toggle("hidden",!required);if(warning)warning.textContent=required?"يرجى التأكد من صحة البيانات والصورة الشخصية والهويات قبل الحفظ.":"يرجى التأكد من صحة البيانات قبل الحفظ. الصورة الشخصية والهويات غير مطلوبة لهذا الحساب حالياً.";}
-function renderCompletionForm(fields){const requiredHTML=fields.length?fields.map(field=>`<div class="field"><label>${esc(field.label)}</label><input type="${esc(field.type)}" data-key="${esc(field.key)}" value="${esc(student[field.key]||"")}" autocomplete="off"></div>`).join(""):`<div style="padding:12px;border-radius:14px;background:#ecfdf3;color:#078746;text-align:center;font-size:9px;line-height:1.8;font-weight:900">البيانات الأساسية مكتملة.</div>`;const lineValue=String(student.lineNumber||"").trim();const lineHTML=`<div class="field optional-line-field"><label>رقم الخط <span style="color:#078746">(اختياري)</span></label><input type="tel" data-key="${OPTIONAL_LINE_FIELD.key}" data-optional="1" value="${esc(lineValue)}" autocomplete="tel" placeholder="إذا لا يوجد خط اتركه فارغاً"><span class="line-help">رقم صاحب السيارة الذي ينقل الطالب من البيت إلى المدرسة. هذا الحقل غير إلزامي ويمكن تعديله لاحقاً من صفحة الطالب.</span></div>`;const mediaHTML=mediaCompletionRequired()?`<div class="media-required-intro">الإدارة فعّلت إلزام الصورة الشخصية وصور الهويات لهذا الحساب، لذلك ستظهر أقسام الصور أسفل البيانات ويجب إكمالها قبل المتابعة.</div>`:"";$("completeFields").innerHTML=requiredHTML+lineHTML+mediaHTML;applyCompletionMediaRequirementUI();}
-function renderExistingProfilePhoto(){if(!studentHasProfileImage())return;$("profilePhotoPreview").src=student.profileImage;$("profilePhotoPreviewWrap").classList.add("show");$("photoUploadText").textContent="تغيير الصورة";photoStatus(student.profileImageProcessVersion===PHOTO_PROCESS_VERSION?"صورة معاملات محفوظة: الوجه بالوسط والخلفية بيضاء":"الصورة محفوظة وسيتم تحويلها تلقائياً إلى صورة معاملات");}
+
 function globalAccountActive(){ return accessState().allowed && user.hidden!==true && student.hidden!==true && user.behaviorBlocked!==true && student.behaviorBlocked!==true; }
 function accessState(){ if( student.behaviorBlocked === true || user.behaviorBlocked === true ){ return { allowed:false, type:"blocked", title:"تم إيقاف الحساب", message: "تم إيقاف حسابك بسبب مخالفة سلوكية في الدردشة. يرجى مراجعة إدارة مدرسة التحدي الأهلية المختلطة." }; } if( student.loginRestriction?.active===true ){ return { allowed:false, type:student.loginRestriction.source==='accountant'?'accountant':'admin', title:"تم إيقاف الحساب", message:student.loginRestriction.message||"يرجى مراجعة إدارة المدرسة." }; } if( user.hidden===true || student.hidden===true ){ return { allowed:false, type:"admin", title:"تم إيقاف الحساب", message:"يرجى مراجعة إدارة المدرسة." }; } if( student.adminApproved !== true ){ return { allowed:false, type:"admin", title: "صلاحية الإدارة غير مفعلة", message: "صلاحية الدرجات غير مفعلة من إدارة المدرسة حالياً." }; } if( student.accountantApproved !== true || (student.accountantPermanent!==true && Number(student.accountantApprovedUntil||0)>0 && Date.now()>=Number(student.accountantApprovedUntil)) ){ return { allowed:false, type:"accountant", title: "صلاحية الحسابات غير مفعلة", message: "لم يتم تفعيل صلاحية الحسابات من قسم الحسابات بعد أو انتهت المدة الشهرية." }; } return { allowed:true, type:"allowed", title:"", message:"" }; }
 function canUseProtectedFeatures(){ return accessState().allowed; }
@@ -1202,27 +1611,218 @@ function studentNameLabel(){
  return `اسم ${studentTermDefinite()}`
 }
 function genderText(){return studentTerm();}
-function applyStudentTerminology(){const term=studentTermDefinite(),front=`هوية ${term} - الوجه`,back=`هوية ${term} - الظهر`;IDENTITY_DOCS.studentFront.label=front;IDENTITY_DOCS.studentBack.label=back;const sf=document.querySelector("#scanCardStudentFront .identity-scan-head strong"),sb=document.querySelector("#scanCardStudentBack .identity-scan-head strong"),title=document.querySelector(".profile-photo-title"),note=document.querySelector(".identity-scan-note");if(sf)sf.textContent=front;if(sb)sb.textContent=back;if(title)title.textContent=`الصورة الشخصية لـ${term}`;if(note)note.textContent=`أضف أربع صور: هوية ${term} وجه وظهر، وهوية الأب وجه وظهر. صوّر البطاقة كاملة على سطح ثابت وبإضاءة واضحة؛ النظام يكتشف حدود البطاقة ويقصها ويعدل الميل ويحسنها بشكل Scanner قبل الرفع.`;}
+function applyStudentTerminology(){
+ const term=studentTermDefinite();
+ IDENTITY_DOCS.studentFront.label="هوية "+term+" • الوجه";
+ IDENTITY_DOCS.studentBack.label="هوية "+term+" • الظهر"
+}
 function normalizeRoomPart(value){ return String( value ?? "" ) .trim() .replace( /[.#$\[\]\/]/g, "_" ) .replace( /\s+/g, "_" ); }
 function chatRoomId(){ const classPart = normalizeRoomPart( student.classId || student.className || "no_class" ); const roomPart = normalizeRoomPart( student.roomNumber || "no_room" ); const genderPart = normalizedGender(); return ( `${classPart}__room_${roomPart}__${genderPart}` ); }
 
-let captureStudioStream=null,captureStudioMode="",captureStudioDocKey="",captureStudioBusy=false,captureLightTimer=null;
+let captureStudioStream=null,captureStudioMode="",captureStudioDocKey="",captureLightTimer=null;
 function stopCaptureStudioCamera(){clearInterval(captureLightTimer);captureLightTimer=null;if(captureStudioStream){try{captureStudioStream.getTracks().forEach(t=>t.stop())}catch{}captureStudioStream=null}const video=$("captureVideo");if(video){try{video.pause()}catch{}video.srcObject=null}}
 function captureLightingStats(video){if(!video?.videoWidth||!video?.videoHeight)return null;const c=document.createElement("canvas"),w=96,h=Math.max(54,Math.round(96*video.videoHeight/video.videoWidth));c.width=w;c.height=h;const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(video,0,0,w,h);const d=ctx.getImageData(0,0,w,h).data;let sum=0,left=0,right=0,n=0,nl=0,nr=0;for(let y=0;y<h;y+=2){for(let x=0;x<w;x+=2){const i=(y*w+x)*4,v=(d[i]*.299+d[i+1]*.587+d[i+2]*.114);sum+=v;n++;if(x<w/2){left+=v;nl++}else{right+=v;nr++}}}return{avg:n?sum/n:0,left:nl?left/nl:0,right:nr?right/nr:0}}
 function updateCaptureLightStatus(){const video=$("captureVideo"),box=$("captureLightStatus"),s=captureLightingStats(video);if(!box||!s)return;const sideDiff=Math.abs(s.left-s.right);if(s.avg<62){box.className="capture-light-status bad";box.textContent="الإضاءة ضعيفة — زد الإنارة قبل التصوير";return}if(s.avg>238){box.className="capture-light-status warn";box.textContent="الإضاءة قوية جداً — ابتعد عن الضوء المباشر والانعكاس";return}if(captureStudioMode==="profile"&&sideDiff>42){box.className="capture-light-status warn";box.textContent="الإضاءة غير متوازنة — واجه مصدر الضوء حتى لا يظهر ظل على الوجه";return}box.className="capture-light-status good";box.textContent="الإضاءة مناسبة — ثبّت الجهاز والتقط الصورة"}
-async function startCaptureStudioCamera(){stopCaptureStudioCamera();const status=$("captureLightStatus");if(!navigator.mediaDevices?.getUserMedia){status.className="capture-light-status bad";status.textContent="المتصفح لا يدعم تشغيل الكاميرا مباشرةً. استخدم اختيار صورة من الجهاز.";return}if(!window.isSecureContext&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1"){status.className="capture-light-status bad";status.textContent="تشغيل الكاميرا يحتاج رابط HTTPS. استخدم اختيار صورة من الجهاز.";return}try{status.className="capture-light-status warn";status.textContent="جاري تشغيل الكاميرا...";captureStudioStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:captureStudioMode==="profile"?"user":"environment"},width:{ideal:1920},height:{ideal:1080}}});const video=$("captureVideo");video.srcObject=captureStudioStream;await new Promise((resolve,reject)=>{const done=()=>{video.removeEventListener("loadedmetadata",done);resolve()};video.addEventListener("loadedmetadata",done,{once:true});setTimeout(()=>video.videoWidth?resolve():reject(new Error("CAMERA_TIMEOUT")),6500)});try{await video.play()}catch{}updateCaptureLightStatus();captureLightTimer=setInterval(updateCaptureLightStatus,700)}catch(error){console.error("CAPTURE_STUDIO_CAMERA_ERROR",error);status.className="capture-light-status bad";status.textContent="تعذر تشغيل الكاميرا. اسمح للكاميرا أو استخدم اختيار صورة من الجهاز."}}
-async function openCaptureStudio(mode,key=""){captureStudioMode=mode;captureStudioDocKey=key;const studio=$("captureStudio"),wrap=$("captureVideoWrap"),profile=$("captureProfileGuide"),identity=$("captureIdentityGuide"),title=$("captureStudioTitle"),subtitle=$("captureStudioSubtitle"),list=$("captureInstructionList"),label=$("captureIdentityLabel"),fallback=$("captureFallbackInput");studio.classList.remove("hidden");wrap.classList.toggle("profile-mode",mode==="profile");wrap.classList.toggle("identity-mode",mode==="identity");profile.classList.toggle("hidden",mode!=="profile");identity.classList.toggle("hidden",mode!=="identity");fallback.value="";fallback.setAttribute("capture",mode==="profile"?"user":"environment");if(mode==="profile"){title.textContent="الصورة الشخصية";subtitle.textContent="صورة معاملات مدرسية بخلفية بيضاء";list.innerHTML="<li>قف أمام حائط أبيض أو فاتح وخالٍ من التفاصيل.</li><li>انظر مباشرةً إلى الكاميرا واجعل الرأس والكتفين داخل المجسم.</li><li>اجعل الإنارة قوية ومتوازنة ومن أمامك، بدون ظل على الوجه.</li><li>لا تستخدم فلتر ولا نظارات شمسية، ويجب أن يظهر الوجه بالكامل.</li>";$("captureTip").textContent="بعد الالتقاط: كشف الوجه، إزالة الخلفية، وضع خلفية بيضاء وتوسيط الوجه تلقائياً."}else{const doc=IDENTITY_DOCS[key];title.textContent=doc?.label||"تصوير الهوية";subtitle.textContent="امسح البطاقة فقط بدون الخلفية المحيطة";label.textContent=`ضع ${doc?.label||"الهوية"} كاملة داخل الإطار`;list.innerHTML="<li>ضع البطاقة كاملة داخل الإطار المستطيل وتأكد من ظهور الزوايا الأربع.</li><li>لا تضع يدك فوق الهوية ولا تجعل ظل الهاتف أو اليد يقع عليها.</li><li>تجنب انعكاس الضوء على البطاقة واجعل الكتابة واضحة.</li><li>بعد الالتقاط سيقص النظام البطاقة نفسها ويهمل كل ما حولها ويصحح الميل والمنظور.</li>";$("captureTip").textContent="الناتج النهائي يكون شكل الهوية فقط، ويُحسّن بفلتر يشبه Scanner بدون الخلفية خارج البطاقة."}await startCaptureStudioCamera()}
-function closeCaptureStudio(){stopCaptureStudioCamera();$("captureStudio").classList.add("hidden");captureStudioMode="";captureStudioDocKey="";captureStudioBusy=false;$("captureStudio")?.classList.remove("capture-processing")}
-async function videoFrameFile(video,name="capture.jpg"){if(!video?.videoWidth||!video?.videoHeight)throw new Error("CAMERA_NOT_READY");const maxSide=2200,scale=Math.min(1,maxSide/Math.max(video.videoWidth,video.videoHeight)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(video.videoWidth*scale));c.height=Math.max(1,Math.round(video.videoHeight*scale));const ctx=c.getContext("2d",{alpha:false});ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(video,0,0,c.width,c.height);const blob=await canvasBlob(c,"image/jpeg",.96);return new File([blob],name,{type:"image/jpeg",lastModified:Date.now()})}
-async function processProfileCaptureFile(file){const token=++photoProcessToken;selectedProfilePhotoFile=null;setPhotoProcessing(true,"جاري فحص الصورة الملتقطة...");$("profilePhotoPreviewWrap").classList.add("show");try{const processed=await prepareTransactionPhoto(file,`${STUDENT_CODE||"student"}_${Date.now()}`);if(token!==photoProcessToken)return;selectedProfilePhotoFile=processed;showProcessedPhoto(processed,"جاهزة: خلفية بيضاء والوجه في المنتصف");toast("تم تجهيز الصورة الشخصية");return true}catch(error){console.error("CAPTURE_PROFILE_PROCESS_ERROR",error);if(token===photoProcessToken){selectedProfilePhotoFile=null;photoStatus("الصورة غير مناسبة");toast(photoErrorMessage(error))}return false}finally{if(token===photoProcessToken)setPhotoProcessing(false)}}
-async function processIdentityCaptureFile(file,key){setIdentityProcessing(key,true,"جاري قص الهوية ومعالجتها مثل Scanner...");try{const scanned=await scanIdentityDocument(file,key);selectedIdentityFiles[key]=scanned;showIdentityPreview(key,scanned,"جاهزة: تم قص الهوية فقط وتحسينها");toast(`تم تجهيز ${IDENTITY_DOCS[key].label}`);return true}catch(error){console.error("CAPTURE_ID_PROCESS_ERROR",error);delete selectedIdentityFiles[key];setIdentityStatus(key,"تعذر المسح","error");toast(identityScanError(error));return false}finally{setIdentityProcessing(key,false)}}
-async function captureStudioShot(){if(captureStudioBusy)return;const video=$("captureVideo"),stats=captureLightingStats(video);if(!captureStudioStream||!video?.videoWidth)return toast("شغّل الكاميرا أو استخدم اختيار صورة من الجهاز");if(stats?.avg<52)return toast("الإضاءة ضعيفة جداً. زد الإنارة ثم حاول مرة أخرى");captureStudioBusy=true;$("captureStudio").classList.add("capture-processing");$("captureShotBtn").textContent="جاري الالتقاط والمعالجة...";try{const file=await videoFrameFile(video,`${STUDENT_CODE||"student"}_${captureStudioMode}_${Date.now()}.jpg`),ok=captureStudioMode==="profile"?await processProfileCaptureFile(file):await processIdentityCaptureFile(file,captureStudioDocKey);if(ok)closeCaptureStudio()}catch(error){console.error("CAPTURE_STUDIO_SHOT_ERROR",error);toast("تعذر التقاط الصورة. حاول مرة أخرى.")}finally{captureStudioBusy=false;$("captureStudio")?.classList.remove("capture-processing");if($("captureShotBtn"))$("captureShotBtn").textContent="التقاط ومعالجة الصورة"}}
-async function processCaptureFallback(file){if(!file)return;if(!file.type?.startsWith("image/"))return toast("اختر صورة فقط");const ok=captureStudioMode==="profile"?await processProfileCaptureFile(file):await processIdentityCaptureFile(file,captureStudioDocKey);if(ok)closeCaptureStudio()}
-function bindCaptureStudio(){document.querySelector("#profilePhotoCompletionSection .profile-photo-upload")?.addEventListener("click",e=>{e.preventDefault();openCaptureStudio("profile")});Object.keys(IDENTITY_DOCS).forEach(key=>{$(IDENTITY_DOCS[key].card)?.addEventListener("click",e=>{e.preventDefault();openCaptureStudio("identity",key)})});$("closeCaptureStudioBtn").onclick=closeCaptureStudio;$("captureShotBtn").onclick=captureStudioShot;$("captureFallbackBtn").onclick=()=>$("captureFallbackInput").click();$("captureFallbackInput").addEventListener("change",function(){processCaptureFallback(this.files?.[0])})}
-bindCaptureStudio();
-async function init(){try{if(!loadSession())return;user=await dbGet(`users/${encodeURIComponent(session.code)}`);if(!user||!["student","st"].includes(norm(user.role))){logout();return;}STUDENT_CODE=user.studentId||session.code;[student,identityDocuments]=await Promise.all([dbGet(`students/${encodeURIComponent(STUDENT_CODE)}`),dbGet(`studentDocuments/${encodeURIComponent(STUDENT_CODE)}`)]);student=student||null;identityDocuments=identityDocuments||{};if(!student)throw new Error("STUDENT_NOT_FOUND");if(student.classId)classData=await dbGet(`classes/${encodeURIComponent(student.classId)}`)||{};academicSettings=await dbGet("academicSettings")||{};applyStudentTerminology();applyCompletionMediaRequirementUI();$("loaderScreen").classList.add("hidden");renderIdentityDocuments();if(!globalAccountActive()){showInactiveAccount();return;}if(profileNeedsCompletion()){renderCompletionForm(getMissingProfileFields());applyCompletionMediaRequirementUI();renderExistingProfilePhoto();renderIdentityDocuments();$("completeScreen").classList.remove("hidden");scheduleExistingProfilePhotoProcessing();return;}await openApp();scheduleExistingProfilePhotoProcessing();}catch(error){console.error(error);$("loaderScreen").classList.add("hidden");toast("تعذر تحميل حساب الطالب");}}
-$("saveProfileBtn").onclick=async()=>{if(photoProcessing){toast("انتظر حتى ينتهي تجهيز صورة المعاملة");return;}if(identityAnyProcessing()){toast("انتظر حتى ينتهي مسح صور الهويات");return;}const inputs=[...$("completeFields").querySelectorAll("input[data-key]")],updateData={};for(const input of inputs){const value=input.value.trim(),optional=input.dataset.optional==="1";if(!value&&!optional){input.focus();toast("يرجى إكمال جميع البيانات المطلوبة");return;}if(input.dataset.key==="lineNumber")updateData.lineNumber=value;else if(value)updateData[input.dataset.key]=value;}const mediaRequired=mediaCompletionRequired();if(mediaRequired&&!studentHasProfileImage()&&!selectedProfilePhotoFile){toast("الإدارة ألزمتك بإضافة الصورة الشخصية");return;}if(mediaRequired&&!identityDocumentsReadyForSave()){const missing=Object.keys(IDENTITY_DOCS).find(key=>!identityReady(key));toast(`الإدارة ألزمتك بإضافة ${IDENTITY_DOCS[missing].label}`);document.querySelector(`input[data-doc-key="${missing}"]`)?.scrollIntoView({behavior:"smooth",block:"center"});return;}$("saveProfileBtn").disabled=true;$("saveProfileBtn").dataset.saving="1";try{let imageURL=student.profileImage||"";if(selectedProfilePhotoFile){$("saveProfileBtn").textContent="جاري رفع صورة المعاملة...";imageURL=await uploadImage(selectedProfilePhotoFile);if(!imageURL)throw new Error("PROFILE_PHOTO_FAILED");Object.assign(updateData,{profileImage:imageURL,profileImageUploadedAt:Date.now(),profileImageProcessedAt:Date.now(),profileImageProcessVersion:PHOTO_PROCESS_VERSION,profileImageWhiteBackground:true,profileImageCenteredFace:true,profileImagePhotoType:"transaction",profileImageWidth:PHOTO_W,profileImageHeight:PHOTO_H});}if(Object.keys(selectedIdentityFiles).length){$("saveProfileBtn").textContent="جاري رفع صور الهويات الممسوحة...";await uploadPendingIdentityDocuments();}const docsComplete=identityDocumentsComplete(),photoComplete=Boolean(String(imageURL||"").trim());if(mediaRequired&&!photoComplete)throw new Error("PROFILE_PHOTO_REQUIRED");if(mediaRequired&&!docsComplete)throw new Error("IDENTITY_DOCUMENTS_REQUIRED");updateData.identityDocumentsCompleted=docsComplete;updateData.identityDocumentsUpdatedAt=Date.now();updateData.identityDocumentsPath=`studentDocuments/${STUDENT_CODE}`;updateData.profileCompleted=true;updateData.profileImageCompleted=photoComplete;updateData.profileCompletedAt=Date.now();$("saveProfileBtn").textContent="جاري حفظ البيانات...";await dbPatch(`students/${encodeURIComponent(STUDENT_CODE)}`,updateData);Object.assign(student,updateData);$("completeScreen").classList.add("hidden");await openApp();}catch(error){console.error(error);toast(mediaCompletionRequired()?"تعذر حفظ البيانات أو الصور المطلوبة":"تعذر حفظ البيانات");}finally{delete $("saveProfileBtn").dataset.saving;$("saveProfileBtn").disabled=false;$("saveProfileBtn").textContent="حفظ ومتابعة";}};
-function showInactiveAccount(){ clearInterval( chatPolling ); clearInterval( notificationPolling ); clearInterval(gradeObjectionPolling); $("app") .classList.add( "hidden" ); $("completeScreen") .classList.add( "hidden" );  if( student.behaviorBlocked === true || user.behaviorBlocked === true ){ $("inactiveTitle").textContent = "تم إيقاف الحساب"; $("inactiveText").textContent = "تم إيقاف حسابك بسبب مخالفة سلوكية في الدردشة. يرجى مراجعة إدارة مدرسة التحدي الأهلية المختلطة لإعادة التفعيل."; } else{ $("inactiveTitle").textContent = "الحساب غير فعال"; $("inactiveText").textContent = "حسابك غير فعال حالياً. يرجى مراجعة إدارة مدرسة التحدي الأهلية المختلطة."; } $("inactiveScreen") .classList.remove( "hidden" ); }
+let cameraRun=0;
+function cameraStatus(text,kind="warn"){
+ $("captureLightStatus").className="capture-light-status "+kind;
+ $("captureLightStatus").textContent=text
+}
+function closeCaptureStudio(){
+ ++cameraRun;stopCaptureStudioCamera();
+ $("captureStudio").classList.add("hidden");$("captureFallbackInput").value="";
+ captureStudioMode="";captureStudioDocKey="";$("captureShotBtn").disabled=true
+}
+async function startCaptureStudioCamera(){
+ const run=++cameraRun,mode=captureStudioMode;
+ stopCaptureStudioCamera();$("captureShotBtn").disabled=true;
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){
+  cameraStatus("يتطلب التصوير اتصال HTTPS ومتصفحًا يدعم الكاميرا. افتح المنصة في المتصفح واسمح بالكاميرا.","bad");return
+ }
+ cameraStatus("جارٍ تشغيل الكاميرا…");
+ try{
+  const pref=mode==="profile"?"user":"environment";
+  const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:pref},width:{ideal:1920},height:{ideal:1080}}});
+  if(run!==cameraRun){stream.getTracks().forEach(t=>t.stop());return}
+  captureStudioStream=stream;
+  const video=$("captureVideo");video.srcObject=stream;video.muted=true;
+  await video.play();
+  if(run!==cameraRun)return;
+  if(!video.videoWidth)await new Promise((resolve,reject)=>{
+   const ready=()=>{clearTimeout(timeout);resolve()};
+   const timeout=setTimeout(()=>{video.removeEventListener("loadedmetadata",ready);reject(Error("CAMERA_TIMEOUT"))},7000);
+   video.addEventListener("loadedmetadata",ready,{once:true})
+  });
+  if(run!==cameraRun)return;
+  $("captureShotBtn").disabled=false;
+  updateCaptureLightStatus();captureLightTimer=setInterval(updateCaptureLightStatus,850)
+ }catch(error){
+  if(run!==cameraRun)return;
+  stopCaptureStudioCamera();
+  cameraStatus("تعذّر فتح الكاميرا. اسمح باستخدامها من إعدادات الجهاز والمتصفح، ثم أغلق النافذة وافتحها مجددًا.","bad")
+ }
+}
+function openCaptureStudio(mode,key=""){
+ if(flowBusy||!globalAccountActive()||!$("captureStudio").classList.contains("hidden"))return;
+ const portrait=mode==="profile";
+ if(portrait?(flowStage!=="photo"||!needsPhoto()||studentHasProfileImage()):(flowStage!=="identity"||!needsIdentity()||docsUnreadable||!IDENTITY_DOCS[key]||identitySaved(key)))return;
+ captureStudioMode=mode;captureStudioDocKey=key;
+ const studio=$("captureStudio"),wrap=$("captureVideoWrap");
+ studio.classList.remove("hidden");studio.scrollTop=0;
+ wrap.classList.toggle("profile-mode",portrait);wrap.classList.toggle("identity-mode",!portrait);
+ $("captureProfileGuide").classList.toggle("hidden",!portrait);
+ $("captureIdentityGuide").classList.toggle("hidden",portrait);
+ $("captureFallbackBtn").classList.toggle("hidden",!portrait);
+ $("captureFallbackInput").disabled=!portrait;
+ $("captureStudioTitle").textContent=portrait?"الصورة الشخصية":IDENTITY_DOCS[key].label;
+ $("captureStudioSubtitle").textContent=portrait?"صورة معاملات مدرسية":"ثبّت البطاقة داخل الإطار الأبيض";
+ $("captureInstructionList").innerHTML=portrait?
+ "<li>واجه الضوء مباشرة وضع الرأس والكتفين داخل الدليل.</li><li>اختر خلفية هادئة، وتجنّب الفلاتر والنظارات الشمسية.</li>":
+ "<li>أظهر الزوايا الأربع والكتابة كاملة من دون أصابع أو انعكاس ضوء.</li><li>قرّب الهاتف حتى تطابق حدود البطاقة إطار التصوير.</li>";
+ $("captureShotBtn").textContent=portrait?"التقاط ومعالجة ورفع الصورة":"التقاط ورفع هذا الجانب";
+ $("captureTip").textContent=portrait?"نعدّل الخلفية ونوسّط الوجه على الجهاز قبل رفع الصورة.":"يُحفظ الجزء داخل الإطار فقط. تأكد من وضوح النص قبل الالتقاط.";
+ startCaptureStudioCamera()
+}
+// Map the visible frame through object-fit:cover, including the hidden sides of a portrait video.
+function cropGuide(video,guide){
+ const v=video.getBoundingClientRect(),g=guide.getBoundingClientRect();
+ if(!v.width||!v.height||!g.width||!g.height||!video.videoWidth||!video.videoHeight)throw Error("NOT_READY");
+ const scale=Math.max(v.width/video.videoWidth,v.height/video.videoHeight);
+ const cx=video.videoWidth/2+(g.left+g.width/2-v.left-v.width/2)/scale;
+ const cy=video.videoHeight/2+(g.top+g.height/2-v.top-v.height/2)/scale;
+ const ratio=IDENTITY_SCAN_W/IDENTITY_SCAN_H;
+ const w=Math.min(g.width/scale,g.height*ratio/scale,2*cx,2*(video.videoWidth-cx),2*cy*ratio,2*(video.videoHeight-cy));
+ if(w<260)throw Error("CAMERA_SMALL");
+ return {x:cx-w/2,y:cy-w/ratio/2,w,h:w/ratio}
+}
+function captureFrame(video,portrait){
+ const w=video.videoWidth,h=video.videoHeight;
+ if(!w||!h)throw Error("NOT_READY");
+ const factor=Math.min(1,PHOTO_MAX_INPUT_SIDE/Math.max(w,h));
+ const out=portrait?flowCanvas(Math.round(w*factor),Math.round(h*factor)):flowCanvas(IDENTITY_SCAN_W,IDENTITY_SCAN_H);
+ const ctx=out.getContext("2d",{alpha:false});
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+ const crop=portrait?{x:0,y:0,w,h}:cropGuide(video,$("captureIdentityGuide"));
+ ctx.drawImage(video,crop.x,crop.y,crop.w,crop.h,0,0,out.width,out.height);
+ return out
+}
+function captureStudioShot(){
+ if(flowBusy||!captureStudioStream||!captureStudioMode)return;
+ const video=$("captureVideo"),stats=captureLightingStats(video);
+ if(!stats||stats.avg<52||stats.avg>245){cameraStatus("اضبط الإضاءة لتظهر تفاصيل الصورة بوضوح ثم أعد الالتقاط.","bad");return}
+ const kind=captureStudioMode==="profile"?"photo":"identity",key=captureStudioDocKey;
+ let frame;
+ try{frame=captureFrame(video,kind==="photo")}
+ catch(e){cameraStatus(e.message==="CAMERA_SMALL"?"دقة الكاميرا غير كافية. أدر الهاتف أفقيًا أو استخدم كاميرا أوضح.":"انتظر استقرار الكاميرا ثم أعد المحاولة.","bad");return}
+ closeCaptureStudio();saveCapture(kind,key,frame)
+}
+$("identityScanGrid").addEventListener("click",event=>{
+ const btn=event.target.closest("button[data-side]");
+ if(btn&&!btn.disabled)openCaptureStudio("identity",btn.dataset.side)
+});
+$("openPhotoStudio").onclick=()=>openCaptureStudio("profile");
+$("captureShotBtn").onclick=captureStudioShot;
+$("closeCaptureStudioBtn").onclick=closeCaptureStudio;
+$("captureFallbackBtn").onclick=()=>{if(captureStudioMode==="profile")$("captureFallbackInput").click()};
+$("captureFallbackInput").addEventListener("change",async function(){
+ const file=this.files?.[0];this.value="";
+ if(!file||captureStudioMode!=="profile"||flowBusy)return;
+ if(!file.type.startsWith("image/"))return cameraStatus("اختر صورة شخصية واضحة.","bad");
+ closeCaptureStudio();await saveCapture("photo","",file)
+});
+window.addEventListener("pagehide",closeCaptureStudio);
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden&&captureStudioMode){
+  ++cameraRun;stopCaptureStudioCamera();$("captureShotBtn").disabled=true
+ }else if(!document.hidden&&captureStudioMode&&!captureStudioStream)startCaptureStudioCamera()
+});
+async function readStudentBundle(knownUser=null){
+ const [record,account,docs]=await Promise.all([
+  dbGet(flowPath()),knownUser||dbGet("users/"+encodeURIComponent(session.code)),
+  dbGet(flowDocPath()).then(data=>({data:data||{}})).catch(()=>({failed:true}))
+ ]);
+ if(!record||!account||!["student","st"].includes(norm(account.role))||String(account.studentId||session.code)!==String(STUDENT_CODE))throw Error("STUDENT_SESSION_CHANGED");
+ let legacy=false;
+ if(!String(record.profileImage||"").trim()&&record.profileImageCompleted!==false){
+  const old=await dbGet("studentPhotos/"+encodeURIComponent(STUDENT_CODE)).catch(()=>null);
+  legacy=!!String(typeof old==="string"?old:old?.photo||"").trim()
+ }
+ return {record,account,docs,legacy}
+}
+function acceptStudentBundle(bundle){
+ student=bundle.record;user=bundle.account;legacyPortrait=bundle.legacy;
+ docsUnreadable=!!bundle.docs.failed;
+ identityDocuments=bundle.docs.data||{};
+ applyStudentTerminology()
+}
+async function init(){
+ try{
+  if(!loadSession())return;
+  user=await dbGet("users/"+encodeURIComponent(session.code));
+  if(!user||!["student","st"].includes(norm(user.role))){logout();return}
+  STUDENT_CODE=user.studentId||session.code;
+  acceptStudentBundle(await readStudentBundle(user));
+  [classData,academicSettings]=await Promise.all([
+   student.classId?dbGet("classes/"+encodeURIComponent(student.classId)).then(x=>x||{}):{},
+   dbGet("academicSettings").then(x=>x||{})
+  ]);
+  applyStudentTerminology();
+  $("loaderScreen").classList.add("hidden");flowReady=true;
+  await continueStudentFlow()
+ }catch(e){
+  if(e.message==="STUDENT_SESSION_CHANGED"){logout();return}
+  $("loaderScreen").classList.add("hidden");
+  if(!flowReady){
+   $("inactiveTitle").textContent="تعذر تحميل الحساب";
+   $("inactiveText").textContent="تحقق من الاتصال وأعد الدخول إلى المنصة.";
+   $("inactiveScreen").classList.remove("hidden")
+  }
+  toast("تعذر تحميل بيانات الطالب. تحقق من اتصالك.")
+ }
+}
+async function refreshStudentAccess(){
+ if(!flowReady||flowBusy||studentAppOpening||!STUDENT_CODE)return false;
+ if(accessPending)return accessPending;
+ const version=flowVersion;
+ accessPending=(async()=>{
+  try{
+   const bundle=await readStudentBundle();
+   if(flowBusy||version!==flowVersion)return false;
+   const before=getMissingProfileFields().map(x=>x.key).join("|");
+   acceptStudentBundle(bundle);
+   if(!globalAccountActive()){
+    pendingCommit=null;closeCaptureStudio();pauseStudentApp();showInactiveAccount();return false
+   }
+   const step=requiredSteps()[0],wizardOpen=!$("completeScreen").classList.contains("hidden");
+   if(pendingCommit&&(step!==pendingCommit.kind||(pendingCommit.kind==="identity"&&identitySaved(pendingCommit.key))))pendingCommit=null;
+   if(captureStudioMode&&(step!==flowStage||(step==="identity"&&identitySaved(captureStudioDocKey))))closeCaptureStudio();
+   if(step){
+    pauseStudentApp();
+    if(!pendingCommit&&!captureStudioMode){
+     if(step!==flowStage||!wizardOpen||step==="identity"||before!==getMissingProfileFields().map(x=>x.key).join("|"))presentFlow(step,true);
+     else renderSteps()
+    }
+    return false
+   }
+   if(wizardOpen||!$("inactiveScreen").classList.contains("hidden")){
+    await continueStudentFlow();return false
+   }
+   renderAccountStatus();return true
+  }catch(e){
+   if(e.message==="STUDENT_SESSION_CHANGED"){closeCaptureStudio();logout()}
+   else if(docsUnreadable)flowError("تعذر قراءة سجل الهويات. تحقق من اتصالك وأعد المحاولة.");
+   return false
+  }
+ })();
+ try{return await accessPending}finally{accessPending=null}
+}
+// Refresh requirements for an open account without erasing partially typed data.
+setInterval(()=>{
+ if(!flowReady||document.hidden||flowBusy||studentAppOpening||captureStudioMode||pendingCommit||!STUDENT_CODE)return;
+ if(flowStage&&!$("flowDone").classList.contains("hidden"))return;
+ refreshStudentAccess()
+},45000);
+function showInactiveAccount(){ closeCaptureStudio();clearInterval(lessonPolling);clearInterval( chatPolling ); clearInterval( notificationPolling ); clearInterval(gradeObjectionPolling); $("app") .classList.add( "hidden" ); $("completeScreen") .classList.add( "hidden" );  if( student.behaviorBlocked === true || user.behaviorBlocked === true ){ $("inactiveTitle").textContent = "تم إيقاف الحساب"; $("inactiveText").textContent = "تم إيقاف حسابك بسبب مخالفة سلوكية في الدردشة. يرجى مراجعة إدارة مدرسة التحدي الأهلية المختلطة لإعادة التفعيل."; } else{ $("inactiveTitle").textContent = "الحساب غير فعال"; $("inactiveText").textContent = "حسابك غير فعال حالياً. يرجى مراجعة إدارة مدرسة التحدي الأهلية المختلطة."; } $("inactiveScreen") .classList.remove( "hidden" ); }
 async function loadAbsenceDays(){
  attendanceStats={
   present:0,
@@ -1360,21 +1960,8 @@ async function loadAbsenceDays(){
 async function loadClassStudents(){ classStudents = []; if( !student.classId ){ return; } try{ const allStudents = await dbGet( "students" ) || {}; const myClass = String( student.classId || "" ).trim(); const myRoom = String( student.roomNumber || "" ).trim(); const myGender = normalizedGender(); classStudents = Object.entries( allStudents ) .map( ([code,data]) => ({ code, ...(data || {}) }) ) .filter( item => { const targetClass = String( item.classId || "" ).trim(); const targetRoom = String( item.roomNumber || "" ).trim(); const targetGender = normalizeGenderValue( item.gender ); return ( targetClass === myClass && targetRoom === myRoom && targetGender === myGender ); } ) .sort( (a,b) => String( a.name || "" ) .localeCompare( String( b.name || "" ), "ar" ) ); classStudents .forEach( item => { chatUserProfiles[ item.code ] = item; } ); } catch(error){ console.error( "ROOM_STUDENTS_ERROR", error ); } }
 function startGradeObjectionPolling(){clearInterval(gradeObjectionPolling);gradeObjectionPolling=setInterval(()=>{if(document.visibilityState==="visible"&&$("pageGrades")?.classList.contains("active"))loadGradeObjectionState()},20000);}
 async function openApp(){
- if(profileNeedsCompletion()){
-  renderCompletionForm(
-   getMissingProfileFields()
-  );
-  renderExistingProfilePhoto();
-  renderIdentityDocuments();
-  $("app").classList.add("hidden");
-  
-  $("completeScreen").classList.remove("hidden");
-  return
- }
-if(!globalAccountActive()){
-  showInactiveAccount();
-  return
- }
+ if(!globalAccountActive()){showInactiveAccount();return}
+ if(profileNeedsCompletion()){pauseStudentApp();presentFlow();return}
 
  
 
@@ -1481,17 +2068,7 @@ function renderHome(){
  $("heroGender").textContent=
   `${studentTerm()} — ${genderSexText()}`;
 
- if(studentHasProfileImage()){
-  $("studentAvatar").innerHTML=
-   `<img src="${esc(student.profileImage)}" alt="صورة الطالب">`
- }else{
-  $("studentAvatar").textContent=
-   String(
-    student.name||
-    "ط"
-   ).trim().charAt(0)||
-   "ط"
- }
+ $("studentAvatar").textContent=String(student.name||"ط").trim().charAt(0)||"ط";
 
  if($("attendancePresent")){
   $("attendancePresent").textContent=
@@ -1540,10 +2117,10 @@ function renderHome(){
 }
 if($("classWhatsAppBtn"))$("classWhatsAppBtn").onclick=()=>openHomeWhatsAppGroup("class");
 if($("generalWhatsAppBtn"))$("generalWhatsAppBtn").onclick=()=>openHomeWhatsAppGroup("general");
-function renderAccountStatus(){ const rows = [ [ "الحساب الرئيسي", globalAccountActive() ? [ "فعال", "green" ] : [ "غير فعال", "red" ] ], [ "الصورة الشخصية", studentHasProfileImage() ? [ "تم الحفظ", "green" ] : [ "غير مضافة", "orange" ] ], [ "عدد أيام الغياب", [ `${absenceDays} يوم`, absenceDays > 0 ? "orange" : "green" ] ], [ "الكتب الدراسية", student.booksReceived === true ? [ "تم استلام الكتب", "green" ] : [ "لم يستلم الكتب", "orange" ] ], [ "صلاحية الحسابات", student.accountantApproved === true ? [ "مفعلة", "green" ] : [ "غير مفعلة", "orange" ] ], [ "صلاحية الإدارة", student.adminApproved === true ? [ "مفعلة", "green" ] : [ "غير مفعلة", "orange" ] ], [ "الحالة السلوكية", student.behaviorBlocked === true ? [ "محظور", "red" ] : [ "سليم", "green" ] ], [ "الملف", student.fileStatus === "accepted" ? [ "تم القبول", "green" ] : [ "قيد المتابعة", "orange" ] ] ]; $("studentStatusBox").innerHTML = rows .map( ([label,[value,color]]) => ` <div class="status-row"> <span> ${esc(label)} </span> <b class="badge ${color}" > ${esc(value)} </b> </div> ` ) .join(""); }
+function renderAccountStatus(){ const rows = [ [ "الحساب الرئيسي", globalAccountActive() ? [ "فعال", "green" ] : [ "غير فعال", "red" ] ], ["الصورة الشخصية",studentHasProfileImage()?["✓ تم تحميل الصورة","green"]:needsPhoto()?["مطلوبة","orange"]:["غير مطلوبة","blue"]],["الهويات",identityDocumentsComplete()?["✓ تم تحميل الهويات","green"]:docsUnreadable?["تعذّر التحقق","orange"]:needsIdentity()?["مطلوبة","orange"]:["غير مطلوبة","blue"]], [ "عدد أيام الغياب", [ `${absenceDays} يوم`, absenceDays > 0 ? "orange" : "green" ] ], [ "الكتب الدراسية", student.booksReceived === true ? [ "تم استلام الكتب", "green" ] : [ "لم يستلم الكتب", "orange" ] ], [ "صلاحية الحسابات", student.accountantApproved === true ? [ "مفعلة", "green" ] : [ "غير مفعلة", "orange" ] ], [ "صلاحية الإدارة", student.adminApproved === true ? [ "مفعلة", "green" ] : [ "غير مفعلة", "orange" ] ], [ "الحالة السلوكية", student.behaviorBlocked === true ? [ "محظور", "red" ] : [ "سليم", "green" ] ], [ "الملف", student.fileStatus === "accepted" ? [ "تم القبول", "green" ] : [ "قيد المتابعة", "orange" ] ] ]; $("studentStatusBox").innerHTML = rows .map( ([label,[value,color]]) => ` <div class="status-row"> <span> ${esc(label)} </span> <b class="badge ${color}" > ${esc(value)} </b> </div> ` ) .join(""); }
 function renderHomeAccessWarning(){ const state = accessState(); const box = $("homeAccessWarning"); box.className = "access-warning"; if( state.allowed ){ box.textContent = ""; return; } box.textContent = state.message; box.classList.add( "show" ); if( state.type === "blocked" ){ box.classList.add( "blocked" ); } }
 async function saveEditableLineNumber(){const input=$("editableLineNumber"),button=$("saveLineNumberBtn");if(!input||!button)return;const value=String(input.value||"").trim();if(value.length>30){toast("رقم الخط طويل جداً");return;}button.disabled=true;button.textContent="جاري الحفظ...";try{const update={lineNumber:value,lineNumberUpdatedAt:Date.now(),lineNumberUpdatedBy:"student"};await dbPatch(`students/${encodeURIComponent(STUDENT_CODE)}`,update);Object.assign(student,update);renderHome();toast(value?"تم تحديث رقم خط النقل":"تم تسجيل أنه لا يوجد خط نقل");}catch(error){console.error("LINE_NUMBER_UPDATE_ERROR",error);toast("تعذر حفظ رقم الخط");}finally{button.disabled=false;button.textContent="حفظ الرقم";}}
-async function refreshStudentAccess(){try{const[freshStudent,freshUser,freshDocs]=await Promise.all([dbGet(`students/${encodeURIComponent(STUDENT_CODE)}`),dbGet(`users/${encodeURIComponent(session.code)}`),dbGet(`studentDocuments/${encodeURIComponent(STUDENT_CODE)}`)]);if(freshStudent)student=freshStudent;if(freshUser)user=freshUser;if(freshDocs)identityDocuments=freshDocs;applyCompletionMediaRequirementUI();if(!globalAccountActive()){showInactiveAccount();return false}if(profileNeedsCompletion()){renderCompletionForm(getMissingProfileFields());renderExistingProfilePhoto();renderIdentityDocuments();$("app").classList.add("hidden");$("completeScreen").classList.remove("hidden");return false}return true}catch(error){console.error(error);return false}}
+
 document.querySelectorAll(".nav-item").forEach(button=>{
  button.addEventListener("click",async()=>{
   const page=
