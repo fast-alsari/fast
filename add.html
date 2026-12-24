@@ -2840,7 +2840,7 @@ window.addEventListener('load',()=>{loadStudentLoginPolicies()});
  <div class="modal-card roster-modal-card">
   <div class="roster-modal-title">
    <div class="modal-head">
-    <div><h3 id="monthAbsenceTitle">سحب سجلات غياب</h3><p>ملف PDF واحد بحجم A4 عمودي. يبدأ كل صف في ورقة مستقلة، والأسماء مرتبة أبجديًا.</p></div>
+    <div><h3 id="monthAbsenceTitle">سحب سجلات غياب</h3><p>لكل صف سجل غياب بالأسماء مرتبة أبجديًا، ثم ورقة لكتابة اسم الأستاذ والوقت والتوقيع يدويًا. تُجمع الأوراق في ملف PDF واحد بحجم A4 عمودي.</p></div>
     <button type="button" class="close" aria-label="إغلاق" id="maClose">×</button>
    </div>
   </div>
@@ -3430,6 +3430,7 @@ function toggleAdminToolsPanel(contentId,buttonId){
 "use strict";
 /* سجل الغياب الشهري. كل رقم يوم في الجدول من اليمين إلى اليسار. */
 const maMonthNames=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+const maWeekdayNames=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const maMaxRows=80;
 function maBaghdadMonth(now=new Date()){
  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',year:'numeric',month:'numeric',calendar:'gregory',numberingSystem:'latn'}).formatToParts(now);
@@ -3441,7 +3442,7 @@ function maCalendar(year,month){
  const count=new Date(Date.UTC(year,month,0)).getUTCDate();
  const days=Array.from({length:count},(_,i)=>{
   const number=i+1,weekday=new Date(Date.UTC(year,month-1,number)).getUTCDay();
-  return {number,weekday,weekend:weekday===5||weekday===6,key:prefix+'-'+String(number).padStart(2,'0')}
+  return {number,weekday,dayName:maWeekdayNames[weekday],weekend:weekday===5||weekday===6,key:prefix+'-'+String(number).padStart(2,'0')}
  });
  return {year,month,prefix,title:maMonthNames[month-1]+' '+year,days}
 }
@@ -3465,7 +3466,7 @@ function maMark(record,classId){
 function maMakePages(groups,calendar,records=null){
  const filled=records!==null,pages=[];
  for(const group of groups){
-  const {id,title,gender,room,rows}=group;
+  const {id,title,gender,rows}=group;
   const total=rows.length,count=Math.max(1,Math.ceil(total/maMaxRows));
   const heading=gender==='female'?'اسم الطالبة':gender==='mixed'?'اسم الطالب / الطالبة':'اسم الطالب';
   // Balance oversize classes across as few sheets as possible, never combine classes.
@@ -3475,8 +3476,10 @@ function maMakePages(groups,calendar,records=null){
     const marks=filled?calendar.days.map(d=>d.weekend?'':maMark(records[row.code]?.[d.key],id)):null;
     return {number:start+i+1,name:String(row.name||'').trim().replace(/\s+/g,' '),marks}
    });
-   pages.push({title,gender,room,total,heading,calendar,filled,entries,part:index+1,parts:count})
+   pages.push({kind:'students',title,total,heading,calendar,filled,entries,part:index+1,parts:count})
   }
+  // Include one blank signature sheet per class, even when the names span several pages.
+  pages.push({kind:'teachers',title,total,calendar,entries:[],filled:false})
  }
  return pages
 }
@@ -3486,11 +3489,12 @@ function maPaint(canvas,page){
  if(canvas.height!==3508)canvas.height=3508;
  const ctx=canvas.getContext('2d',{alpha:false});
  if(!ctx)throw new Error('لم يتوفر الرسم على هذا الجهاز.');
- const {calendar,entries,heading,gender,title,room,filled,total,part,parts}=page;
+ const {calendar,entries,heading,title,filled,total,part,parts}=page;
+ const teachers=page.kind==='teachers';
  const navy='#133450',teal='#006f68',ink='#11283c',muted='#445e72',red='#b5273c',line='#8194a4';
- const left=60,right=2040,top=248,headBottom=321,bottom=2829;
+ const left=60,right=2040,top=248,daySplit=367,headBottom=teachers?334:420,bottom=2829;
  const serialLeft=1963,namesLeft=1448,dayWidth=(namesLeft-left)/calendar.days.length;
- const nRows=Math.max(30,entries.length),rowHeight=(bottom-headBottom)/nRows;
+ const nRows=teachers?calendar.days.length:Math.max(30,entries.length),rowHeight=(bottom-headBottom)/nRows;
  const font=(size,weight)=>weight+' '+size+'px Tahoma, Arial, "Noto Sans Arabic", "DejaVu Sans", sans-serif';
  ctx.save();
  try{
@@ -3515,54 +3519,90 @@ function maPaint(canvas,page){
   rect(0,0,2100,2970,'#fff');
   rect(left,60,right-left,6,navy);rect(1550,60,490,6,teal);
   label('مدرسة التحدي الأهلية المختلطة',right,109,29,teal,600,'right');
-  label('سجل الغياب الشهري',right,182,53,navy,607,'right');
+  label(teachers?'سجل إدخال الحضور':'سجل الغياب الشهري',right,182,53,navy,607,'right');
   rule(1403,100,1403,214,2.5,'#c1d1d9');
   label(title,1357,123,41,navy,788,'right');
-  const section=gender==='female'?'بنات':gender==='mixed'?'مختلط':'بنين';
-  const subline=[section,room,'العدد '+total].filter(Boolean);
-  label(subline.join('   |   '),1357,190,29,muted,788,'right');
+  label('العدد '+total,1357,190,31,muted,788,'right');
   rect(left,95,450,122,'#eaf6f5');
   rect(499,95,11,122,teal);
   label(calendar.title,280,157,40,teal,399);
   rect(left,top,right-left,headBottom-top,navy);
-  rect(namesLeft,headBottom,right-namesLeft,bottom-headBottom,'#f5f8fb');
-  rect(serialLeft,headBottom,right-serialLeft,bottom-headBottom,'#edf3f7');
-  label('ت',(serialLeft+right)/2,(top+headBottom)/2,32,'white',56);
-  label(heading,(namesLeft+serialLeft)/2,(top+headBottom)/2,33,'white',481);
-  calendar.days.forEach((d,i)=>{
-   const x=namesLeft-(i+1)*dayWidth;
-   if(d.weekend){
-    rect(x,top,dayWidth,headBottom-top,red);
-    rect(x,headBottom,dayWidth,bottom-headBottom,'#ffd3d7')
+  function drawTeachers(){
+   const edges=[right,1925,1660,855,525,left];
+   const center=i=>(edges[i]+edges[i+1])/2;
+   ['ت','اليوم','اسم الأستاذ','الوقت','التوقيع'].forEach((word,i)=>{
+    label(word,center(i),(top+headBottom)/2,34,'white',edges[i]-edges[i+1]-20)
+   });
+   rect(edges[2],headBottom,right-edges[2],bottom-headBottom,'#f5f8fb');
+   rect(edges[1],headBottom,right-edges[1],bottom-headBottom,'#edf3f7');
+   calendar.days.forEach((d,i)=>{
+    const y=headBottom+i*rowHeight,cy=y+rowHeight/2;
+    if(d.weekend)rect(left,y,right-left,rowHeight,'#ffd3d7');
+    label(d.number,center(0),cy,30,d.weekend?red:navy,85,'center',700,'ltr');
+    label(d.dayName,center(1),cy,31,d.weekend?red:ink,235);
+    // A centered colon, leaving equal writing space for hours and minutes.
+    ctx.fillStyle=ink;
+    for(const dy of [-7,7]){
+     ctx.beginPath();ctx.arc(center(3),cy+dy,3.3,0,2*Math.PI);ctx.fill()
+    }
+   });
+   for(let i=1;i<nRows;i++){
+    const y=headBottom+i*rowHeight;
+    rule(left,y,right,y,1.65,line)
    }
-   label(d.number,x+dayWidth/2,(top+headBottom)/2,26,'white',dayWidth-5,'center',700,'ltr')
-  });
-  for(let i=1;i<calendar.days.length;i++){
-   const x=namesLeft-i*dayWidth,a=calendar.days[i-1].weekend,b=calendar.days[i].weekend;
-   rule(x,top,x,headBottom,1.25,a&&b?'#ee939d':'#6d889c');
-   rule(x,headBottom,x,bottom,a!==b?1.9:1.35,a&&b?'#cb7f8a':line)
+   for(const x of edges.slice(1,-1)){
+    rule(x,top,x,headBottom,1.8,'#7694a9');
+    rule(x,headBottom,x,bottom,2,'#526d82')
+   }
+   label('يوافق التسلسل رقم اليوم من الشهر',1050,2877,25,muted,930,'center',500)
   }
-  for(let i=1;i<nRows;i++){
-   const y=headBottom+i*rowHeight;
-   rule(left,y,right,y,i%5===0?2:1.3,i%5===0?'#597081':line)
+  function drawStudents(){
+   rect(namesLeft,headBottom,right-namesLeft,bottom-headBottom,'#f5f8fb');
+   rect(serialLeft,headBottom,right-serialLeft,bottom-headBottom,'#edf3f7');
+   label('ت',(serialLeft+right)/2,(top+headBottom)/2,32,'white',56);
+   label(heading,(namesLeft+serialLeft)/2,(top+headBottom)/2,33,'white',481);
+   calendar.days.forEach((d,i)=>{
+    const x=namesLeft-(i+1)*dayWidth;
+    if(d.weekend){
+     rect(x,top,dayWidth,headBottom-top,red);
+     rect(x,headBottom,dayWidth,bottom-headBottom,'#ffd3d7')
+    }
+    const cx=x+dayWidth/2;
+    ctx.save();
+    ctx.translate(cx,(top+daySplit)/2);ctx.rotate(-Math.PI/2);
+    label(d.dayName,0,0,25,'white',daySplit-top-12);
+    ctx.restore();
+    rule(x,daySplit,x+dayWidth,daySplit,1.6,d.weekend?'#ee939d':'#7694a9');
+    label(d.number,cx,(daySplit+headBottom)/2,26,'white',dayWidth-5,'center',700,'ltr')
+   });
+   for(let i=1;i<calendar.days.length;i++){
+    const x=namesLeft-i*dayWidth,a=calendar.days[i-1].weekend,b=calendar.days[i].weekend;
+    rule(x,top,x,headBottom,1.25,a&&b?'#ee939d':'#6d889c');
+    rule(x,headBottom,x,bottom,a!==b?1.9:1.35,a&&b?'#cb7f8a':line)
+   }
+   for(let i=1;i<nRows;i++){
+    const y=headBottom+i*rowHeight;
+    rule(left,y,right,y,i%5===0?2:1.3,i%5===0?'#597081':line)
+   }
+   for(const x of [namesLeft,serialLeft]){
+    rule(x,top,x,headBottom,1.8,'#7694a9');
+    rule(x,headBottom,x,bottom,2.1,'#455f75')
+   }
+   const nameSize=Math.min(34,rowHeight*.666),numSize=Math.min(29,rowHeight*.65);
+   entries.forEach((st,i)=>{
+    const cy=headBottom+(i+.5)*rowHeight;
+    label(st.number,(serialLeft+right)/2,cy,numSize,navy,60,'center',700,'ltr');
+    label(st.name,serialLeft-13,cy,nameSize,ink,serialLeft-namesLeft-26,'right',600);
+    if(st.marks)st.marks.forEach((mark,d)=>{
+     if(!mark)return;
+     const color=mark==='غ'?red:mark==='ح'?teal:ink;
+     label(mark,namesLeft-(d+.5)*dayWidth,cy,Math.min(27,rowHeight*.64),color,dayWidth-5)
+    })
+   });
   }
-  for(const x of [namesLeft,serialLeft]){
-   rule(x,top,x,headBottom,1.8,'#7694a9');
-   rule(x,headBottom,x,bottom,2.1,'#455f75')
-  }
+  if(teachers)drawTeachers();else drawStudents();
   rule(left,headBottom,right,headBottom,2,navy);
   ctx.strokeStyle=navy;ctx.lineWidth=2.6;ctx.strokeRect(left,top,right-left,bottom-top);
-  const nameSize=Math.min(34,rowHeight*.666),numSize=Math.min(29,rowHeight*.65);
-  entries.forEach((st,i)=>{
-   const cy=headBottom+(i+.5)*rowHeight;
-   label(st.number,(serialLeft+right)/2,cy,numSize,navy,60,'center',700,'ltr');
-   label(st.name,serialLeft-13,cy,nameSize,ink,serialLeft-namesLeft-26,'right',600);
-   if(st.marks)st.marks.forEach((mark,d)=>{
-    if(!mark)return;
-    const color=mark==='غ'?red:mark==='ح'?teal:ink;
-    label(mark,namesLeft-(d+.5)*dayWidth,cy,Math.min(27,rowHeight*.64),color,dayWidth-5)
-   })
-  });
   rect(right-30,2862,30,27,'#ffd3d7');ctx.strokeStyle='#cc646f';ctx.lineWidth=1.5;ctx.strokeRect(right-30,2862,30,27);
   label('الجمعة والسبت',right-46,2877,25,muted,250,'right');
   if(filled){
@@ -3632,7 +3672,7 @@ function maOpen(){
   if(!group.length)continue;
   const label=(stage==='primary'?'ابتدائية':'ثانوية')+' • '+({male:'البنين',female:'البنات',mixed:'المختلط'})[gender];
   html+=`<section class="roster-group"><div class="roster-group-head ${gender}"><span>${label}</span><small>عدد الصفوف ${group.length}</small></div><div class="roster-group-body">${group.map(c=>
-   `<label class="roster-choice"><input type="checkbox" data-ma-id value="${esc(c.id)}"><span><strong>${esc(c.name||'بدون اسم')}</strong><small>${esc(classPlaceLabel(c))} • عدد الأسماء ${counts.get(c.id)||0}</small></span></label>`).join('')}</div></section>`
+   `<label class="roster-choice"><input type="checkbox" data-ma-id value="${esc(c.id)}"><span><strong>${esc(c.name||'بدون اسم')}</strong><small>العدد ${counts.get(c.id)||0}</small></span></label>`).join('')}</div></section>`
  }
  $('maClasses').innerHTML=html||'<p class="empty">لا توجد صفوف محفوظة.</p>';
  $('maMonth').innerHTML=maMonthNames.map((name,i)=>`<option value="${i+1}">${i+1} - ${name}</option>`).join('');
@@ -3654,7 +3694,7 @@ function maGroups(ids,classes,students){
    if(seen.has(code))throw Error('تكرّر كود طالب في الصفوف المحددة. تحقّق من السجلات قبل التحميل.');
    seen.add(code);return {name,code}
   });
-  return {id,title,gender:maGender(c),room:c.roomNumber?classPlaceLabel(c):'',rows}
+  return {id,title,gender:maGender(c),rows}
  })
 }
 async function maPrepare(run){
@@ -3682,8 +3722,9 @@ function maPreviewAt(index){
  const page=maPages[maIndex];
  maPaint($('maSheet'),page);
  $('maSetup').classList.add('hidden');$('maPreview').classList.remove('hidden');$('maShow').classList.add('hidden');
- $('maPageLabel').textContent=page.title+'  •  '+(maIndex+1)+' من '+maPages.length;
- $('maSheet').setAttribute('aria-label',page.title+'، '+page.calendar.title+'، عدد الأسماء '+page.entries.length);
+ const sheetLabel=page.kind==='teachers'?'سجل إدخال الحضور':'سجل الغياب';
+ $('maPageLabel').textContent=page.title+'  •  '+sheetLabel+'  •  '+(maIndex+1)+' من '+maPages.length;
+ $('maSheet').setAttribute('aria-label',sheetLabel+'، '+page.title+'، '+page.calendar.title+'، العدد '+page.total);
  $('maPrev').disabled=maIndex===0;$('maNext').disabled=maIndex===maPages.length-1;
  $('maScroller').scrollTop=0
 }
@@ -3710,7 +3751,7 @@ async function maDownload(pages,run){
   if(run!==maRun)return;
   const blob=pdf.output('blob');
   const url=URL.createObjectURL(blob),link=document.createElement('a');
-  link.href=url;link.download='سجل الغياب الشهري - '+month+(pages[0].parts===pages.length?' - '+rosterSafeFilename(pages[0].title):'')+'.pdf';
+  link.href=url;link.download='سجل الغياب الشهري - '+month+(pages[0].parts+1===pages.length?' - '+rosterSafeFilename(pages[0].title):'')+'.pdf';
   link.style.display='none';document.body.appendChild(link);
   try{link.click()}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
  }finally{sheet.width=sheet.height=1}
