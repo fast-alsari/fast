@@ -544,6 +544,48 @@
 #studentsBody tr.student-info-incomplete[data-student-code]:hover>td{background:#ffd5d5!important}
 #studentsBody tr[data-student-code]:focus-visible{outline:3px solid #075fcf;outline-offset:-3px}
 @media(max-width:680px){.admin-collapse-panel>.panel-head{padding:9px 11px}.admin-collapse-panel>.panel-head>div{min-width:165px;flex:1}.admin-collapse-button{padding:0 10px;font-size:9px}}
+/* سجل الغياب الشهري */
+.btn.ma-open{color:#fff;background:linear-gradient(130deg,#087b70,#075c64);border:1px solid #086560}
+#monthAbsenceModal .roster-modal-card{width:min(915px,100%)!important;max-height:94vh;max-height:94dvh}
+#monthAbsenceModal .roster-modal-title{background:linear-gradient(115deg,#f6fcfb,#eaf8f6);border-color:#cae6e3}
+#monthAbsenceModal .roster-modal-title h3{color:#065e5a}
+#monthAbsenceModal .roster-modal-title p{font-size:11px;line-height:1.75}
+#monthAbsenceModal .roster-modal-main{background:#f8fafc;overscroll-behavior:contain}
+#monthAbsenceModal .roster-actions{background:#fff;border-color:#dce7ec}
+#monthAbsenceModal .roster-download-btn{background:#076a61;min-width:128px}
+#monthAbsenceModal .roster-status,#maSummary{color:#345568;font-size:11px;line-height:1.75;font-weight:700}
+#monthAbsenceModal .roster-status[data-error="true"]{color:#b42334}
+#monthAbsenceModal .roster-choice input,#maFill{accent-color:#07756b}
+#monthAbsenceModal .roster-choice:has(input:checked){background:#f0fbf8;border-color:#258d83;box-shadow:0 0 0 1px #258d8322}
+#monthAbsenceModal button:disabled{opacity:.48;cursor:default}
+#monthAbsenceModal .roster-choice strong{font-size:12px}
+#monthAbsenceModal .roster-choice small{font-size:10px}
+#monthAbsenceModal .btn{font-size:11px;min-height:39px}
+.ma-tools{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.ma-tools label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:800;color:#234760}
+.ma-tools select,.ma-tools input{height:41px;border:1px solid #cddae4;background:#fff;border-radius:10px;padding:5px 10px;font:700 13px Tahoma,Arial,sans-serif;color:#143750}
+#maMonth{min-width:142px}
+#maYear{width:100px}
+#maCalendarNote{margin-inline-start:auto;display:flex;align-items:center;gap:7px;min-height:40px;font-size:11px;color:#71404b;font-weight:700}
+#maCalendarNote:before{content:"";width:11px;height:16px;border:1px solid #e99699;border-radius:3px;background:#ffd4d8}
+.ma-fill{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:#fff;border:1px solid #d7e6ec;border-radius:13px;cursor:pointer}
+.ma-fill b{font-size:12px;color:#183d58}.ma-fill small{display:block;margin-top:4px;color:#566d81;font-size:11px;line-height:1.65}
+#maFill{width:18px;height:18px;flex:none;cursor:pointer;margin-top:1px}
+.ma-selection,.ma-buttons,.ma-page-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ma-selection{margin:14px 0 12px}
+#maSummary{margin-inline-start:auto}
+.ma-page-controls{position:sticky;top:-15px;background:#f8fafc;padding:10px 0;justify-content:center;z-index:1}
+#maBack{margin-inline-end:auto}
+#maPageLabel{font-size:11px;line-height:1.6;color:#183d58}
+#maSheet{display:block;max-width:100%;width:755px;height:auto;margin:5px auto;background:white;box-shadow:0 3px 17px #132d4f20}
+@media(max-width:600px){
+ #monthAbsenceModal{padding:7px}
+ #monthAbsenceModal .roster-modal-title,#monthAbsenceModal .roster-actions,#monthAbsenceModal .roster-modal-main{padding:11px}
+ .ma-tools{gap:7px}.ma-tools label:first-child{flex:1}#maMonth{min-width:103px}#maYear{width:84px}
+ #maCalendarNote,#maSummary{margin:0;width:100%;min-height:20px}
+ .ma-buttons button{flex:1}.ma-page-controls{top:-11px;gap:5px}#maBack{margin:0}
+ #maPageLabel{width:100%;text-align:center;order:4}
+}
 </style>
 </head>
 <body>
@@ -609,7 +651,7 @@
 <div class="quick-pages"><a class="quick-page" href="chat.html">الدردشات</a><a class="quick-page" href="notify.html">التبليغات</a><a class="quick-page" href="cards.html">الكرتات</a><a class="quick-page" href="gradeboard.html">بورد الدرجات</a><a class="quick-page" href="logs.html">السجلات</a></div>
 <div class="stats"><div class="stat"><span>عدد الصفوف</span><strong id="totalClasses">0</strong></div><div class="stat"><span>إجمالي الطلاب</span><strong id="totalStudents">0</strong></div><div class="stat"><span>الطلاب الذكور</span><strong id="totalMaleStudents">0</strong></div><div class="stat"><span>الطلاب الإناث</span><strong id="totalFemaleStudents">0</strong></div><div class="stat"><span>طلاب الابتدائية</span><strong id="totalPrimaryStudents">0</strong></div><div class="stat"><span>ابتدائية - ذكور</span><strong id="totalPrimaryMaleStudents">0</strong></div><div class="stat"><span>ابتدائية - إناث</span><strong id="totalPrimaryFemaleStudents">0</strong></div><div class="stat"><span>تم القبول</span><strong id="totalAccepted">0</strong></div><div class="stat"><span>عدد الأساتذة</span><strong id="totalTeachers">0</strong></div><div class="stat"><span>المخالفات السلوكية</span><strong id="totalViolations">0</strong></div></div>
 
-<section class="panel"><div class="panel-head"><div><h3>الصفوف</h3><p>صفوف البنين تظهر يميناً والبنات يساراً، والصفوف المختلطة تظهر بقسم مستقل. لكل صف تحدد ابتدائية أو ثانوية وجنس الصف.</p></div><div class="bulk-subjects-toolbar"><button type="button" class="btn btn-v" onclick="openBulkSubjectsModal()">إنشاء مواد</button><button class="btn btn-v" type="button" onclick="openAdminEvaluationModal()">سحب التقييم</button><button type="button" class="btn roster-open-btn" onclick="openRosterExportModal()">سحب قوائم</button><button type="button" class="btn contact-roster-btn" onclick="openContactRosterModal()">قوائم أرقام الطلاب والنقل</button><button type="button" class="btn account-notice-blue-btn" onclick="openAccountNoticeModal()">ورقة الحسابات A4</button><button class="btn btn-p" onclick="openClassModal()">إنشاء صف</button></div></div><div class="panel-body"><div id="classesGrid" class="classes"></div></div></section>
+<section class="panel"><div class="panel-head"><div><h3>الصفوف</h3><p>صفوف البنين تظهر يميناً والبنات يساراً، والصفوف المختلطة تظهر بقسم مستقل. لكل صف تحدد ابتدائية أو ثانوية وجنس الصف.</p></div><div class="bulk-subjects-toolbar"><button type="button" class="btn btn-v" onclick="openBulkSubjectsModal()">إنشاء مواد</button><button class="btn btn-v" type="button" onclick="openAdminEvaluationModal()">سحب التقييم</button><button type="button" class="btn roster-open-btn" onclick="openRosterExportModal()">سحب قوائم</button><button type="button" class="btn ma-open" id="maOpen" aria-haspopup="dialog" aria-controls="monthAbsenceModal">سحب سجلات غياب</button><button type="button" class="btn contact-roster-btn" onclick="openContactRosterModal()">قوائم أرقام الطلاب والنقل</button><button type="button" class="btn account-notice-blue-btn" onclick="openAccountNoticeModal()">ورقة الحسابات A4</button><button class="btn btn-p" onclick="openClassModal()">إنشاء صف</button></div></div><div class="panel-body"><div id="classesGrid" class="classes"></div></div></section>
 
 <nav class="tabs"><button class="tab active" data-target="studentsSection">الطلاب</button><button class="tab" data-target="addStudentSection">إضافة طالب</button><button class="tab" data-target="teachersSection">الأساتذة</button><button class="tab" data-target="addTeacherSection">إضافة أستاذ</button><button class="tab" data-target="staffSection">الحسابات والمشرفون</button><button class="tab" data-target="addStaffSection">إنشاء حساب إداري</button><button class="tab" data-target="directorsSection">إدارة المديرين</button><button class="tab" data-target="violationsSection">المخالفات السلوكية</button><button class="tab" data-target="objectionsSection">اعتراضات الدرجات</button></nav>
 
@@ -2793,6 +2835,51 @@ window.addEventListener('load',()=>{loadStudentLoginPolicies()});
 </div>
 <div class="account-notice-pdf-host" id="accountNoticePdfHost" aria-hidden="true"></div>
 
+<!-- سجل الغياب الشهري -->
+<div class="modal" id="monthAbsenceModal" role="dialog" aria-modal="true" aria-labelledby="monthAbsenceTitle">
+ <div class="modal-card roster-modal-card">
+  <div class="roster-modal-title">
+   <div class="modal-head">
+    <div><h3 id="monthAbsenceTitle">سحب سجلات غياب</h3><p>ملف PDF واحد بحجم A4 عمودي. يبدأ كل صف في ورقة مستقلة، والأسماء مرتبة أبجديًا.</p></div>
+    <button type="button" class="close" aria-label="إغلاق" id="maClose">×</button>
+   </div>
+  </div>
+  <div class="roster-modal-main" id="maScroller">
+   <div id="maSetup">
+    <div class="ma-tools">
+     <label for="maMonth">الشهر<select id="maMonth"></select></label>
+     <label for="maYear">السنة<input type="number" id="maYear" min="1000" max="9999" step="1" inputmode="numeric" dir="ltr" required></label>
+     <button type="button" class="btn btn-soft" id="maToday">الشهر الحالي</button>
+     <span id="maCalendarNote" aria-live="polite"></span>
+    </div>
+    <label class="ma-fill"><input type="checkbox" id="maFill"><span><b>تعبئة الحالات المحفوظة في المنصة</b><small>اترك الخيار فارغًا للحصول على سجل بالأسماء فقط للتدوين اليدوي. تُظلّل أعمدة الجمعة والسبت بالأحمر.</small></span></label>
+    <div class="ma-selection">
+     <button class="btn btn-soft" type="button" id="maAll">تحديد جميع الصفوف</button>
+     <button class="btn btn-soft" type="button" id="maClear">إلغاء التحديد</button>
+     <span id="maSummary"></span>
+    </div>
+    <div id="maClasses" aria-label="اختيار الصفوف"></div>
+   </div>
+   <div class="hidden" id="maPreview">
+    <div class="ma-page-controls">
+     <button class="btn btn-soft" type="button" id="maBack">تعديل الاختيارات</button>
+     <button class="btn btn-soft" type="button" id="maPrev">السابق</button>
+     <b id="maPageLabel" aria-live="polite"></b>
+     <button class="btn btn-soft" type="button" id="maNext">التالي</button>
+    </div>
+    <canvas id="maSheet" width="1" height="1" role="img" aria-label="معاينة سجل الغياب الشهري"></canvas>
+   </div>
+  </div>
+  <div class="roster-actions">
+   <span class="roster-status" id="maStatus" role="status" aria-live="polite"></span>
+   <div class="ma-buttons">
+    <button class="btn btn-soft" type="button" id="maShow">معاينة السجل</button>
+    <button class="roster-download-btn" type="button" id="maSave">تحميل PDF</button>
+   </div>
+  </div>
+ </div>
+</div>
+
 <!-- نافذة دمج قوائم الطلاب: تصدير فقط دون تغيير أي بيانات -->
 <div class="modal" id="rosterExportModal" role="dialog" aria-modal="true" aria-labelledby="rosterExportModalTitle">
  <div class="modal-card roster-modal-card">
@@ -3336,6 +3423,330 @@ function toggleAdminToolsPanel(contentId,buttonId){
   event.preventDefault();
   if(target.dataset.studentCode)openStudentProfile(target.dataset.studentCode);
  });
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* سجل الغياب الشهري. كل رقم يوم في الجدول من اليمين إلى اليسار. */
+const maMonthNames=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+const maMaxRows=80;
+function maBaghdadMonth(now=new Date()){
+ const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',year:'numeric',month:'numeric',calendar:'gregory',numberingSystem:'latn'}).formatToParts(now);
+ return {year:Number(parts.find(x=>x.type==='year').value),month:Number(parts.find(x=>x.type==='month').value)}
+}
+function maCalendar(year,month){
+ if(!Number.isInteger(year)||year<1000||year>9999||!Number.isInteger(month)||month<1||month>12)throw new Error('اختر الشهر وأدخل السنة من أربعة أرقام.');
+ const prefix=year+'-'+String(month).padStart(2,'0');
+ const count=new Date(Date.UTC(year,month,0)).getUTCDate();
+ const days=Array.from({length:count},(_,i)=>{
+  const number=i+1,weekday=new Date(Date.UTC(year,month-1,number)).getUTCDay();
+  return {number,weekday,weekend:weekday===5||weekday===6,key:prefix+'-'+String(number).padStart(2,'0')}
+ });
+ return {year,month,prefix,title:maMonthNames[month-1]+' '+year,days}
+}
+function maGender(c){
+ const g=norm(c?.gender||c?.type);
+ if(['بنات','البنات','طالبات','girls'].includes(g))return 'female';
+ if(['مختلط','مختلطة','mixed','mix'].includes(g))return 'mixed';
+ return normalizeGender(g)
+}
+function maMark(record,classId){
+ if(!record||record.classId!=null&&String(record.classId)!==''&&String(record.classId)!==String(classId))return '';
+ const raw=typeof record==='string'?record:record.status||record.attendanceStatus||record.state||record.type;
+ const s=aevalSubjectKey(raw);
+ if(record.escape===true||record.isEscape===true||['escape','هروب','هارب'].includes(s))return 'هـ';
+ if(record.late===true||record.isLate===true||['late','متاخر','تاخير'].includes(s))return 'ت';
+ if(record.excused===true||record.leave===true||record.isExcused===true||['leave','excused','مجاز','اجازه'].includes(s))return 'م';
+ if(record.absent===true||record.isAbsent===true||['absent','غائب','غياب'].includes(s))return 'غ';
+ if(record.present===true||record.isPresent===true||['present','حاضر','حضور'].includes(s))return 'ح';
+ return ''
+}
+function maMakePages(groups,calendar,records=null){
+ const filled=records!==null,pages=[];
+ for(const group of groups){
+  const {id,title,gender,room,rows}=group;
+  const total=rows.length,count=Math.max(1,Math.ceil(total/maMaxRows));
+  const heading=gender==='female'?'اسم الطالبة':gender==='mixed'?'اسم الطالب / الطالبة':'اسم الطالب';
+  // Balance oversize classes across as few sheets as possible, never combine classes.
+  for(let index=0;index<count;index++){
+   const start=Math.floor(index*total/count),stop=Math.floor((index+1)*total/count);
+   const entries=rows.slice(start,stop).map((row,i)=>{
+    const marks=filled?calendar.days.map(d=>d.weekend?'':maMark(records[row.code]?.[d.key],id)):null;
+    return {number:start+i+1,name:String(row.name||'').trim().replace(/\s+/g,' '),marks}
+   });
+   pages.push({title,gender,room,total,heading,calendar,filled,entries,part:index+1,parts:count})
+  }
+ }
+ return pages
+}
+function maPaint(canvas,page){
+ // 210 x 297 mm, described in tenths of a millimetre. The preview and PDF use the same raster.
+ if(canvas.width!==2480)canvas.width=2480;
+ if(canvas.height!==3508)canvas.height=3508;
+ const ctx=canvas.getContext('2d',{alpha:false});
+ if(!ctx)throw new Error('لم يتوفر الرسم على هذا الجهاز.');
+ const {calendar,entries,heading,gender,title,room,filled,total,part,parts}=page;
+ const navy='#133450',teal='#006f68',ink='#11283c',muted='#445e72',red='#b5273c',line='#8194a4';
+ const left=60,right=2040,top=248,headBottom=321,bottom=2829;
+ const serialLeft=1963,namesLeft=1448,dayWidth=(namesLeft-left)/calendar.days.length;
+ const nRows=Math.max(30,entries.length),rowHeight=(bottom-headBottom)/nRows;
+ const font=(size,weight)=>weight+' '+size+'px Tahoma, Arial, "Noto Sans Arabic", "DejaVu Sans", sans-serif';
+ ctx.save();
+ try{
+  ctx.setTransform(canvas.width/2100,0,0,canvas.height/2970,0,0);
+  ctx.textBaseline='middle';ctx.lineCap='butt';
+  function rect(x,y,w,h,fill){ctx.fillStyle=fill;ctx.fillRect(x,y,w,h)}
+  function rule(x1,y1,x2,y2,thickness,color){
+   ctx.strokeStyle=color;ctx.lineWidth=thickness;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()
+  }
+  function label(value,x,y,size,color,limit,align='center',weight=700,dir='rtl'){
+   const text=String(value);
+   ctx.direction=dir;ctx.textAlign=align;ctx.fillStyle=color;ctx.font=font(size,weight);
+   let w=ctx.measureText(text).width;
+   if(w>limit){
+    const factor=Math.max(.78,limit/w);
+    ctx.font=font(size*factor,weight);
+    w=ctx.measureText(text).width
+   }
+   // Some mobile canvases ignore the fillText maxWidth argument for Arabic.
+   ctx.save();ctx.translate(x,y);ctx.scale(w>limit?limit/w:1,1);ctx.fillText(text,0,0);ctx.restore()
+  }
+  rect(0,0,2100,2970,'#fff');
+  rect(left,60,right-left,6,navy);rect(1550,60,490,6,teal);
+  label('مدرسة التحدي الأهلية المختلطة',right,109,29,teal,600,'right');
+  label('سجل الغياب الشهري',right,182,53,navy,607,'right');
+  rule(1403,100,1403,214,2.5,'#c1d1d9');
+  label(title,1357,123,41,navy,788,'right');
+  const section=gender==='female'?'بنات':gender==='mixed'?'مختلط':'بنين';
+  const subline=[section,room,'العدد '+total].filter(Boolean);
+  label(subline.join('   |   '),1357,190,29,muted,788,'right');
+  rect(left,95,450,122,'#eaf6f5');
+  rect(499,95,11,122,teal);
+  label(calendar.title,280,157,40,teal,399);
+  rect(left,top,right-left,headBottom-top,navy);
+  rect(namesLeft,headBottom,right-namesLeft,bottom-headBottom,'#f5f8fb');
+  rect(serialLeft,headBottom,right-serialLeft,bottom-headBottom,'#edf3f7');
+  label('ت',(serialLeft+right)/2,(top+headBottom)/2,32,'white',56);
+  label(heading,(namesLeft+serialLeft)/2,(top+headBottom)/2,33,'white',481);
+  calendar.days.forEach((d,i)=>{
+   const x=namesLeft-(i+1)*dayWidth;
+   if(d.weekend){
+    rect(x,top,dayWidth,headBottom-top,red);
+    rect(x,headBottom,dayWidth,bottom-headBottom,'#ffd3d7')
+   }
+   label(d.number,x+dayWidth/2,(top+headBottom)/2,26,'white',dayWidth-5,'center',700,'ltr')
+  });
+  for(let i=1;i<calendar.days.length;i++){
+   const x=namesLeft-i*dayWidth,a=calendar.days[i-1].weekend,b=calendar.days[i].weekend;
+   rule(x,top,x,headBottom,1.25,a&&b?'#ee939d':'#6d889c');
+   rule(x,headBottom,x,bottom,a!==b?1.9:1.35,a&&b?'#cb7f8a':line)
+  }
+  for(let i=1;i<nRows;i++){
+   const y=headBottom+i*rowHeight;
+   rule(left,y,right,y,i%5===0?2:1.3,i%5===0?'#597081':line)
+  }
+  for(const x of [namesLeft,serialLeft]){
+   rule(x,top,x,headBottom,1.8,'#7694a9');
+   rule(x,headBottom,x,bottom,2.1,'#455f75')
+  }
+  rule(left,headBottom,right,headBottom,2,navy);
+  ctx.strokeStyle=navy;ctx.lineWidth=2.6;ctx.strokeRect(left,top,right-left,bottom-top);
+  const nameSize=Math.min(34,rowHeight*.666),numSize=Math.min(29,rowHeight*.65);
+  entries.forEach((st,i)=>{
+   const cy=headBottom+(i+.5)*rowHeight;
+   label(st.number,(serialLeft+right)/2,cy,numSize,navy,60,'center',700,'ltr');
+   label(st.name,serialLeft-13,cy,nameSize,ink,serialLeft-namesLeft-26,'right',600);
+   if(st.marks)st.marks.forEach((mark,d)=>{
+    if(!mark)return;
+    const color=mark==='غ'?red:mark==='ح'?teal:ink;
+    label(mark,namesLeft-(d+.5)*dayWidth,cy,Math.min(27,rowHeight*.64),color,dayWidth-5)
+   })
+  });
+  rect(right-30,2862,30,27,'#ffd3d7');ctx.strokeStyle='#cc646f';ctx.lineWidth=1.5;ctx.strokeRect(right-30,2862,30,27);
+  label('الجمعة والسبت',right-46,2877,25,muted,250,'right');
+  if(filled){
+   const key=[['ح','حاضر'],['غ','غائب'],['م','مجاز'],['ت','متأخر'],['هـ','هروب']];
+   key.forEach(([mark,word],i)=>{
+    const x=1635-i*222;
+    label(mark,x,2877,26,mark==='غ'?red:mark==='ح'?teal:navy,48);
+    label(word,x-34,2877,24,muted,146,'right',500)
+   })
+  }
+  label(parts>1?'الجزء '+part+' من '+parts:calendar.days.length+' يومًا',left,2877,25,muted,374,'left');
+ }finally{ctx.restore()}
+}
+
+let maBusy=false,maRun=0,maPages=[],maIndex=0;
+const maSelected=()=>Array.from($('maClasses').querySelectorAll('input[data-ma-id]:checked'),el=>el.value);
+function maStatusMessage(text,error=false){
+ $('maStatus').textContent=text;$('maStatus').dataset.error=String(error)
+}
+function maGetCalendar(){return maCalendar(Number($('maYear').value),Number($('maMonth').value))}
+function maControls(busy){
+ maBusy=busy;
+ $('monthAbsenceModal').setAttribute('aria-busy',String(busy));
+ $('monthAbsenceModal').querySelectorAll('input,select,button:not(#maClose)').forEach(el=>el.disabled=busy);
+ $('maPrev').disabled=busy||maIndex<=0;
+ $('maNext').disabled=busy||maIndex>=maPages.length-1;
+ $('maSave').textContent=busy?'جارٍ التجهيز…':'تحميل PDF'
+}
+function maSummaryUpdate(){
+ if(maBusy)return;
+ const picked=new Set(maSelected());
+ let names=0;
+ for(const st of Object.values(DATA.students||{}))if(st&&st.hidden!==true&&st.deleted!==true&&picked.has(String(st.classId)))names++;
+ $('maSummary').textContent='الصفوف المحددة '+picked.size+'  •  عدد الأسماء '+names;
+ try{
+  const cal=maGetCalendar();
+  $('maCalendarNote').textContent='أيام الشهر '+cal.days.length+'  •  الجمعة والسبت '+cal.days.filter(d=>d.weekend).length;
+  maStatusMessage(!picked.size?'اختر صفًا واحدًا على الأقل.':$('maFill').checked?'تُعرض الحالات المسجّلة فقط، وتبقى الأيام غير المسجّلة فارغة.':'تُدرج أسماء الطلبة وتبقى خانات الأيام فارغة للتدوين اليدوي.')
+ }catch(e){$('maCalendarNote').textContent='تحقق من التاريخ';maStatusMessage(e.message,true)}
+}
+function maCurrent(){
+ const now=maBaghdadMonth();
+ $('maYear').value=String(now.year);$('maMonth').value=String(now.month);
+ maSummaryUpdate()
+}
+function maChooseAll(checked){
+ if(maBusy)return;
+ $('maClasses').querySelectorAll('input[data-ma-id]').forEach(el=>el.checked=checked);
+ maSummaryUpdate()
+}
+function maReset(){
+ maPages=[];maIndex=0;
+ const sheet=$('maSheet');sheet.height=1;sheet.width=1;
+ $('maSetup').classList.remove('hidden');$('maPreview').classList.add('hidden');$('maShow').classList.remove('hidden');
+ maControls(false);maSummaryUpdate()
+}
+function maOpen(){
+ if(maBusy)return;
+ const rows=rosterClassRows(),counts=new Map();
+ for(const s of Object.values(DATA.students||{})){
+  if(!s||s.hidden===true||s.deleted===true)continue;
+  const id=String(s.classId);counts.set(id,(counts.get(id)||0)+1)
+ }
+ let html='';
+ for(const stage of ['primary','secondary'])for(const gender of ['male','female','mixed']){
+  const group=rows.filter(c=>classStageValue(c)===stage&&maGender(c)===gender);
+  if(!group.length)continue;
+  const label=(stage==='primary'?'ابتدائية':'ثانوية')+' • '+({male:'البنين',female:'البنات',mixed:'المختلط'})[gender];
+  html+=`<section class="roster-group"><div class="roster-group-head ${gender}"><span>${label}</span><small>عدد الصفوف ${group.length}</small></div><div class="roster-group-body">${group.map(c=>
+   `<label class="roster-choice"><input type="checkbox" data-ma-id value="${esc(c.id)}"><span><strong>${esc(c.name||'بدون اسم')}</strong><small>${esc(classPlaceLabel(c))} • عدد الأسماء ${counts.get(c.id)||0}</small></span></label>`).join('')}</div></section>`
+ }
+ $('maClasses').innerHTML=html||'<p class="empty">لا توجد صفوف محفوظة.</p>';
+ $('maMonth').innerHTML=maMonthNames.map((name,i)=>`<option value="${i+1}">${i+1} - ${name}</option>`).join('');
+ $('maFill').checked=false;maCurrent();maReset();
+ openModal('monthAbsenceModal');$('maScroller').scrollTop=0;$('maMonth').focus({preventScroll:true})
+}
+function maCloseDialog(){
+ ++maRun;closeModal('monthAbsenceModal');maReset();$('maOpen').focus({preventScroll:true})
+}
+function maGroups(ids,classes,students){
+ if(!classes||typeof classes!=='object'||!students||typeof students!=='object')throw Error('تعذر تحميل قوائم الصفوف والطلبة. حدّث البيانات ثم أعد المحاولة.');
+ const seen=new Set();
+ return ids.map(id=>{
+  const c=classes[id];if(!c||typeof c!=='object')throw Error('تغيّر أحد الصفوف المحددة. حدّث البيانات ثم أعد الاختيار.');
+  const title=String(c.name||'صف بدون اسم').trim();
+  const rows=rosterStudentsForClass(students,id).map(st=>{
+   const code=String(st.code),name=String(st.name||'').trim();
+   if(!name)throw Error('يوجد طالب بلا اسم في '+title+'. أكمل الاسم أولًا.');
+   if(seen.has(code))throw Error('تكرّر كود طالب في الصفوف المحددة. تحقّق من السجلات قبل التحميل.');
+   seen.add(code);return {name,code}
+  });
+  return {id,title,gender:maGender(c),room:c.roomNumber?classPlaceLabel(c):'',rows}
+ })
+}
+async function maPrepare(run){
+ const ids=maSelected(),calendar=maGetCalendar(),fill=$('maFill').checked;
+ if(!ids.length)throw Error('اختر صفًا واحدًا على الأقل.');
+ if(navigator.onLine===false)throw Error('اتصل بالإنترنت لقراءة الأسماء الحالية.');
+ maStatusMessage('جارٍ قراءة الصفوف وأسماء الطلبة…');
+ const [classes,students]=await Promise.all([dbGetFresh(PATH.classes),dbGetFresh(PATH.students)]);
+ if(run!==maRun)return [];
+ const groups=maGroups(ids,classes,students),roster=groups.flatMap(g=>g.rows);
+ let records=null;
+ if(fill){
+  maStatusMessage('جارٍ قراءة الحالات المحفوظة للطلبة المحددين…');
+  records=await aevalLoadAttendance(roster)
+ }
+ if(run!==maRun)return [];
+ if(document.fonts?.ready)await document.fonts.ready;
+ const pages=maMakePages(groups,calendar,records);
+ if(pages.reduce((n,p)=>n+p.entries.length,0)!==roster.length)throw Error('تعذّر التحقق من اكتمال الأسماء. أعد المحاولة.');
+ return pages
+}
+function maPreviewAt(index){
+ if(!maPages.length)return;
+ maIndex=Math.min(Math.max(index,0),maPages.length-1);
+ const page=maPages[maIndex];
+ maPaint($('maSheet'),page);
+ $('maSetup').classList.add('hidden');$('maPreview').classList.remove('hidden');$('maShow').classList.add('hidden');
+ $('maPageLabel').textContent=page.title+'  •  '+(maIndex+1)+' من '+maPages.length;
+ $('maSheet').setAttribute('aria-label',page.title+'، '+page.calendar.title+'، عدد الأسماء '+page.entries.length);
+ $('maPrev').disabled=maIndex===0;$('maNext').disabled=maIndex===maPages.length-1;
+ $('maScroller').scrollTop=0
+}
+function maTotals(pages){
+ const count=pages.reduce((n,p)=>n+p.entries.length,0),groups=pages.filter(p=>p.part===1).length;
+ return 'عدد الصفوف '+groups+'  •  عدد الأسماء '+count+'  •  عدد الأوراق '+pages.length
+}
+async function maDownload(pages,run){
+ if(!window.jspdf?.jsPDF)throw Error('تعذر تحميل مكتبة PDF. تحقق من الإنترنت ثم أعد فتح الصفحة.');
+ const pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+ const sheet=document.createElement('canvas');
+ const month=pages[0].calendar.prefix;
+ try{
+  for(let i=0;i<pages.length;i++){
+   maStatusMessage('جارٍ تجهيز الورقة '+(i+1)+' من '+pages.length+'…');
+   await new Promise(done=>setTimeout(done,16));
+   if(run!==maRun)return;
+   maPaint(sheet,pages[i]);
+   if(i)pdf.addPage('a4','portrait');
+   const jpeg=sheet.toDataURL('image/jpeg',.97);
+   if(!jpeg.startsWith('data:image/jpeg'))throw Error('تعذر رسم الورقة. اختر عددًا أقل من الصفوف ثم أعد المحاولة.');
+   pdf.addImage(jpeg,'JPEG',0,0,210,297,'monthly-'+i,'FAST')
+  }
+  if(run!==maRun)return;
+  const blob=pdf.output('blob');
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='سجل الغياب الشهري - '+month+(pages[0].parts===pages.length?' - '+rosterSafeFilename(pages[0].title):'')+'.pdf';
+  link.style.display='none';document.body.appendChild(link);
+  try{link.click()}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+ }finally{sheet.width=sheet.height=1}
+}
+async function maExport(preview){
+ if(maBusy)return;
+ const run=++maRun;
+ maControls(true);
+ try{
+  const pages=maPages.length?maPages:await maPrepare(run);
+  if(run!==maRun||!pages.length)return;
+  if(preview){maPages=pages;maPreviewAt(0)}
+  else await maDownload(pages,run);
+  if(run===maRun)maStatusMessage((preview?'معاينة السجل  •  ':'تم تجهيز الملف  •  ')+maTotals(pages))
+ }catch(error){
+  if(run!==maRun)return;
+  const text=String(error?.message||'');
+  maStatusMessage(/[\u0600-\u06ff]/.test(text)?text:'تعذر تجهيز جميع السجلات. تحقق من الاتصال ثم أعد المحاولة.',true)
+ }finally{if(run===maRun)maControls(false)}
+}
+$('maOpen').addEventListener('click',maOpen);
+$('maClose').addEventListener('click',maCloseDialog);
+$('maAll').addEventListener('click',()=>maChooseAll(true));
+$('maClear').addEventListener('click',()=>maChooseAll(false));
+$('maToday').addEventListener('click',maCurrent);
+$('maSetup').addEventListener('change',maSummaryUpdate);
+$('maYear').addEventListener('input',maSummaryUpdate);
+$('maShow').addEventListener('click',()=>maExport(true));
+$('maSave').addEventListener('click',()=>maExport(false));
+$('maNext').addEventListener('click',()=>maPreviewAt(maIndex+1));
+$('maPrev').addEventListener('click',()=>maPreviewAt(maIndex-1));
+$('maBack').addEventListener('click',()=>{maReset();$('maScroller').scrollTop=0});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&$('monthAbsenceModal').classList.contains('show'))maCloseDialog()
+});
+
 })();
 </script>
 </body>
