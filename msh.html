@@ -193,8 +193,8 @@
 <main class="main">
   <section class="hero"><div><h1>سجل الحضور والغياب</h1><p>الصفوف المكلّف بها المشرف فقط • إدخال يدوي بدون كامرة<br>أيام الدوام: الأحد إلى الخميس</p></div><div class="hero-num"><strong id="totalAssigned">0</strong><span>صف مكلّف به</span></div></section>
   <div class="status" id="connectionStatus" role="status"><span>جاري التحقق من الاتصال وتحميل الصفوف...</span><button type="button" id="refreshBtn">تحديث البيانات</button></div>
-  <section class="card" id="classesCard"><div class="card-title"><div><h2>صفوفي المكلّف بها</h2><p>الأزرق للبنين، والوردي للبنات، والبنفسجي للمختلط. اضغط الصف لعرض طلابه.</p></div><span id="allStudentsCount" class="pill">0 طالب</span></div><div class="field" style="margin-bottom:13px"><label for="globalSearch">بحث في جميع طلاب الصفوف المكلّف بها</label><input id="globalSearch" type="search" placeholder="اكتب الاسم أو الكود لتسجيل الحالة" autocomplete="off"></div><div class="quick-day hidden" id="quickDay"><label for="quickDate">تاريخ التسجيل</label><input type="date" id="quickDate"><small id="quickDayHint"></small></div><div id="globalSearchResults" class="quick-results hidden"></div><div class="class-grid" id="classGrid"><div class="empty">جاري تحميل الصفوف...</div></div><div class="msh-tool-row"><button type="button" class="btn msh-tool-historic" id="historicDaysBtn">تحديد أيام</button><button type="button" class="btn msh-tool-ranking" id="rankingBtn">التصفية</button></div></section>
-  <section class="card hidden" id="dateCard"><div class="card-title"><div><h2 id="selectedClassTitle">تسجيل الحضور</h2><p id="classHint">اختر التاريخ ثم حدد حالة الطلاب.</p></div><span id="draftBadge" class="pill">لم يُحفظ بعد</span></div><div class="toolbar"><div class="field"><label for="attendanceDate">تاريخ الحضور (بتوقيت العراق)</label><input type="date" id="attendanceDate"></div><div class="field"><label for="searchBox">بحث داخل الصف وتسجيل الحالة</label><input type="search" id="searchBox" placeholder="ابحث بالاسم أو كود الطالب" autocomplete="off"></div></div><p id="dayMessage" class="warn hidden"></p><div class="day-actions" style="margin-top:12px"><button type="button" class="btn btn-neutral" id="allPresentBtn">تحديد الكل حاضر</button><button type="button" class="btn btn-neutral" id="todayBtn">الرجوع إلى اليوم</button><button type="button" class="btn btn-primary" id="reportPreviewBtn">معاينة تقرير هذا اليوم</button></div></section>
+  <section class="card" id="classesCard"><div class="card-title"><div><h2>صفوفي المكلّف بها</h2><p>الأزرق للبنين، والوردي للبنات، والبنفسجي للمختلط. اضغط الصف لعرض طلابه.</p></div><span id="allStudentsCount" class="pill">0 طالب</span></div><div class="field" style="margin-bottom:13px"><label for="globalSearch">بحث في جميع طلاب الصفوف المكلّف بها</label><input id="globalSearch" type="search" placeholder="اكتب الاسم أو الكود لتسجيل الحالة" autocomplete="off"></div><div class="quick-day hidden" id="quickDay"><label for="quickDate">تاريخ التسجيل</label><input type="date" id="quickDate" autocomplete="off"><small id="quickDayHint"></small></div><div id="globalSearchResults" class="quick-results hidden"></div><div class="class-grid" id="classGrid"><div class="empty">جاري تحميل الصفوف...</div></div><div class="msh-tool-row"><button type="button" class="btn msh-tool-historic" id="historicDaysBtn">تحديد أيام</button><button type="button" class="btn msh-tool-ranking" id="rankingBtn">التصفية</button></div></section>
+  <section class="card hidden" id="dateCard"><div class="card-title"><div><h2 id="selectedClassTitle">تسجيل الحضور</h2><p id="classHint">اختر التاريخ ثم حدد حالة الطلاب.</p></div><span id="draftBadge" class="pill">لم يُحفظ بعد</span></div><div class="toolbar"><div class="field"><label for="attendanceDate">تاريخ الحضور (بتوقيت العراق)</label><input type="date" id="attendanceDate" autocomplete="off"></div><div class="field"><label for="searchBox">بحث داخل الصف وتسجيل الحالة</label><input type="search" id="searchBox" placeholder="ابحث بالاسم أو كود الطالب" autocomplete="off"></div></div><p id="dayMessage" class="warn hidden"></p><div class="day-actions" style="margin-top:12px"><button type="button" class="btn btn-neutral" id="allPresentBtn">تحديد الكل حاضر</button><button type="button" class="btn btn-neutral" id="todayBtn">الرجوع إلى اليوم</button><button type="button" class="btn btn-primary" id="reportPreviewBtn">معاينة تقرير هذا اليوم</button></div></section>
   <section class="card hidden" id="studentsCard"><div class="card-title"><div><h2>أسماء الطلاب وحالاتهم</h2><p>الحالة الافتراضية «حاضر»، غيّر فقط الطالب الغائب أو المتأخر أو المجاز أو الهارب.</p></div><span id="studentsNumber" class="pill">0 طالب</span></div><div class="summary" id="summary"></div><div class="state-filters" id="stateFilters" aria-label="تصفية حسب حالة الطالب"></div><div class="student-list" id="studentList" style="margin-top:13px"></div><div class="field" style="margin-top:16px"><label for="dayNotes">ملاحظات اليوم الخاصة بالصف</label><textarea id="dayNotes" maxlength="1500" placeholder="ملاحظات المشرف عن حضور هذا الصف في اليوم المحدد (اختياري)"></textarea></div><p id="saveInfo" class="save-note">التغييرات تُحفظ كمسودة على هذا الجهاز؛ لا تُرسل إلى سجلات المدرسة إلا بعد الضغط على «حفظ» مع توفر الإنترنت.</p><div class="actions"><button class="btn btn-success" id="saveBtn" type="button">حفظ</button><button class="btn btn-neutral" id="printBtn" type="button">معاينة تقرير اليوم</button></div></section>
 <div id="savePreviewNotice" class="hidden" aria-live="polite"></div></main>
 <div id="reportModal" class="report-modal hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
@@ -218,7 +218,7 @@
 
 <!-- All confirmations are internal: never use native alert/confirm dialogs. -->
 <div class="msh-dialog-overlay hidden" id="mshConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="mshConfirmTitle"><div class="msh-dialog-card narrow"><div class="msh-dialog-title"><h3 id="mshConfirmTitle">تأكيد الإجراء</h3></div><p id="mshConfirmBody" class="msh-dialog-subtitle"></p><div class="msh-dialog-actions"><button type="button" class="btn btn-neutral" id="mshConfirmCancel">إلغاء</button><button type="button" class="btn btn-primary" id="mshConfirmAccept">نعم، تأكيد</button></div></div></div>
-<div class="msh-dialog-overlay hidden" id="historicOverlay" role="dialog" aria-modal="true" aria-labelledby="historicTitle"><div class="msh-dialog-card"><div class="msh-dialog-title"><h3 id="historicTitle">تحديد الأيام السابقة وتسجيل الحضور</h3><button type="button" id="historicClose" aria-label="إغلاق">×</button></div><p class="msh-dialog-subtitle">اختر الصفوف والأيام التي لم تكن سجلاتها مطبوعة أو محفوظة. سيُسجّل «حاضر» للطلاب الذين ليس لديهم سجل لذلك اليوم فقط، ولن تُمس أي حالة غياب أو تأخير أو إجازة أو هروب محفوظة.</p><strong class="msh-dialog-label">الصفوف المكلّف بها المشرف</strong><div class="msh-selector-grid" id="historicClasses"></div><div class="msh-date-controls"><label>من تاريخ<input type="date" id="historicFrom"></label><label>إلى تاريخ<input type="date" id="historicTo"></label></div><strong class="msh-dialog-label">الأيام المطلوب تسجيلها (الأحد إلى الخميس فقط)</strong><div class="msh-days-grid" id="historicDates"></div><p class="msh-dialog-note">لن تُنشأ سجلات الجمعة والسبت أو التواريخ المستقبلية. الموجود سابقًا يبقى كما هو. بعد الموافقة سيُحفظ الحضور في سجل كل طالب.</p><p id="historicProgress" class="msh-dialog-progress" role="status" aria-live="polite"></p><div class="msh-dialog-actions"><button type="button" class="btn btn-neutral" id="historicCancel">إلغاء</button><button type="button" class="btn btn-success" id="historicSave">تأكيد وحفظ الحضور</button></div></div></div>
+<div class="msh-dialog-overlay hidden" id="historicOverlay" role="dialog" aria-modal="true" aria-labelledby="historicTitle"><div class="msh-dialog-card"><div class="msh-dialog-title"><h3 id="historicTitle">تحديد الأيام وتسجيل الحضور</h3><button type="button" id="historicClose" aria-label="إغلاق">×</button></div><p class="msh-dialog-subtitle">اختر الصفوف والأيام التي لم تكن سجلاتها مطبوعة أو محفوظة. سيُسجّل «حاضر» للطلاب الذين ليس لديهم سجل لذلك اليوم فقط، ولن تُمس أي حالة غياب أو تأخير أو إجازة أو هروب محفوظة.</p><strong class="msh-dialog-label">الصفوف المكلّف بها المشرف</strong><div class="msh-selector-grid" id="historicClasses"></div><div class="msh-date-controls"><label>من تاريخ<input type="date" id="historicFrom" autocomplete="off"></label><label>إلى تاريخ<input type="date" id="historicTo" autocomplete="off"></label></div><strong class="msh-dialog-label">الأيام المطلوب تسجيلها (الأحد إلى الخميس فقط)</strong><div class="msh-days-grid" id="historicDates"></div><p class="msh-dialog-note">لن تُنشأ سجلات الجمعة والسبت. الموجود سابقًا يبقى كما هو. بعد الموافقة سيُحفظ الحضور في سجل كل طالب.</p><p id="historicProgress" class="msh-dialog-progress" role="status" aria-live="polite"></p><div class="msh-dialog-actions"><button type="button" class="btn btn-neutral" id="historicCancel">إلغاء</button><button type="button" class="btn btn-success" id="historicSave">تأكيد وحفظ الحضور</button></div></div></div>
 <div class="msh-dialog-overlay hidden" id="rankingOverlay" role="dialog" aria-modal="true" aria-labelledby="rankingTitle"><div class="msh-dialog-card"><div class="msh-dialog-title"><h3 id="rankingTitle">التصفية حسب أعلى عدد حالات</h3><button type="button" id="rankingClose" aria-label="إغلاق">×</button></div><p class="msh-dialog-subtitle">اختر الصف والحالة. ستظهر أعداد الحالات المحفوظة لكل طالب، واضغط على اسم الطالب لعرض <strong>تواريخ الغياب أو الإجازة أو التأخير أو الهروب</strong> بالتفصيل. الأعداد من سجل المدرسة المحفوظ، وليست من المسودة المحلية.</p><label class="msh-dialog-label" for="rankingClass">الصف</label><select class="msh-ranking-class" id="rankingClass"></select><div class="msh-ranking-date-grid"><label for="rankingFrom">من تاريخ (اختياري)<input type="date" id="rankingFrom"></label><label for="rankingTo">إلى تاريخ (اختياري)<input type="date" id="rankingTo"></label></div><div class="msh-ranking-overview" id="rankingOverview" aria-live="polite"></div><div class="msh-ranking-tabs" id="rankingTabs"><button class="msh-ranking-tab active" data-ranking="absent" type="button">الأعلى غيابًا</button><button class="msh-ranking-tab" data-ranking="late" type="button">الأعلى تأخيرًا</button><button class="msh-ranking-tab" data-ranking="excused" type="button">الأعلى إجازةً</button><button class="msh-ranking-tab" data-ranking="escape" type="button">الأعلى هروبًا</button></div><p class="msh-dialog-progress" id="rankingProgress" role="status" aria-live="polite"></p><div class="msh-ranking-results" id="rankingResults"></div><div class="msh-dialog-actions"><button type="button" class="btn btn-neutral" id="rankingDismiss">إغلاق</button><button type="button" class="btn btn-primary" id="rankingReload">تحديث النتائج</button></div></div></div>
 <script>
 
@@ -289,7 +289,7 @@ function setBanner(message,type='info'){$('connectionStatus').className='status 
 function iraqNowParts(){const x=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Baghdad',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const p=Object.fromEntries(x.map(i=>[i.type,i.value]));return [p.year,p.month,p.day]}
 function todayKey(){return iraqNowParts().join('-')}
 function weekDay(k){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return -1;const d=new Date(k+'T12:00:00Z');return Number.isNaN(d.getTime())||d.toISOString().slice(0,10)!==k?-1:d.getUTCDay()}
-function validSchoolDay(k){const day=weekDay(k);return day>=0&&day!==5&&day!==6&&k<=todayKey()}
+function validSchoolDay(k){const day=weekDay(k);return day>=0&&day!==5&&day!==6}
 function classGender(c){const x=norm(c?.gender||c?.type||'');if(['female','f','girl','girls','اناث','إناث','أنثى','انثى','بنات','بنت'].includes(x))return 'female';if(['mixed','mix','مختلط','مختلطة'].includes(x))return 'mixed';return 'male'}
 function studentGender(x){const t=norm(x);return ['female','f','girl','girls','اناث','إناث','أنثى','انثى','بنات','بنت'].includes(t)?'female':'male'}
 function className(id){return classes[id]?.name||classes[id]?.title||id}
@@ -328,7 +328,7 @@ function quickCard(s,openButton=false){
 function paintQuickCards(){
  const date=$('attendanceDate').value,valid=validSchoolDay(date);
  const hint=$('quickDayHint');
- hint.textContent=!valid?'اختر يوم دوام من الأحد إلى الخميس حتى تاريخ اليوم.':!navigator.onLine?'دون إنترنت، يُحفظ الاختيار كمسودة على هذا الجهاز.':'اضغط على الحالة لحفظها فورًا للطالب وحده في التاريخ المحدد.';
+ hint.textContent=!valid?'اختر يوم دوام من الأحد إلى الخميس.':!navigator.onLine?'دون إنترنت، يُحفظ الاختيار كمسودة على هذا الجهاز.':'اضغط على الحالة لحفظها فورًا للطالب وحده في التاريخ المحدد.';
  document.querySelectorAll('.quick-card').forEach(card=>{
   const {quickClass:id,quickCode:code,quickDate:day}=card.dataset;
   const key=quickKey(id,day,code),pending=quickPending.get(key);
@@ -538,7 +538,7 @@ async function loadDay(){
  confirmedDay.clear();confirmedNote='';individualDraft={};quickResults.clear();
  const day=weekDay(date),assigned=availableStudents(id);
  $('dayMessage').classList.toggle('hidden',validSchoolDay(date));
- $('dayMessage').textContent=day===5||day===6?'الجمعة والسبت عطلة، لا يمكن تسجيل الحضور لهذين اليومين.':day<0?'التاريخ غير صحيح.':date>todayKey()?'لا يمكن تسجيل حضور تاريخ مستقبلي.':'';
+ $('dayMessage').textContent=day===5||day===6?'الجمعة والسبت عطلة، لا يمكن تسجيل الحضور لهذين اليومين.':day<0?'التاريخ غير صحيح.':'';
  recordStatuses=Object.fromEntries(assigned.map(s=>[s.code,'present']));
  dayNotes='';dirty=false;currentlySaved=false;$('dayNotes').value='';
  renderAll();searchAssignedStudents();
@@ -606,7 +606,7 @@ async function saveDraft(){
 }
 function markDirty(){dirty=true;currentlySaved=false;updatePreviewGate();saveDraft();}
 $('dayNotes').addEventListener('input',()=>{dayNotes=$('dayNotes').value;markDirty();$('draftBadge').textContent='مسودة محلية لم تُرسل';$('saveInfo').textContent='الملاحظات محفوظة محليًا، ولحفظها في النظام اضغط حفظ عند توفر الإنترنت.'});
-for(const id of ['attendanceDate','quickDate']){$(id).max=todayKey();$(id).value=todayKey()}
+$('attendanceDate').value=$('quickDate').value=todayKey();
 async function selectAttendanceDay(date){
  if(saving||quickPending.size)return;
  $('attendanceDate').value=date;$('quickDate').value=date;quickResults.clear();
@@ -636,7 +636,7 @@ $('saveBtn').addEventListener('click',async()=>{if(saving||quickPending.size||da
  confirmedDay.clear();quickResults.clear();rankingCounts=null;
  for(const s of localRoster)confirmedDay.set(s.code,recordStatuses[s.code]||'present');
  await saveDraft();notify('تم الحفظ بنجاح. جميع حالات هذا اليوم محفوظة.');setBanner('تم حفظ سجلات اليوم بنجاح.','success')
- }catch(e){console.error('ATTENDANCE_SAVE_FAILED',e);dirty=true;await saveDraft();notify(e.message==='PERMISSION_CHANGED'?'تم تغيير صلاحيات المشرف؛ لم يتم الحفظ.':e.message==='INVALID_DAY'?'الجمعة والسبت أو التاريخ المستقبلي غير مسموح.':'تعذر الحفظ في قاعدة البيانات. المسودة موجودة على الجهاز، حاول عند توفر الإنترنت.');setBanner('لم يتم تأكيد حفظ السجلات؛ المسودة محفوظة محليًا.','error')}
+ }catch(e){console.error('ATTENDANCE_SAVE_FAILED',e);dirty=true;await saveDraft();notify(e.message==='PERMISSION_CHANGED'?'تم تغيير صلاحيات المشرف؛ لم يتم الحفظ.':e.message==='INVALID_DAY'?'اختر يوم دوام من الأحد إلى الخميس.':'تعذر الحفظ في قاعدة البيانات. المسودة موجودة على الجهاز، حاول عند توفر الإنترنت.');setBanner('لم يتم تأكيد حفظ السجلات؛ المسودة محفوظة محليًا.','error')}
  finally{saving=false;$('saveBtn').textContent='حفظ';renderAll()}
 });
 /* تقرير يومي بصيغة PNG مع نسخة مطابقة للطباعة. */
@@ -1070,8 +1070,7 @@ function historicSelected(){
 $('historicDaysBtn').addEventListener('click',()=>{
  if(!assignedIds.length){notify('لا توجد صفوف مخصصة لك');return}
  $('historicClasses').innerHTML=assignedIds.filter(id=>classes[id]).map(id=>`<label class="msh-class-choice"><input type="checkbox" value="${esc(id)}" ${id===currentClass?'checked':''}><span>${esc(className(id))} — ${availableStudents(id).length} طالب</span></label>`).join('');
- const today=todayKey();$('historicTo').max=today;$('historicFrom').max=today;
- $('historicTo').value=today;$('historicFrom').value=dateAddDays(today,-6);
+ $('historicFrom').value=$('historicTo').value=todayKey();
  $('historicProgress').textContent='';$('historicSave').disabled=false;historicShowDates();mshOpenDialog('historicOverlay');
 });
 $('historicFrom').addEventListener('change',historicShowDates);
@@ -1088,10 +1087,10 @@ $('historicSave').addEventListener('click',async()=>{
  if(days.length>45){notify('يمكن اعتماد 45 يوم دوام كحد أقصى في العملية الواحدة');return}
  if(!navigator.onLine){notify('الحفظ يحتاج اتصالًا بالإنترنت');return}
  if(!onlineVerified){notify('حدّث بيانات المشرف عبر الإنترنت قبل الحفظ');return}
- if(dirty||Object.keys(individualDraft).length){notify('لديك تغييرات غير محفوظة في الصف المفتوح. احفظها قبل تحديد الأيام السابقة.');return}
+ if(dirty||Object.keys(individualDraft).length){notify('لديك تغييرات غير محفوظة في الصف المفتوح. احفظها قبل تحديد الأيام.');return}
  const roster=ids.flatMap(id=>availableStudents(id));
  if(!roster.length){notify('الصفوف المحددة لا تحتوي على طلاب');return}
- if(!await mshAskConfirm(`سيُسجَّل جميع الطلاب في ${ids.length} صفوف «حاضر» في ${days.length} يومًا محددًا، فقط عندما لا يوجد سجل سابق للطالب في ذلك اليوم. السجلات القديمة لن تتغير. هل تريد المتابعة؟`,'تأكيد الحضور للأيام السابقة','نعم، حفظ الأيام'))return;
+ if(!await mshAskConfirm(`سيُسجَّل جميع الطلاب في ${ids.length} صفوف «حاضر» في ${days.length} يومًا محددًا، فقط عندما لا يوجد سجل سابق للطالب في ذلك اليوم. السجلات القديمة لن تتغير. هل تريد المتابعة؟`,'تأكيد الحضور للأيام المحددة','نعم، حفظ الأيام'))return;
  historicBusy=true;$('historicSave').disabled=true;$('historicCancel').disabled=true;$('historicClose').disabled=true;
  $('historicProgress').textContent='جاري التحقق من صلاحية المشرف وقراءة السجلات القديمة...';
  let saved=0,skipped=0,completed=0;
@@ -1126,7 +1125,7 @@ $('historicSave').addEventListener('click',async()=>{
   if(!items.length){notify('كل الأيام المختارة محفوظة سابقًا. لم يتم تغيير أي سجل.');return}
   // Keep writes bounded: report partial progress if any batch fails; no overwrite of known records.
   const sessionEntries=Array.from(sessions,([k,count])=>{const [id,date]=k.split('|');return [`attendanceSessions/${date}/historic_${now}_${encodeURIComponent(id).replace(/%/g,'_')}`,
-    {date,recordedAt:now,recordedBy:session.code,recordedByName:supervisor.name||'',classId:id,className:className(id),totalStudents:availableStudents(id).length,presentCount:count,absentCount:0,excusedCount:0,lateCount:0,escapeCount:0,method:'historical_bulk_present',historical:true,note:'إكمال الأيام السابقة للطلاب الذين ليس لديهم سجل محفوظ'}]});
+    {date,recordedAt:now,recordedBy:session.code,recordedByName:supervisor.name||'',classId:id,className:className(id),totalStudents:availableStudents(id).length,presentCount:count,absentCount:0,excusedCount:0,lateCount:0,escapeCount:0,method:'historical_bulk_present',historical:true,note:'تسجيل الأيام المحددة للطلاب الذين ليس لديهم سجل محفوظ'}]});
   // Write session markers only after all attendance chunks succeed.
   const chunkSize=180;
   for(let pos=0;pos<items.length;pos+=chunkSize){
@@ -1256,7 +1255,9 @@ $('logoutBtn').onclick=async()=>{
 };
 // عند الرجوع بسهم المتصفح بعد الخروج لا نعرض بيانات المشرف المخزنة في الصفحة.
 window.addEventListener('pageshow',event=>{
- if(event.persisted&&!sessionFromStorage().code){location.replace('index.html')}
+ if(!event.persisted)return;
+ if(!sessionFromStorage().code){location.replace('index.html');return}
+ if(!dirty&&!Object.keys(individualDraft).length&&!historicBusy&&$('attendanceDate').value!==todayKey())selectAttendanceDay(todayKey())
 });
 (async()=>{try{await initData();installShell().catch(console.warn)}catch(e){console.error('INIT_FATAL',e);stopLoading();setBanner('تعذر فتح المنصة، تأكد من إعدادات المتصفح أو الاتصال.','error')}})();
 </script>
