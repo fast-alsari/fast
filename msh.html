@@ -185,6 +185,26 @@
 .quick-feedback[data-type="error"]{color:#b62443}
 @media(max-width:500px){.quick-card{padding:12px 10px 9px}.quick-choices{gap:5px}.quick-choice{font-size:12px;gap:3px}.quick-day{gap:6px 10px}.quick-day input{flex:1;min-width:130px}.quick-day small{width:100%}}
 @media(max-width:350px){.quick-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.quick-foot{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.quick-foot .quick-feedback{flex:1 1 128px;min-width:0}
+.period-open{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:6px 11px;border-radius:10px;border:1px solid #c9def5;background:#f3f8ff;color:#0753b5;font-size:12px;font-weight:800}
+.period-open:hover{background:#e7f1ff}
+.period-open svg{flex:none}
+.period-student{display:grid;gap:4px;padding:12px 14px;border-radius:13px;background:#edf5ff;line-height:1.65;overflow-wrap:anywhere}
+.period-student strong{font-size:15px;color:#11365e}
+.period-student span{font-size:12px;color:#245381;font-weight:700}
+#periodOverlay .msh-date-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+#periodOverlay .msh-date-controls label{min-width:0;font-size:12px}
+#periodOverlay input{min-width:0;text-align:center;font-size:14px;font-weight:700;direction:ltr;padding:6px}
+#periodOverlay .msh-dialog-label{font-size:12px}
+#periodChoices{margin-top:8px}
+#periodChoices [data-pick="escape"]{--tone:#6b39a5;--soft:#f3ebff;--edge:#dcc7f9}
+.period-count,#periodMessage{font-size:12px;line-height:1.8;font-weight:700;margin-top:8px;color:#425d7c}
+.period-count{color:#086446}
+#periodMessage:empty{display:none}
+#periodOverlay [data-error="true"]{color:#ad1c38}
+#periodOverlay .btn{font-size:13px}
+@media(max-width:375px){#periodOverlay .msh-date-controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -215,6 +235,33 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="overlay hidden" id="unlockOverlay"><div class="dialog"><h3>فتح نسخة الحضور المحفوظة</h3><p>لا يوجد اتصال أو جلسة دخول فعالة. أدخل كود مشرف الحضور نفسه لعرض صفوفه التي نزلت على هذا الجهاز سابقًا. عند توفر الإنترنت يجب تسجيل الدخول بالطريقة المعتادة.</p><input id="offlineCode" type="text" placeholder="كود المشرف" autocomplete="off" spellcheck="false"><div class="actions"><button id="offlineUnlockBtn" type="button" class="btn btn-primary">عرض النسخة المحفوظة</button><button id="offlineCancelBtn" type="button" class="btn btn-neutral">رجوع للدخول</button></div><p class="help">هذا وضع عمل محلي، وليس تحققًا أمنيًا من هوية المستخدم. استخدمه فقط على جهاز المشرف الموثوق.</p></div></div>
+
+<div class="msh-dialog-overlay hidden" id="periodOverlay" role="dialog" aria-modal="true" aria-labelledby="periodTitle" aria-describedby="periodName periodClass">
+ <div class="msh-dialog-card narrow">
+  <div class="msh-dialog-title">
+   <h3 id="periodTitle">تسجيل حالة لفترة</h3>
+   <button type="button" id="periodClose" aria-label="إغلاق">×</button>
+  </div>
+  <div class="period-student"><strong id="periodName"></strong><span id="periodClass"></span></div>
+  <div class="msh-date-controls">
+   <label>من تاريخ<input type="date" id="periodFrom" autocomplete="off" required></label>
+   <label>إلى تاريخ<input type="date" id="periodTo" autocomplete="off" required></label>
+  </div>
+  <div class="period-count" id="periodCount" role="status"></div>
+  <div class="msh-dialog-label" id="periodStatusLabel">اختر الحالة للفترة المحددة</div>
+  <div class="quick-choices" id="periodChoices" role="group" aria-labelledby="periodStatusLabel">
+   <button type="button" class="quick-choice" data-pick="excused" aria-pressed="false">مجاز</button>
+   <button type="button" class="quick-choice" data-pick="absent" aria-pressed="false">غائب</button>
+   <button type="button" class="quick-choice" data-pick="escape" aria-pressed="false">هارب</button>
+   <button type="button" class="quick-choice" data-pick="late" aria-pressed="false">متأخر</button>
+  </div>
+  <div id="periodMessage" role="status" aria-live="polite"></div>
+  <div class="msh-dialog-actions">
+   <button type="button" class="btn btn-primary" id="periodSave" disabled>مراجعة وحفظ</button>
+   <button type="button" class="btn btn-neutral" id="periodCancel">إلغاء</button>
+  </div>
+ </div>
+</div>
 
 <!-- All confirmations are internal: never use native alert/confirm dialogs. -->
 <div class="msh-dialog-overlay hidden" id="mshConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="mshConfirmTitle"><div class="msh-dialog-card narrow"><div class="msh-dialog-title"><h3 id="mshConfirmTitle">تأكيد الإجراء</h3></div><p id="mshConfirmBody" class="msh-dialog-subtitle"></p><div class="msh-dialog-actions"><button type="button" class="btn btn-neutral" id="mshConfirmCancel">إلغاء</button><button type="button" class="btn btn-primary" id="mshConfirmAccept">نعم، تأكيد</button></div></div></div>
@@ -323,7 +370,11 @@ function quickCard(s,openButton=false){
    <div class="quick-meta"><b>${esc(className(id))}</b>${room?'<span>'+esc(room)+'</span>':''}<bdi dir="ltr">${esc(code)}</bdi></div>
   </div>${openButton?'<button type="button" class="quick-open" data-open-class>فتح الصف</button>':''}</div>
   <div role="group" class="quick-choices" aria-label="حالة ${title} في ${esc(date)}">${QUICK_STATES.map(st=>`<button type="button" data-pick="${st}" class="quick-choice" aria-pressed="false">${LABELS[st]}</button>`).join('')}</div>
-  <div class="quick-feedback" role="status" aria-live="polite"></div></article>`
+  <div class="quick-foot"><div class="quick-feedback" role="status" aria-live="polite"></div>
+   <button type="button" class="period-open" data-period-open aria-haspopup="dialog" aria-controls="periodOverlay" aria-label="تحديد فترة للطالب ${title}">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 15h4m3 0h3"/></svg>تحديد فترة
+   </button>
+  </div></article>`
 }
 function paintQuickCards(){
  const date=$('attendanceDate').value,valid=validSchoolDay(date);
@@ -358,6 +409,7 @@ function syncSaveControls(){
  $('allPresentBtn').disabled=busy||dayLoading||!validSchoolDay(currentDate);
  $('saveBtn').disabled=busy||dayLoading||!navigator.onLine||dayReadFailed||!validSchoolDay(currentDate);
  document.querySelectorAll('[data-class],[data-open-class]').forEach(el=>el.disabled=busy);
+ document.querySelectorAll('[data-period-open]').forEach(el=>el.disabled=busy||dayLoading||historicBusy);
  document.querySelectorAll('select[data-student]').forEach(el=>el.disabled=busy||dayLoading||!validSchoolDay(currentDate));
  $('dayNotes').disabled=saving||dayLoading||!validSchoolDay(currentDate);
  updatePreviewGate();paintQuickCards()
@@ -403,10 +455,11 @@ function searchAssignedStudents(){
 }
 $('globalSearch').addEventListener('input',searchAssignedStudents);
 async function handleQuickClick(event){
- const button=event.target.closest('button[data-pick],button[data-open-class]');
+ const button=event.target.closest('button[data-pick],button[data-open-class],button[data-period-open]');
  if(!button||button.disabled)return;
  const card=button.closest('.quick-card');if(!card)return;
  const {quickCode:code,quickClass:id,quickDate:date}=card.dataset;
+ if(button.hasAttribute('data-period-open')){periodOpen(id,code,date,button);return}
  if(button.hasAttribute('data-open-class')){
   if(quickPending.size||saving)return;
   await openClass(id);
@@ -431,16 +484,29 @@ async function writeSingleAttendance(s,date,status,owner){
  if(old?.classId&&String(old.classId)!==id)throw Error('MOVED');
  if(!validSchoolDay(date)||session.code!==owner||sessionFromStorage().code!==owner||!assignedIds.includes(id))throw Error('PERMISSION_CHANGED');
  const student={...s,...enrolled,code,classId:id};
- const record=makeRecord(student,Date.now(),{date,status,note:''});
+ const updates={};
+ addAttendanceFields(updates,student,klass,who,date,status,old,Date.now());
+ await apiPatchRoot(updates)
+}
+function addAttendanceFields(updates,student,klass,who,date,status,old,when){
+ const id=String(student.classId),code=String(student.code);
+ const record=makeRecord(student,when,{date,status,note:''});
  record.className=klass.name||klass.title||className(id);
  record.recordedByName=who.name||supervisor.name||'';
  // Updating leaves preserves existing notes and any fields owned by the school.
  delete record.note;
  if(old?.isLate!==undefined)record.isLate=status==='late';
+ if(old?.isExcused!==undefined)record.isExcused=status==='excused';
+ if(old?.isPresent!==undefined)record.isPresent=status==='present';
  if(old?.isEscape!==undefined)record.isEscape=status==='escape';
- const updates={};
  for(const [field,value] of Object.entries(record))updates['attendance/'+code+'/'+date+'/'+field]=value;
- await apiPatchRoot(updates)
+}
+function applyConfirmedStatus(id,code,status){
+ recordStatuses[code]=status;
+ confirmedDay.set(code,status);delete individualDraft[code];
+ const roster=availableStudents(id);
+ dirty=dayNotes!==confirmedNote||roster.some(s=>!individualDraft[s.code]&&recordStatuses[s.code]!== (confirmedDay.get(s.code)||'present'));
+ currentlySaved=!dirty&&!Object.keys(individualDraft).length&&!dayReadFailed&&roster.length>0&&roster.every(s=>confirmedDay.has(s.code))
 }
 function mergeQuickDraft(id,code,date,status,online){
  const key=draftKey(id,date);
@@ -479,10 +545,7 @@ async function saveQuickAttendance(id,code,date,status){
    const priorStatus=recordStatuses[code],priorDraft=individualDraft[code],priorSaved=currentlySaved;
    recordStatuses[code]=status;
    if(online){
-    confirmedDay.set(code,status);delete individualDraft[code];
-    const roster=availableStudents(id);
-    dirty=dayNotes!==confirmedNote||roster.some(s=>!individualDraft[s.code]&&recordStatuses[s.code]!== (confirmedDay.get(s.code)||'present'));
-    currentlySaved=!dirty&&!Object.keys(individualDraft).length&&!dayReadFailed&&roster.length>0&&roster.every(s=>confirmedDay.has(s.code))
+    applyConfirmedStatus(id,code,status);
    }else{
     individualDraft[code]=status;currentlySaved=false
    }
@@ -512,6 +575,163 @@ async function saveQuickAttendance(id,code,date,status){
   else syncSaveControls()
  }
 }
+
+// One student's inclusive date range. The main attendance date stays unchanged.
+const periodLabels={excused:'مجاز',absent:'غائب',escape:'هارب',late:'متأخر'};
+let periodTarget=null,periodStatus='',periodBusy=false;
+function periodDates(){
+ const from=$('periodFrom').value,to=$('periodTo').value;
+ if(weekDay(from)<0||weekDay(to)<0)return {error:'حدّد تاريخ البداية والنهاية.'};
+ if(from>to)return {error:'يجب أن يكون تاريخ النهاية في يوم البداية أو بعده.'};
+ const start=Date.parse(from+'T12:00:00Z'),end=Date.parse(to+'T12:00:00Z'),span=(end-start)/86400000+1;
+ let count=Math.floor(span/7)*5;
+ for(let i=0;i<span%7;i++)if((weekDay(from)+i)%7<5)count++;
+ if(!count)return {error:'الفترة فيها جمعة أو سبت فقط. اختر فترة تشمل يوم دوام.'};
+ return {from,to,count,start,end}
+}
+function* periodSchoolDays(range){
+ for(let time=range.start;time<=range.end;time+=86400000){
+  const day=new Date(time).toISOString().slice(0,10);
+  if(validSchoolDay(day))yield day
+ }
+}
+function periodMessage(text,error=false){
+ $('periodMessage').textContent=text;$('periodMessage').dataset.error=String(error)
+}
+function periodRefresh(){
+ const range=periodDates();
+ $('periodCount').dataset.error=String(!!range.error);
+ $('periodCount').textContent=range.error||('عدد أيام الدوام '+range.count+' • تُستثنى الجمعة والسبت');
+ for(const b of $('periodChoices').querySelectorAll('[data-pick]')){
+  b.setAttribute('aria-pressed',String(b.dataset.pick===periodStatus));b.disabled=periodBusy
+ }
+ for(const id of ['periodClose','periodCancel','periodFrom','periodTo'])$(id).disabled=periodBusy;
+ $('periodSave').disabled=periodBusy||!!range.error||!periodStatus||!navigator.onLine;
+ if(!periodBusy)periodMessage(navigator.onLine?'':'اتصل بالإنترنت لتسجيل الفترة في سجل الطالب.',!navigator.onLine)
+}
+function periodOpen(id,code,date,button){
+ if(periodTarget||saving||historicBusy||quickPending.size||dayLoading)return;
+ const s=students.find(v=>String(v.code)===code&&String(v.classId)===id&&v.hidden!==true);
+ if(!s||!session.code||!validProfile(supervisor)||!assignedIds.includes(id)||!classes[id]||!code||/[.#$\/\[\]\u0000-\u001f]/.test(code)){
+  notify('تعذر التحقق من الطالب أو صفه. حدّث البيانات.');return
+ }
+ periodTarget={id,code,owner:session.code,student:s,button};periodStatus='';
+ $('periodName').textContent=s.name||code;
+ $('periodClass').textContent=className(id)+' • '+code;
+ $('periodFrom').value=$('periodTo').value=weekDay(date)>=0?date:todayKey();
+ periodRefresh();mshOpenDialog('periodOverlay');
+ document.querySelectorAll('body > main,body > header').forEach(el=>el.inert=true);
+ $('periodFrom').focus({preventScroll:true})
+}
+function periodClose(){
+ if(periodBusy||!periodTarget)return;
+ const {button}=periodTarget;
+ periodTarget=null;periodStatus='';mshCloseDialog('periodOverlay');
+ document.querySelectorAll('body > main,body > header').forEach(el=>el.inert=false);
+ if(button.isConnected)button.focus({preventScroll:true})
+}
+function periodVerify(target){
+ const {id,owner,code}=target;
+ if(target!==periodTarget||session.code!==owner||sessionFromStorage().code!==owner||!assignedIds.includes(id)||!validProfile(supervisor))throw Error('PERMISSION_CHANGED');
+ if(!classes[id]||!students.some(s=>String(s.code)===code&&String(s.classId)===id&&s.hidden!==true))throw Error('MOVED')
+}
+async function periodRead(target){
+ periodVerify(target);
+ const {id,owner,code}=target;
+ const who=await apiGet('users/'+safelyKey(owner));
+ if(!validProfile(who)||!normalAssigned(who).includes(id))throw Error('PERMISSION_CHANGED');
+ const [enrolled,klass,records]=await Promise.all([
+  apiGet('students/'+safelyKey(code)),apiGet('classes/'+safelyKey(id)),apiGet('attendance/'+safelyKey(code))
+ ]);
+ periodVerify(target);
+ if(!klass||!enrolled||enrolled.hidden===true||enrolled.deleted===true||String(enrolled.classId)!==id)throw Error('MOVED');
+ return {who,klass,student:{...target.student,...enrolled,code,classId:id},records:records||{}}
+}
+function periodExisting(records,range,id){
+ const result={};
+ for(const [date,record] of Object.entries(records)){
+  if(date<range.from||date>range.to||!validSchoolDay(date)||record==null)continue;
+  if(typeof record!=='object'||(record.classId!=null&&String(record.classId)!==''&&String(record.classId)!==id))throw Error('OTHER_CLASS');
+  result[date]=makeStatus(record)
+ }
+ return result
+}
+async function periodSave(){
+ const target=periodTarget,status=periodStatus,range=periodDates();
+ if(!target||periodBusy||saving||historicBusy||quickPending.size||dayLoading||range.error||!Object.prototype.hasOwnProperty.call(periodLabels,status)||!navigator.onLine)return;
+ const {id,code}=target,label=periodLabels[status];
+ periodBusy=true;saving=true;periodRefresh();syncSaveControls();
+ let committed=false,warning=false;
+ try{
+  periodMessage('جارٍ التحقق من سجلات الطالب…');
+  const first=await periodRead(target),existing=periodExisting(first.records,range,id);
+  const changes=Object.values(existing).filter(value=>value!==status).length;
+  const name=first.student.name||code;
+  const prompt='تسجيل «'+label+'» للطالب '+name+' ('+className(id)+') من '+range.from+' إلى '+range.to+'، لعدد '+range.count+' من أيام الدوام، باستثناء الجمعة والسبت.'+
+   (changes?' عدد الأيام التي ستتغيّر فيها الحالة المحفوظة '+changes+'.':'')+' تبقى الملاحظات محفوظة. هل تريد المتابعة؟';
+  $('periodOverlay').inert=true;
+  const ok=await mshAskConfirm(prompt,'تأكيد تسجيل الفترة','نعم، حفظ الفترة');
+  $('periodOverlay').inert=false;
+  if(!ok)return;
+  periodMessage('جارٍ حفظ الفترة…');
+  // Recheck assignments and affected records after confirmation, before the single atomic write.
+  const fresh=await periodRead(target),current=periodExisting(fresh.records,range,id);
+  if(Object.keys(existing).length!==Object.keys(current).length||Object.keys(existing).some(d=>existing[d]!==current[d])||first.student.name!==fresh.student.name)throw Error('CHANGED');
+  const updates={},now=Date.now();
+  for(const date of periodSchoolDays(range)){
+   addAttendanceFields(updates,fresh.student,fresh.klass,fresh.who,date,status,fresh.records[date],now)
+  }
+  periodVerify(target);
+  await apiPatchRoot(updates);
+  committed=true;rankingCounts=null;
+  const selected=$('attendanceDate').value;
+  for(const date of periodSchoolDays(range)){
+   if(session.code!==target.owner)break;
+   const key=quickKey(id,date,code);
+   if(date===selected)quickResults.set(key,{status,type:'saved',text:'تم الحفظ • '+label});
+   else quickResults.delete(key);
+   try{
+    if(currentClass===id&&currentDate===date){
+     applyConfirmedStatus(id,code,status);
+     if(store&&!(await saveDraft()))warning=true
+    }else if(store&&!(await mergeQuickDraft(id,code,date,status,true)))warning=true
+   }catch{warning=true}
+  }
+ }catch(e){
+  if(committed)warning=true;
+  else periodMessage({
+   PERMISSION_CHANGED:'تغيّرت صلاحيات المشرف. حدّث البيانات قبل الحفظ.',
+   MOVED:'تغيّر صف الطالب أو بياناته. حدّث قوائم الطلبة.',
+   OTHER_CLASS:'إحدى الحالات للفترة تخص صفًا آخر. اختر فترة تخص الصف الحالي فقط.',
+   CHANGED:'تغيّرت السجلات أثناء المراجعة. راجع الفترة وأكّدها مجددًا.'
+  }[e.message]||'لم يتأكد حفظ الفترة. تحقّق من الاتصال وأعد المحاولة.',true)
+ }finally{
+  $('periodOverlay').inert=false;periodBusy=false;saving=false;
+  if(committed){
+   periodClose();
+   if(currentClass===id)renderAll();
+   notify('تم حفظ «'+label+'» • '+(target.student.name||code)+' • عدد أيام الدوام '+range.count+(warning?' • تعذّر تحديث بعض المسودات المحلية.':''))
+  }else{
+   const msg=$('periodMessage');
+   const error=msg.dataset.error==='true'?msg.textContent:'';
+   periodRefresh();if(error)periodMessage(error,true);
+   $('periodSave').focus({preventScroll:true})
+  }
+  syncSaveControls()
+ }
+}
+for(const id of ['periodFrom','periodTo']){
+ $(id).addEventListener('input',periodRefresh);$(id).addEventListener('change',periodRefresh)
+}
+$('periodChoices').addEventListener('click',e=>{
+ const button=e.target.closest('button[data-pick]');if(!button||periodBusy)return;
+ periodStatus=button.dataset.pick;periodRefresh()
+});
+$('periodClose').addEventListener('click',periodClose);
+$('periodCancel').addEventListener('click',periodClose);
+$('periodSave').addEventListener('click',periodSave);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&periodTarget&&!periodBusy)periodClose()});
+for(const event of ['offline','online'])window.addEventListener(event,()=>{if(periodTarget&&!periodBusy)periodRefresh()});
 
 async function initData(){setLoading('جاري تحميل صفوف المشرف وطلابه...');session=sessionFromStorage();if(!session.code){stopLoading();if(navigator.onLine){location.replace('index.html');return}showOfflineUnlock();return}
  try{store=await idb();canCache=true}catch(e){console.warn('Offline IndexedDB unavailable',e);canCache=false}
