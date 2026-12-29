@@ -46,7 +46,12 @@ body.image-notice-open{overflow:hidden}
 .inc-chip{border:1px solid #dde7f1;background:#f2f7fc;color:#314f71;border-radius:8px;padding:6px 12px;min-height:32px;font-size:12px;font-weight:800;cursor:pointer}
 .inc-chip:hover,.inc-chip:focus-visible{border-color:#075fcf;color:#075fcf}
 .inc-counter{display:flex;direction:ltr;justify-content:flex-start;color:#6a7887;font-size:11px;margin:3px 0 15px;font-variant-numeric:tabular-nums}
-.inc-designs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.inc-design-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.inc-design-toolbar .inc-label{margin:0}
+.inc-theme-filter{min-height:34px;max-width:65%;padding:5px 9px;border:1px solid #d7e2ed;background:#f5f8fc;color:#344b64;border-radius:8px;font-size:12px;font-weight:700}
+.inc-designs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-height:289px;overflow:auto;overscroll-behavior:contain;padding:3px;background:#f7f9fc;border:1px solid #e4eaf1;border-radius:11px;align-content:start}
+.inc-design[hidden]{display:none!important}
+.inc-selected-design{font-size:11px;color:#51677c;line-height:1.5;margin:6px 0 0}
 .inc-design{padding:4px;border:1px solid #dfe6ee;background:#fff;border-radius:10px;min-width:0;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:5px}
 .inc-design[aria-pressed="true"]{border:2px solid #075fcf;background:#edf5ff;box-shadow:0 0 0 2px #075fcf12;padding:3px}
 .inc-design canvas{width:100%;height:auto;aspect-ratio:1;display:block;border-radius:6px}
@@ -70,6 +75,7 @@ body.image-notice-open{overflow:hidden}
  .inc-header{padding:12px 14px}.inc-header h3{font-size:15px}
  .inc-body{padding:14px;gap:16px;grid-template-columns:minmax(0,1fr)}
  .inc-preview-side{order:1}
+ .inc-designs{max-height:244px}
  .inc-foot{padding:10px 14px 12px}
  .inc-status{font-size:11px;margin-bottom:7px}
  .inc-actions button{font-size:12px;min-height:44px}
@@ -126,8 +132,18 @@ body.image-notice-open{overflow:hidden}
         <label class="inc-label" for="imageNoticeMessage">نص التبليغ</label>
         <textarea id="imageNoticeMessage" class="inc-textarea" maxlength="1200" placeholder="اكتب الكليشة هنا…" dir="auto"></textarea>
         <div class="inc-counter" id="imageNoticeCount">0 / 1200</div>
-        <div class="inc-label" id="imageNoticeDesignHeading">اختر التصميم</div>
+        <div class="inc-design-toolbar">
+          <div class="inc-label" id="imageNoticeDesignHeading">اختر من 25 تصميم</div>
+          <select class="inc-theme-filter" id="imageNoticeThemeFilter" aria-label="تصفية التصاميم">
+            <option value="all">جميع القوالب (25)</option>
+            <option value="official">رسمية</option>
+            <option value="urgent">عاجلة وتنبيهات</option>
+            <option value="elegant">فاخرة وهادئة</option>
+            <option value="modern">عصرية</option>
+          </select>
+        </div>
         <div class="inc-designs" id="imageNoticeDesigns" role="group" aria-labelledby="imageNoticeDesignHeading"></div>
+        <p class="inc-selected-design" id="imageNoticeSelectedDesign" aria-live="polite"></p>
       </div>
       <div class="inc-preview-side">
         <div class="inc-label">معاينة الصورة</div>
@@ -239,14 +255,31 @@ async function init(){try{if(!await verifyAdmin())return;PIC_AUTH_READY=true;$("
 /* Native square PNG artwork. No external renderer or base64 images in Firebase. */
 const PIC_SIZE=1800, PIC_BASE=1080;
 const PIC_THEMES=[
- {id:'official',name:'رسمي كحلي',kind:'frame',bg:['#102f58','#061a35'],accent:'#e3bd73',ink:'#fff8e9',head:'#fff5dd',footer:'#e7c885',line:'#ac7a33'},
- {id:'urgent',name:'عاجل أحمر',kind:'band',bg:['#fff8f6','#f5e7e3'],accent:'#b91d32',ink:'#321e25',head:'#fff8f6',footer:'#922033',line:'#d7a7a8',paper:'#fffdfc'},
- {id:'green',name:'أخضر ملكي',kind:'frame',bg:['#174b3b','#092f27'],accent:'#d8c591',ink:'#f6fff6',head:'#f1e9d3',footer:'#d8c591',line:'#82a78b'},
- {id:'modern',name:'أزرق حديث',kind:'modern',bg:['#126bc9','#09467f'],accent:'#0758b4',ink:'#183754',head:'#ffffff',footer:'#eff8ff',line:'#a8d8ff',paper:'#ffffff'},
- {id:'gold',name:'ذهبي فاخر',kind:'editorial',bg:['#fbf5e8','#eee0c4'],accent:'#97651b',ink:'#403020',head:'#6a471c',footer:'#6a471c',line:'#b78b45'},
- {id:'violet',name:'بنفسجي راقٍ',kind:'spotlight',bg:['#513777','#281b46'],accent:'#ead2ff',ink:'#ffffff',head:'#f5e8ff',footer:'#dcc8f4',line:'#a790ce'},
- {id:'teal',name:'أنيق تركوازي',kind:'editorial',bg:['#edf9f6','#d7eee9'],accent:'#12695f',ink:'#173f3d',head:'#135f59',footer:'#145b56',line:'#78b8ac'},
- {id:'charcoal',name:'أسود فضي',kind:'spotlight',bg:['#303b4a','#111923'],accent:'#d7e2f0',ink:'#f8fafc',head:'#f3f7fd',footer:'#c6d4e7',line:'#71859c'}
+ {id:'official',category:'official',name:'رسمي كحلي',kind:'frame',bg:['#102f58','#061a35'],accent:'#e3bd73',ink:'#fff8e9',head:'#fff5dd',footer:'#e7c885',line:'#ac7a33'},
+ {id:'urgent',category:'urgent',name:'عاجل أحمر',kind:'band',bg:['#fff8f6','#f5e7e3'],accent:'#b91d32',ink:'#321e25',head:'#fff8f6',footer:'#922033',line:'#d7a7a8',paper:'#fffdfc'},
+ {id:'green',category:'official',name:'أخضر ملكي',kind:'frame',bg:['#174b3b','#092f27'],accent:'#d8c591',ink:'#f6fff6',head:'#f1e9d3',footer:'#d8c591',line:'#82a78b'},
+ {id:'modern',category:'modern',name:'أزرق حديث',kind:'modern',bg:['#126bc9','#09467f'],accent:'#0758b4',ink:'#183754',head:'#ffffff',footer:'#eff8ff',line:'#a8d8ff',paper:'#ffffff'},
+ {id:'gold',category:'elegant',name:'ذهبي فاخر',kind:'editorial',bg:['#fbf5e8','#eee0c4'],accent:'#97651b',ink:'#403020',head:'#6a471c',footer:'#6a471c',line:'#b78b45'},
+ {id:'violet',category:'elegant',name:'بنفسجي راقٍ',kind:'spotlight',bg:['#513777','#281b46'],accent:'#ead2ff',ink:'#ffffff',head:'#f5e8ff',footer:'#dcc8f4',line:'#a790ce'},
+ {id:'teal',category:'modern',name:'أنيق تركوازي',kind:'editorial',bg:['#edf9f6','#d7eee9'],accent:'#12695f',ink:'#173f3d',head:'#135f59',footer:'#145b56',line:'#78b8ac'},
+ {id:'charcoal',category:'official',name:'أسود فضي',kind:'spotlight',bg:['#303b4a','#111923'],accent:'#d7e2f0',ink:'#f8fafc',head:'#f3f7fd',footer:'#c6d4e7',line:'#71859c'},
+ {id:'crimson',name:'خمري رسمي',category:'urgent',kind:'band',bg:['#fff6f5','#f4e0e5'],banner:['#511328','#951b48'],accent:'#8b2143',ink:'#3d2330',head:'#ffffff',footer:'#7e2544',line:'#cb90a7',paper:'#fffafb'},
+ {id:'amber',name:'تنبيه كهرماني',category:'urgent',kind:'alert',bg:['#fffbeb','#f9ecc3'],accent:'#8b5105',ink:'#3d2a12',head:'#714407',footer:'#714407',line:'#c38b25',paper:'#fffaf0'},
+ {id:'burgundy',name:'عنابي وذهبي',category:'elegant',kind:'ornate',bg:['#782d3e','#36101d'],accent:'#efd09b',ink:'#fff8ef',head:'#ffedcf',footer:'#f2d49e',line:'#d0a66e',fallbackInk:'#754123'},
+ {id:'white',name:'رسمي أبيض',category:'official',kind:'document',bg:['#ffffff','#f1f5fa'],accent:'#125095',ink:'#172d49',head:'#19456c',footer:'#19456c',line:'#6e94c0'},
+ {id:'institution',name:'كتاب إداري',category:'official',kind:'document',bg:['#fffdf7','#f1ede1'],accent:'#53613e',ink:'#323b2d',head:'#405137',footer:'#405137',line:'#9aab82'},
+ {id:'copper',name:'نحاسي تراثي',category:'elegant',kind:'ornate',bg:['#673f25','#2f2019'],accent:'#ffd6aa',ink:'#fff5ea',head:'#fff0dc',footer:'#f3c79a',line:'#ca9564',fallbackInk:'#6e4128'},
+ {id:'pearl',name:'لؤلؤي ناعم',category:'elegant',kind:'soft',bg:['#fffdfb','#e9eaf2'],accent:'#52577c',ink:'#2f344c',head:'#4b5272',footer:'#4b5272',line:'#a9abc8',wash:'#b8bad5'},
+ {id:'rose',name:'وردي هادئ',category:'elegant',kind:'soft',bg:['#fff5f6','#f3dce3'],accent:'#91435c',ink:'#482e3c',head:'#823a53',footer:'#823a53',line:'#d09cae',wash:'#e9b6c6'},
+ {id:'sky',name:'سماوي أنيق',category:'modern',kind:'split',bg:['#1377a4','#0f577e'],accent:'#0c628d',ink:'#193747',head:'#ffffff',footer:'#edfaff',line:'#b7e5f6',paper:'#f5fcff'},
+ {id:'indigo',name:'نيلي معاصر',category:'modern',kind:'split',bg:['#4b4fab','#262967'],accent:'#45468c',ink:'#262846',head:'#fffcff',footer:'#f2edff',line:'#bdb9ef',paper:'#faf9ff'},
+ {id:'petrol',name:'أزرق بترولي',category:'modern',kind:'wave',bg:['#0b6672','#123740'],accent:'#c0efed',ink:'#f3fffd',head:'#dbfffb',footer:'#bbefea',line:'#59a9ae',fallbackInk:'#17646c'},
+ {id:'mono',name:'أبيض وأسود',category:'official',kind:'document',bg:['#ffffff','#f0f0f0'],accent:'#262626',ink:'#252525',head:'#212121',footer:'#303030',line:'#8c8c8c'},
+ {id:'emerald',name:'زمردي فاخر',category:'elegant',kind:'arch',bg:['#145a48','#082f28'],accent:'#ead399',ink:'#f3fff8',head:'#fff3d5',footer:'#ebd69d',line:'#8ebba5',fallbackInk:'#155143'},
+ {id:'royal',name:'أزرق ملكي',category:'official',kind:'arch',bg:['#263e83','#102350'],accent:'#efd196',ink:'#ffffff',head:'#fff6e2',footer:'#f1d8a4',line:'#7a94ce',fallbackInk:'#28477c'},
+ {id:'coffee',name:'بني قهوة',category:'elegant',kind:'frame',bg:['#62402e','#30201a'],accent:'#eacd9f',ink:'#fff7eb',head:'#faebcd',footer:'#e9d2b0',line:'#b18c68'},
+ {id:'orange',name:'برتقالي عاجل',category:'urgent',kind:'alert',bg:['#fffaf3','#ffe5cf'],accent:'#a43c0d',ink:'#462a1b',head:'#963b16',footer:'#963b16',line:'#e49b60',paper:'#fffaf7'},
+ {id:'academic',name:'أخضر أكاديمي',category:'official',kind:'ribbon',bg:['#edf8f0','#dcece0'],accent:'#16583b',ink:'#213b2d',head:'#f8fff9',footer:'#164d35',line:'#8cbea0',paper:'#f9fffa',banner:['#25704a','#174c35']}
 ];
 const PIC_DEFAULT_STATUS='عند المشاركة سيظهر التبليغ رسمياً في المنصة لجميع الطلبة.';
 let PIC_AUTH_READY=false,PIC={open:false,theme:0,busy:false,dirty:true,version:0,blob:null,url:'',fallback:false,publication:null,opener:null,date:0},PIC_DEBOUNCE=0;
@@ -314,7 +347,7 @@ function picLogo(ctx,theme,useLogo){
  }
  if(!drawn){
   ctx.textAlign='center';ctx.textBaseline='middle';picFont(ctx,20,700);ctx.fillStyle=theme.accent;
-  if(theme.kind==='frame'||theme.kind==='spotlight')ctx.fillStyle='#23405d';
+  if(theme.fallbackInk)ctx.fillStyle=theme.fallbackInk;else if(theme.kind==='frame'||theme.kind==='spotlight')ctx.fillStyle='#23405d';
   ctx.fillText('التحدي',x,y)
  }
 }
@@ -332,7 +365,7 @@ function picPaint(canvas,snapshot,theme,res=PIC_SIZE,useLogo=true){
   for(const [cx,cy] of [[0,0],[1080,1080]])for(const r of [150,190,230,270]){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke()}
   ctx.globalAlpha=1
  }else if(theme.kind==='band'){
-  const banner=ctx.createLinearGradient(0,0,1080,215);banner.addColorStop(0,'#991d2b');banner.addColorStop(1,'#d83345');ctx.fillStyle=banner;ctx.fillRect(0,0,1080,210);
+  const banner=ctx.createLinearGradient(0,0,1080,215);banner.addColorStop(0,theme.banner?theme.banner[0]:'#991d2b');banner.addColorStop(1,theme.banner?theme.banner[1]:'#d83345');ctx.fillStyle=banner;ctx.fillRect(0,0,1080,210);
   picRect(ctx,45,223,990,691,24,theme.paper,null);
   ctx.fillStyle=theme.accent;ctx.fillRect(45,248,6,640);ctx.fillRect(1029,248,6,640)
  }else if(theme.kind==='modern'){
@@ -347,6 +380,83 @@ function picPaint(canvas,snapshot,theme,res=PIC_SIZE,useLogo=true){
    picLine(ctx,x,1000,x+(x<540?155:-155),1000,theme.line,3);
    picLine(ctx,x,1000,x,848,theme.line,3)
   }
+ }else if(theme.kind==='alert'){
+  // Colored tab and side rule, with an uncluttered white reading area.
+  picRect(ctx,34,34,1012,1012,20,null,theme.line,2);
+  picRect(ctx,57,223,966,693,22,theme.paper,theme.line,1.5);
+  picRect(ctx,57,247,11,641,5,theme.accent,null);
+  picRect(ctx,1012,247,11,641,5,theme.accent,null);
+  ctx.fillStyle=theme.accent;ctx.fillRect(0,0,1080,18);
+  for(let x=0;x<144;x+=27){
+   ctx.globalAlpha=.24;
+   ctx.beginPath();ctx.moveTo(x,18);ctx.lineTo(x+12,18);ctx.lineTo(x+44,50);ctx.lineTo(x+32,50);ctx.closePath();ctx.fill()
+  }
+  ctx.globalAlpha=1;
+ }else if(theme.kind==='document'){
+  // Formal academic stationery.
+  picRect(ctx,32,32,1016,1016,6,null,theme.line,1.4);
+  ctx.fillStyle=theme.accent;ctx.fillRect(32,32,1016,10);
+  picLine(ctx,92,218,988,218,theme.line,2);
+  picLine(ctx,83,245,83,908,theme.line,1);
+  picLine(ctx,997,245,997,908,theme.line,1);
+  picRect(ctx,508,44,64,5,2,theme.accent,null);
+ }else if(theme.kind==='ornate'){
+  picRect(ctx,28,28,1024,1024,10,null,theme.line,2.2);
+  for(const [x,y,sx,sy] of [[45,45,1,1],[1035,45,-1,1],[45,1035,1,-1],[1035,1035,-1,-1]]){
+   ctx.save();ctx.translate(x,y);ctx.scale(sx,sy);
+   ctx.strokeStyle=theme.accent;ctx.lineWidth=2.2;ctx.beginPath();
+   ctx.moveTo(0,146);ctx.lineTo(0,0);ctx.lineTo(146,0);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(16,104);ctx.lineTo(16,16);ctx.lineTo(104,16);ctx.stroke();
+   for(const d of [10,20]){
+    ctx.beginPath();ctx.moveTo(50,50-d);ctx.lineTo(50+d,50);ctx.lineTo(50,50+d);ctx.lineTo(50-d,50);ctx.closePath();ctx.stroke()
+   }
+   ctx.restore()
+  }
+  picLine(ctx,300,53,780,53,theme.line,1);
+ }else if(theme.kind==='soft'){
+  // Light overlapping curves, kept entirely outside the reading area.
+  ctx.save();ctx.globalAlpha=.28;ctx.fillStyle=theme.wash;
+  for(const [x,y,r] of [[0,0,220],[1080,1080,220],[1080,0,150],[0,1080,160]]){
+   ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+  }
+  ctx.restore();
+  picRect(ctx,36,36,1008,1008,46,null,theme.line,1.6);
+  picRect(ctx,64,224,952,692,27,'#ffffffb3',null);
+  picRect(ctx,488,240,104,5,3,theme.line,null);
+ }else if(theme.kind==='split'){
+  // A wide white reading card with a contrasting colored upper band.
+  ctx.globalAlpha=.15;ctx.fillStyle='#ffffff';
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(450,0);ctx.lineTo(190,220);ctx.lineTo(0,220);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(1080,0);ctx.lineTo(800,0);ctx.lineTo(1020,220);ctx.lineTo(1080,220);ctx.closePath();ctx.fill();
+  ctx.globalAlpha=1;
+  picRect(ctx,44,224,992,694,18,theme.paper,null);
+  picRect(ctx,455,224,170,8,4,theme.line,null);
+  picLine(ctx,69,256,69,886,theme.line,2);
+  picLine(ctx,1011,256,1011,886,theme.line,2);
+ }else if(theme.kind==='wave'){
+  ctx.save();ctx.globalAlpha=.22;ctx.fillStyle=theme.line;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(200,75,60,165,234,230);ctx.bezierCurveTo(90,183,20,252,0,295);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(1080,1080);ctx.bezierCurveTo(900,1010,1030,915,850,870);ctx.bezierCurveTo(1010,922,1070,805,1080,785);ctx.closePath();ctx.fill();ctx.restore();
+  picRect(ctx,35,35,1010,1010,33,null,theme.line,2);
+  picLine(ctx,105,218,975,218,theme.line,1.4);
+ }else if(theme.kind==='arch'){
+  // Architectural arc and restrained ornamental details.
+  picRect(ctx,29,29,1022,1022,20,null,theme.line,2.6);
+  for(const r of [205,223]){
+   ctx.beginPath();ctx.arc(540,-80,r,0,Math.PI);ctx.strokeStyle=theme.line;ctx.lineWidth=1.3;ctx.stroke()
+  }
+  for(const x of [75,1005]){
+   picLine(ctx,x,276,x,888,theme.line,2);
+   for(const y of [264,898]){
+    ctx.fillStyle=theme.accent;ctx.beginPath();ctx.moveTo(x,y-8);ctx.lineTo(x+8,y);ctx.lineTo(x,y+8);ctx.lineTo(x-8,y);ctx.closePath();ctx.fill()
+   }
+  }
+ }else if(theme.kind==='ribbon'){
+  const banner=ctx.createLinearGradient(0,0,1080,215);banner.addColorStop(0,theme.banner[0]);banner.addColorStop(1,theme.banner[1]);ctx.fillStyle=banner;ctx.fillRect(0,0,1080,220);
+  picRect(ctx,43,236,994,680,22,theme.paper,theme.line,1.5);
+  ctx.fillStyle=theme.accent;ctx.fillRect(43,274,12,590);ctx.fillRect(1025,274,12,590);
+  ctx.fillStyle=theme.line;ctx.beginPath();ctx.moveTo(0,220);ctx.lineTo(43,236);ctx.lineTo(43,220);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(1080,220);ctx.lineTo(1037,236);ctx.lineTo(1037,220);ctx.closePath();ctx.fill();
  }else{
   const gl=ctx.createRadialGradient(540,170,0,540,360,800);gl.addColorStop(0,theme.line+'4d');gl.addColorStop(1,theme.bg[1]+'00');ctx.fillStyle=gl;ctx.fillRect(0,0,1080,1080);
   picRect(ctx,31,31,1018,1018,25,null,theme.line,2);
@@ -386,7 +496,7 @@ function picNativeShare(blob){
 }
 function picControls(){
  const p=PIC.publication,freeze=PIC.busy||!!p;
- $('imageNoticeTitle').disabled=freeze;$('imageNoticeMessage').disabled=freeze;
+ $('imageNoticeTitle').disabled=freeze;$('imageNoticeMessage').disabled=freeze;$('imageNoticeThemeFilter').disabled=freeze;
  document.querySelectorAll('#imageNoticeDesigns button,#imageNoticeTitles button').forEach(b=>b.disabled=freeze);
  $('imageNoticeClose').disabled=PIC.busy;$('imageNoticeCancel').disabled=PIC.busy;
  $('imageNoticeCancel').textContent=p?'إغلاق':'إلغاء';
@@ -398,19 +508,38 @@ function picRelease(url,delayed=false){
  if(!url)return;if(delayed)setTimeout(()=>URL.revokeObjectURL(url),60000);else URL.revokeObjectURL(url)
 }
 function picSelect(index){
- if(PIC.busy||PIC.publication)return;
+ if(PIC.busy||PIC.publication||!PIC_THEMES[index])return;
  PIC.theme=index;
- document.querySelectorAll('.inc-design').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
+ document.querySelectorAll('.inc-design').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.themeIndex)===index)));
+ $('imageNoticeSelectedDesign').textContent='التصميم المختار: '+PIC_THEMES[index].name;
  picSchedule(true)
 }
+const PIC_THUMBS=new Map();
+let PIC_THUMB_KEY='';
+function picFilterThumbs(){
+ const f=$('imageNoticeThemeFilter').value,wrap=$('imageNoticeDesigns');
+ wrap.querySelectorAll('.inc-design').forEach(el=>{el.hidden=f!=='all'&&el.dataset.category!==f});
+ wrap.scrollTop=0
+}
 function picDrawThumbs(){
- const wrap=$('imageNoticeDesigns');wrap.innerHTML='';
+ const wrap=$('imageNoticeDesigns'),key=picDate(PIC.date)+'|'+(PIC_LOGO?.complete?PIC_LOGO.naturalWidth:0);
+ // Reuse small artwork thumbnails while switching filters or reopening the composer.
+ if(PIC_THUMB_KEY!==key){PIC_THUMBS.clear();PIC_THUMB_KEY=key}
+ const fragment=document.createDocumentFragment();
  PIC_THEMES.forEach((theme,i)=>{
-  const btn=document.createElement('button');btn.type='button';btn.className='inc-design';btn.setAttribute('aria-pressed',String(i===PIC.theme));btn.setAttribute('aria-label',theme.name);
-  const canvas=document.createElement('canvas'),name=document.createElement('span');name.textContent=theme.name;
-  picPaint(canvas,{title:'تنويه',message:'طلبتنا الأعزاء،\nيرجى متابعة التبليغات الرسمية.',date:PIC.date},theme,180);
-  btn.append(canvas,name);btn.addEventListener('click',()=>picSelect(i));wrap.append(btn)
- })
+  const btn=document.createElement('button');btn.type='button';btn.className='inc-design';btn.dataset.themeIndex=String(i);btn.dataset.category=theme.category;btn.setAttribute('aria-pressed',String(i===PIC.theme));btn.setAttribute('aria-label',theme.name);
+  let canvas=PIC_THUMBS.get(theme.id);
+  if(!canvas){
+   canvas=document.createElement('canvas');
+   picPaint(canvas,{title:'تنويه',message:'طلبتنا الأعزاء،\nيرجى متابعة التبليغات الرسمية.',date:PIC.date},theme,160);
+   PIC_THUMBS.set(theme.id,canvas)
+  }
+  const name=document.createElement('span');name.textContent=theme.name;
+  btn.append(canvas,name);btn.addEventListener('click',()=>picSelect(i));fragment.append(btn)
+ });
+ wrap.innerHTML='';wrap.append(fragment);
+ $('imageNoticeSelectedDesign').textContent='التصميم المختار: '+PIC_THEMES[PIC.theme].name;
+ picFilterThumbs()
 }
 function picRender(version,useLogo=true){
  if(!PIC.open||PIC.version!==version)return;
@@ -442,7 +571,7 @@ function openImageNotice(){
  if(!PIC_AUTH_READY)return toast('يرجى تسجيل الدخول من صفحة الإدارة.');
  if(PIC.open)return;
  PIC={open:true,theme:0,busy:false,dirty:true,version:PIC.version+1,blob:null,url:'',fallback:false,publication:null,opener:document.activeElement,date:Date.now()};
- $('imageNoticeTitle').value='';$('imageNoticeMessage').value='';
+ $('imageNoticeTitle').value='';$('imageNoticeMessage').value='';$('imageNoticeThemeFilter').value='all';
  $('imageNoticeOverlay').classList.add('show');document.body.classList.add('image-notice-open');
  picStatus(PIC_DEFAULT_STATUS);picDrawThumbs();picSchedule(true);$('imageNoticeTitle').focus()
 }
@@ -514,6 +643,7 @@ $('imageNoticeCancel').addEventListener('click',closeImageNotice);
 $('imageNoticeShare').addEventListener('click',shareImageNotice);
 $('imageNoticeTitle').addEventListener('input',()=>picSchedule());
 $('imageNoticeMessage').addEventListener('input',()=>picSchedule());
+$('imageNoticeThemeFilter').addEventListener('change',picFilterThumbs);
 $('imageNoticeTitles').addEventListener('click',e=>{
  const b=e.target.closest('[data-image-title]');if(!b||PIC.busy||PIC.publication)return;
  $('imageNoticeTitle').value=b.dataset.imageTitle;picSchedule(true)
@@ -523,7 +653,7 @@ document.addEventListener('keydown',e=>{
  if(!PIC.open)return;
  if(e.key==='Escape'){e.preventDefault();closeImageNotice();return}
  if(e.key==='Tab'){
-  const focusable=[...$('imageNoticeOverlay').querySelectorAll('button,input,textarea')].filter(el=>!el.disabled&&el.getClientRects().length);
+  const focusable=[...$('imageNoticeOverlay').querySelectorAll('button,input,textarea,select')].filter(el=>!el.disabled&&el.getClientRects().length);
   if(!focusable.length)return;
   const first=focusable[0],last=focusable[focusable.length-1];
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
