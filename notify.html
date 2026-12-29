@@ -21,11 +21,65 @@
 .confirm-delete{background:#d92d20;color:#fff}
 .confirm-delete:disabled{opacity:.55;cursor:default}
 
+/* Image notice composer — separate from the existing text notices. */
+.notice-create-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.notice-create-head .image-open{display:inline-flex;align-items:center;gap:7px;font-size:12px;background:#e8f2ff;color:#075fcf;border:1px solid #bed9fc;min-height:40px;padding-inline:14px}
+.image-open:disabled{opacity:.5;cursor:default}
+.image-open .image-icon{width:18px;height:18px;border:1.6px solid currentColor;border-radius:4px;position:relative;overflow:hidden}
+.image-icon:before{content:"";position:absolute;top:3px;right:3px;width:4px;height:4px;border-radius:50%;background:currentColor}
+.image-icon:after{content:"";position:absolute;width:11px;height:11px;background:currentColor;transform:rotate(45deg);bottom:-6px;left:2px}
+body.image-notice-open{overflow:hidden}
+.image-notice-overlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10010;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(19,40,69,.76)}
+.image-notice-overlay.show{display:flex}
+.image-notice-dialog{background:#fff;border-radius:22px;box-shadow:0 24px 70px #12274550;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);width:100%;max-width:960px;display:flex;flex-direction:column;overflow:hidden}
+.inc-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid #e0e8f0;flex:none}
+.inc-header h3{font-size:17px;line-height:1.5;color:#183653}
+.inc-header p{font-size:12px;color:#526881;margin-top:2px}
+.inc-close{width:37px;height:37px;border:1px solid #dce5ee;background:#f5f8fb;color:#334155;font-size:25px;line-height:1;border-radius:11px;cursor:pointer;flex:none}
+.inc-body{overflow-y:auto;overscroll-behavior:contain;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px;min-height:0}
+.inc-edit,.inc-preview-side{min-width:0}
+.inc-label{display:block;font-size:13px;font-weight:800;margin-bottom:7px;color:#243c57}
+.inc-input,.inc-textarea{padding:11px 12px;border:1px solid #d7e2ed;background:#fbfdff;border-radius:10px;width:100%;font:inherit;font-size:14px;line-height:1.7;outline:none;color:#172033}
+.inc-input:focus,.inc-textarea:focus{border-color:#2982e2;box-shadow:0 0 0 3px #075fcf16}
+.inc-textarea{min-height:146px;resize:vertical}
+.inc-title-choices{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 16px}
+.inc-chip{border:1px solid #dde7f1;background:#f2f7fc;color:#314f71;border-radius:8px;padding:6px 12px;min-height:32px;font-size:12px;font-weight:800;cursor:pointer}
+.inc-chip:hover,.inc-chip:focus-visible{border-color:#075fcf;color:#075fcf}
+.inc-counter{display:flex;direction:ltr;justify-content:flex-start;color:#6a7887;font-size:11px;margin:3px 0 15px;font-variant-numeric:tabular-nums}
+.inc-designs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.inc-design{padding:4px;border:1px solid #dfe6ee;background:#fff;border-radius:10px;min-width:0;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.inc-design[aria-pressed="true"]{border:2px solid #075fcf;background:#edf5ff;box-shadow:0 0 0 2px #075fcf12;padding:3px}
+.inc-design canvas{width:100%;height:auto;aspect-ratio:1;display:block;border-radius:6px}
+.inc-design span{font-size:10px;line-height:1.5;color:#344b64;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.inc-preview-shell{border:1px solid #dfe6ee;background:#eaf0f6;border-radius:14px;padding:11px;overflow:hidden}
+.inc-preview-img{width:100%;aspect-ratio:1;height:auto;object-fit:contain;display:block;box-shadow:0 5px 15px #13284523;border-radius:4px;background:#fff}
+.inc-preview-note{font-size:11px;color:#66768a;margin-top:9px;line-height:1.6;text-align:center}
+.inc-foot{flex:none;padding:13px 22px 15px;border-top:1px solid #e0e8f0;background:#fff}
+.inc-status{color:#344b64;font-size:12px;line-height:1.6;margin-bottom:10px}
+.inc-status.error{color:#b42318}.inc-status.success{color:#087b50}
+.inc-actions{display:grid;grid-template-columns:minmax(0,2fr) minmax(80px,1fr);gap:8px}
+.inc-actions button{min-height:46px;font-size:13px;font-weight:800;border-radius:11px}
+.inc-actions button:disabled{opacity:.55;cursor:default}
+.inc-actions .inc-share{color:#fff;background:linear-gradient(135deg,#0870e8,#0754b0)}
+.inc-actions .inc-cancel{background:#f0f4f8;color:#344b64;border:1px solid #dce5ee}
+.inc-design:disabled,.inc-chip:disabled,.inc-close:disabled{cursor:default;opacity:.65}
+.toast{z-index:10020}
+@media(max-width:650px){
+ .image-notice-overlay{padding:7px;align-items:center}
+ .image-notice-dialog{max-height:calc(100vh - 14px);max-height:calc(100dvh - 14px);border-radius:16px}
+ .inc-header{padding:12px 14px}.inc-header h3{font-size:15px}
+ .inc-body{padding:14px;gap:16px;grid-template-columns:minmax(0,1fr)}
+ .inc-preview-side{order:1}
+ .inc-foot{padding:10px 14px 12px}
+ .inc-status{font-size:11px;margin-bottom:7px}
+ .inc-actions button{font-size:12px;min-height:44px}
+}
+
 </style></head>
 <body>
 <header class="header"><div class="header-in"><div class="brand"><img src="logo.png" alt=""><div><h1>مدرسة التحدي الأهلية المختلطة</h1><p>قسم الحوكمة - التبليغات</p></div></div><div><button class="btn btn-soft" onclick="location.href='add.html'">الإدارة</button> <button class="btn btn-r" onclick="logout()">خروج</button></div></div></header>
 <main class="main"><section class="hero"><h2>التبليغات</h2><p>أي تبليغ تحفظه هنا يظهر تلقائياً في صفحة الطالب حسب الطالب أو الصف أو للجميع.</p></section>
-<section class="panel"><div class="panel-head"><h3>إرسال تبليغ</h3></div><div class="panel-body"><div class="form-grid">
+<section class="panel"><div class="panel-head notice-create-head"><h3>إرسال تبليغ</h3><button type="button" id="openImageNotice" class="btn image-open" disabled><span class="image-icon" aria-hidden="true"></span>تبليغ مصوّر</button></div><div class="panel-body"><div class="form-grid">
 <div class="field"><label>نوع المستلمين</label><select id="targetType"><option value="all">جميع الطلبة</option><option value="class">صف محدد</option><option value="student">طالب محدد</option></select></div>
 <div class="field"><label>الصف</label><select id="classId"><option value="">اختر الصف</option></select></div>
 <div class="field full"><label>الطالب</label><select id="studentCode"><option value="">اختر الطالب</option></select></div>
@@ -50,6 +104,44 @@
       <button type="button" class="confirm-cancel" onclick="closeDeleteAllConfirm()">إلغاء</button>
       <button id="confirmDeleteAllBtn" type="button" class="confirm-delete" onclick="deleteAllNotices()">حذف الجميع</button>
     </div>
+  </div>
+</div>
+
+<div id="imageNoticeOverlay" class="image-notice-overlay" role="dialog" aria-modal="true" aria-labelledby="imageNoticeHeading">
+  <div class="image-notice-dialog">
+    <header class="inc-header">
+      <div><h3 id="imageNoticeHeading">إنشاء تبليغ مصوّر</h3><p>المستلمون: جميع الطلبة</p></div>
+      <button id="imageNoticeClose" class="inc-close" type="button" aria-label="إلغاء">×</button>
+    </header>
+    <div class="inc-body">
+      <div class="inc-edit">
+        <label class="inc-label" for="imageNoticeTitle">عنوان التبليغ</label>
+        <input id="imageNoticeTitle" class="inc-input" maxlength="120" placeholder="اكتب العنوان الذي تريده">
+        <div class="inc-title-choices" id="imageNoticeTitles">
+          <button type="button" class="inc-chip" data-image-title="تنويه">تنويه</button>
+          <button type="button" class="inc-chip" data-image-title="تبليغ">تبليغ</button>
+          <button type="button" class="inc-chip" data-image-title="عاجل">عاجل</button>
+          <button type="button" class="inc-chip" data-image-title="هام">هام</button>
+        </div>
+        <label class="inc-label" for="imageNoticeMessage">نص التبليغ</label>
+        <textarea id="imageNoticeMessage" class="inc-textarea" maxlength="1200" placeholder="اكتب الكليشة هنا…" dir="auto"></textarea>
+        <div class="inc-counter" id="imageNoticeCount">0 / 1200</div>
+        <div class="inc-label" id="imageNoticeDesignHeading">اختر التصميم</div>
+        <div class="inc-designs" id="imageNoticeDesigns" role="group" aria-labelledby="imageNoticeDesignHeading"></div>
+      </div>
+      <div class="inc-preview-side">
+        <div class="inc-label">معاينة الصورة</div>
+        <div class="inc-preview-shell"><img class="inc-preview-img" id="imageNoticePreview" alt="معاينة التبليغ المصوّر"></div>
+        <p class="inc-preview-note">صورة مربعة PNG عالية الدقة — 1800 × 1800</p>
+      </div>
+    </div>
+    <footer class="inc-foot">
+      <p class="inc-status" id="imageNoticeStatus" role="status" aria-live="polite">عند المشاركة سيظهر التبليغ رسمياً في المنصة لجميع الطلبة.</p>
+      <div class="inc-actions">
+        <button type="button" id="imageNoticeShare" class="btn inc-share" disabled>مشاركة ونشر التبليغ</button>
+        <button type="button" id="imageNoticeCancel" class="btn inc-cancel">إلغاء</button>
+      </div>
+    </footer>
   </div>
 </div>
 
@@ -143,6 +235,302 @@ async function deleteAllNotices(){
 $("deleteAllConfirm").addEventListener("click",e=>{
  if(e.target===$("deleteAllConfirm"))closeDeleteAllConfirm()
 });
-async function init(){if(!await verifyAdmin())return;try{const[s,c,n]=await Promise.all([dbGet("students"),dbGet("classes"),dbGet("notifications")]);STUDENTS=s||{};CLASSES=c||{};NOTICES=n||{};fill()}catch(e){console.error(e);toast("تعذر تحميل البيانات")}}
+async function init(){try{if(!await verifyAdmin())return;PIC_AUTH_READY=true;$("openImageNotice").disabled=false;const[s,c,n]=await Promise.all([dbGet("students"),dbGet("classes"),dbGet("notifications")]);STUDENTS=s||{};CLASSES=c||{};NOTICES=n||{};fill()}catch(e){console.error(e);toast("تعذر تحميل البيانات")}}
+/* Native square PNG artwork. No external renderer or base64 images in Firebase. */
+const PIC_SIZE=1800, PIC_BASE=1080;
+const PIC_THEMES=[
+ {id:'official',name:'رسمي كحلي',kind:'frame',bg:['#102f58','#061a35'],accent:'#e3bd73',ink:'#fff8e9',head:'#fff5dd',footer:'#e7c885',line:'#ac7a33'},
+ {id:'urgent',name:'عاجل أحمر',kind:'band',bg:['#fff8f6','#f5e7e3'],accent:'#b91d32',ink:'#321e25',head:'#fff8f6',footer:'#922033',line:'#d7a7a8',paper:'#fffdfc'},
+ {id:'green',name:'أخضر ملكي',kind:'frame',bg:['#174b3b','#092f27'],accent:'#d8c591',ink:'#f6fff6',head:'#f1e9d3',footer:'#d8c591',line:'#82a78b'},
+ {id:'modern',name:'أزرق حديث',kind:'modern',bg:['#126bc9','#09467f'],accent:'#0758b4',ink:'#183754',head:'#ffffff',footer:'#eff8ff',line:'#a8d8ff',paper:'#ffffff'},
+ {id:'gold',name:'ذهبي فاخر',kind:'editorial',bg:['#fbf5e8','#eee0c4'],accent:'#97651b',ink:'#403020',head:'#6a471c',footer:'#6a471c',line:'#b78b45'},
+ {id:'violet',name:'بنفسجي راقٍ',kind:'spotlight',bg:['#513777','#281b46'],accent:'#ead2ff',ink:'#ffffff',head:'#f5e8ff',footer:'#dcc8f4',line:'#a790ce'},
+ {id:'teal',name:'أنيق تركوازي',kind:'editorial',bg:['#edf9f6','#d7eee9'],accent:'#12695f',ink:'#173f3d',head:'#135f59',footer:'#145b56',line:'#78b8ac'},
+ {id:'charcoal',name:'أسود فضي',kind:'spotlight',bg:['#303b4a','#111923'],accent:'#d7e2f0',ink:'#f8fafc',head:'#f3f7fd',footer:'#c6d4e7',line:'#71859c'}
+];
+const PIC_DEFAULT_STATUS='عند المشاركة سيظهر التبليغ رسمياً في المنصة لجميع الطلبة.';
+let PIC_AUTH_READY=false,PIC={open:false,theme:0,busy:false,dirty:true,version:0,blob:null,url:'',fallback:false,publication:null,opener:null,date:0},PIC_DEBOUNCE=0;
+const PIC_CANVAS=document.createElement('canvas');
+const PIC_LOGO=document.querySelector('.brand img');
+const PIC_FONT='"Tahoma","Arial","Noto Sans Arabic",sans-serif';
+function picRoundRect(ctx,x,y,w,h,r){
+ r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()
+}
+function picRect(ctx,x,y,w,h,r,fill,stroke,width=1){
+ picRoundRect(ctx,x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+}
+function picLine(ctx,x,y,x2,y2,color,w=2){
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()
+}
+function picFont(ctx,size,weight){ctx.font=weight+' '+size+'px '+PIC_FONT}
+function picWrap(ctx,value,width){
+ const lines=[];
+ for(const paragraph of String(value).replace(/\r\n?/g,'\n').split('\n')){
+  if(!paragraph.trim()){lines.push('');continue}
+  let line='';
+  for(const word of paragraph.trim().split(/\s+/)){
+   const next=line?line+' '+word:word;
+   if(ctx.measureText(next).width<=width){line=next;continue}
+   if(line){lines.push(line);line=''}
+   if(ctx.measureText(word).width<=width){line=word;continue}
+   // Very long unbroken tokens are wrapped safely rather than clipped.
+   let piece='';
+   const chars=typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter('ar',{granularity:'grapheme'}).segment(word),s=>s.segment):Array.from(word);
+   for(const char of chars){
+    if(piece&&ctx.measureText(piece+char).width>width){lines.push(piece);piece=char}else piece+=char
+   }
+   line=piece
+  }
+  if(line)lines.push(line)
+ }
+ return lines
+}
+function picFit(ctx,value,width,height,max,min,weight,leading){
+ for(let size=max;size>=min;size--){
+  picFont(ctx,size,weight);const lines=picWrap(ctx,value,width),lineHeight=Math.ceil(size*leading);
+  if(lines.length*lineHeight<=height)return {size,lines,lineHeight,height:lines.length*lineHeight,weight}
+ }
+ // Never hide content. The editor asks the user to shorten if it cannot fit.
+ return null
+}
+function picDrawText(ctx,layout,x,top,color,align='center'){
+ picFont(ctx,layout.size,layout.weight);ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=color;
+ for(let i=0;i<layout.lines.length;i++)ctx.fillText(layout.lines[i],x,top+(i+.5)*layout.lineHeight)
+}
+function picDate(time){
+ try{return new Intl.DateTimeFormat('ar-IQ',{timeZone:'Asia/Baghdad',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(time))}
+ catch{return new Date(time).toLocaleDateString('ar-IQ')}
+}
+function picLogo(ctx,theme,useLogo){
+ const x=540,y=112;
+ picRect(ctx,x-47,y-47,94,94,47,'#ffffff',theme.line,1.8);
+ let drawn=false;
+ if(useLogo&&PIC_LOGO?.complete&&PIC_LOGO.naturalWidth){
+  try{
+   const w=76,h=76,scale=Math.min(w/PIC_LOGO.naturalWidth,h/PIC_LOGO.naturalHeight);
+   const iw=PIC_LOGO.naturalWidth*scale,ih=PIC_LOGO.naturalHeight*scale;
+   ctx.drawImage(PIC_LOGO,x-iw/2,y-ih/2,iw,ih);drawn=true
+  }catch{}
+ }
+ if(!drawn){
+  ctx.textAlign='center';ctx.textBaseline='middle';picFont(ctx,20,700);ctx.fillStyle=theme.accent;
+  if(theme.kind==='frame'||theme.kind==='spotlight')ctx.fillStyle='#23405d';
+  ctx.fillText('التحدي',x,y)
+ }
+}
+function picPaint(canvas,snapshot,theme,res=PIC_SIZE,useLogo=true){
+ canvas.width=canvas.height=res;const ctx=canvas.getContext('2d');
+ if(!ctx)throw Error('تعذر إنشاء الصورة على هذا الجهاز');
+ ctx.scale(res/PIC_BASE,res/PIC_BASE);ctx.direction='rtl';ctx.textBaseline='middle';
+ const g=ctx.createLinearGradient(0,0,1080,1080);g.addColorStop(0,theme.bg[0]);g.addColorStop(1,theme.bg[1]);ctx.fillStyle=g;ctx.fillRect(0,0,1080,1080);
+ // Distinct original layout families: formal double frame, urgent banner,
+ // contemporary white panel, light editorial, and understated spotlight.
+ if(theme.kind==='frame'){
+  picRect(ctx,25,25,1030,1030,20,null,theme.line,2.7);
+  picRect(ctx,37,37,1006,1006,15,null,theme.accent,1);
+  ctx.globalAlpha=.10;ctx.strokeStyle=theme.accent;ctx.lineWidth=2;
+  for(const [cx,cy] of [[0,0],[1080,1080]])for(const r of [150,190,230,270]){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke()}
+  ctx.globalAlpha=1
+ }else if(theme.kind==='band'){
+  const banner=ctx.createLinearGradient(0,0,1080,215);banner.addColorStop(0,'#991d2b');banner.addColorStop(1,'#d83345');ctx.fillStyle=banner;ctx.fillRect(0,0,1080,210);
+  picRect(ctx,45,223,990,691,24,theme.paper,null);
+  ctx.fillStyle=theme.accent;ctx.fillRect(45,248,6,640);ctx.fillRect(1029,248,6,640)
+ }else if(theme.kind==='modern'){
+  ctx.globalAlpha=.12;ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(360,0);ctx.lineTo(75,230);ctx.lineTo(0,180);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+  picRect(ctx,51,224,978,690,30,'#ffffff',null);
+  picRect(ctx,472,245,136,9,5,'#9fd1ff',null)
+ }else if(theme.kind==='editorial'){
+  picRect(ctx,33,33,1014,1014,8,null,theme.line,2);picRect(ctx,44,44,992,992,5,null,theme.line,1);
+  for(const x of [70,1010]){
+   picLine(ctx,x,80,x+(x<540?155:-155),80,theme.line,3);
+   picLine(ctx,x,80,x,232,theme.line,3);
+   picLine(ctx,x,1000,x+(x<540?155:-155),1000,theme.line,3);
+   picLine(ctx,x,1000,x,848,theme.line,3)
+  }
+ }else{
+  const gl=ctx.createRadialGradient(540,170,0,540,360,800);gl.addColorStop(0,theme.line+'4d');gl.addColorStop(1,theme.bg[1]+'00');ctx.fillStyle=gl;ctx.fillRect(0,0,1080,1080);
+  picRect(ctx,31,31,1018,1018,25,null,theme.line,2);
+  ctx.globalAlpha=.17;
+  for(const x of [0,1080])for(const r of [140,185,230]){ctx.beginPath();ctx.arc(x,540,r,0,Math.PI*2);ctx.strokeStyle=theme.line;ctx.lineWidth=2;ctx.stroke()}
+  ctx.globalAlpha=1
+ }
+ picLogo(ctx,theme,useLogo);
+ const school=picFit(ctx,'مدرسة التحدي الأهلية المختلطة',840,48,31,22,700,1.22);
+ picDrawText(ctx,school,540,166,theme.head);
+ const top=272, bottom=904, title=picFit(ctx,snapshot.title||'عنوان التبليغ',838,190,83,26,700,1.2);
+ if(!title)return {ok:false,reason:'العنوان طويل جداً للصورة. اختصره قليلاً.'};
+ const titleY=top;picDrawText(ctx,title,540,titleY,theme.accent);
+ const separator=titleY+title.height+20;
+ picLine(ctx,444,separator,515,separator,theme.kind==='modern'?'#8cb7df':theme.line,2.5);
+ picRect(ctx,533,separator-7,14,14,7,theme.accent,null);
+ picLine(ctx,565,separator,636,separator,theme.kind==='modern'?'#8cb7df':theme.line,2.5);
+ const bodyTop=separator+24,bodyHeight=bottom-bodyTop-17;
+ const msg=snapshot.message||'اكتب نص التبليغ لتظهر معاينته هنا.';
+ const body=picFit(ctx,msg,826,bodyHeight,53,19,400,1.51);
+ if(!body)return {ok:false,reason:'النص طويل جداً للصورة المربعة. اختصره أو قلل الأسطر الفارغة.'};
+ const bodyY=bodyTop+(bodyHeight-body.height)/2;
+ picDrawText(ctx,body,body.lines.length>4?953:540,bodyY,theme.ink,body.lines.length>4?"right":"center");
+ picLine(ctx,186,947,894,947,theme.line,1.8);
+ const foot=picFit(ctx,'إدارة مدرسة التحدي',760,42,30,22,700,1.2);picDrawText(ctx,foot,540,958,theme.footer);
+ picFont(ctx,23,400);ctx.fillStyle=theme.footer;ctx.textAlign='center';ctx.fillText(picDate(snapshot.date),540,1017);
+ return {ok:true,title,body,bodyTop,bodyY,bodyHeight}
+}
+function picStatus(text,type=''){
+ const el=$('imageNoticeStatus');el.textContent=text;el.className='inc-status'+(type?' '+type:'')
+}
+function picValues(){return {title:$('imageNoticeTitle').value.trim(),message:$('imageNoticeMessage').value.trim(),date:PIC.date,theme:PIC.theme}}
+function picFile(blob){return new File([blob],'tahadi-notice-'+PIC.date+'.png',{type:'image/png'})}
+function picNativeShare(blob){
+ if(PIC.fallback||typeof navigator.share!=='function'||typeof File!=='function')return false;
+ try{return typeof navigator.canShare==='function'?navigator.canShare({files:[picFile(blob)]}):true}catch{return false}
+}
+function picControls(){
+ const p=PIC.publication,freeze=PIC.busy||!!p;
+ $('imageNoticeTitle').disabled=freeze;$('imageNoticeMessage').disabled=freeze;
+ document.querySelectorAll('#imageNoticeDesigns button,#imageNoticeTitles button').forEach(b=>b.disabled=freeze);
+ $('imageNoticeClose').disabled=PIC.busy;$('imageNoticeCancel').disabled=PIC.busy;
+ $('imageNoticeCancel').textContent=p?'إغلاق':'إلغاء';
+ const b=$('imageNoticeShare'),v=picValues();
+ b.disabled=PIC.busy||(!p&&(PIC.dirty||!PIC.blob||!v.title||!v.message));
+ b.textContent=PIC.busy?(p?'جاري نشر التبليغ…':'جاري المشاركة…'):p?'إعادة محاولة النشر':PIC.blob&&!picNativeShare(PIC.blob)?'تحميل الصورة ونشر التبليغ':'مشاركة ونشر التبليغ'
+}
+function picRelease(url,delayed=false){
+ if(!url)return;if(delayed)setTimeout(()=>URL.revokeObjectURL(url),60000);else URL.revokeObjectURL(url)
+}
+function picSelect(index){
+ if(PIC.busy||PIC.publication)return;
+ PIC.theme=index;
+ document.querySelectorAll('.inc-design').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
+ picSchedule(true)
+}
+function picDrawThumbs(){
+ const wrap=$('imageNoticeDesigns');wrap.innerHTML='';
+ PIC_THEMES.forEach((theme,i)=>{
+  const btn=document.createElement('button');btn.type='button';btn.className='inc-design';btn.setAttribute('aria-pressed',String(i===PIC.theme));btn.setAttribute('aria-label',theme.name);
+  const canvas=document.createElement('canvas'),name=document.createElement('span');name.textContent=theme.name;
+  picPaint(canvas,{title:'تنويه',message:'طلبتنا الأعزاء،\nيرجى متابعة التبليغات الرسمية.',date:PIC.date},theme,180);
+  btn.append(canvas,name);btn.addEventListener('click',()=>picSelect(i));wrap.append(btn)
+ })
+}
+function picRender(version,useLogo=true){
+ if(!PIC.open||PIC.version!==version)return;
+ const snap=picValues(),theme=PIC_THEMES[snap.theme];
+ let result;
+ try{result=picPaint(PIC_CANVAS,snap,theme,PIC_SIZE,useLogo)}
+ catch(e){picStatus(e.message,'error');picControls();return}
+ if(!result.ok){
+  PIC.blob=null;PIC.dirty=true;picRelease(PIC.url);PIC.url='';$('imageNoticePreview').removeAttribute('src');picStatus(result.reason,'error');picControls();return
+ }
+ try{
+  PIC_CANVAS.toBlob(blob=>{
+   if(!PIC.open||PIC.version!==version)return;
+   if(!blob){if(useLogo)return picRender(version,false);picStatus('تعذر تجهيز الصورة. جرّب مرة أخرى.','error');return}
+   picRelease(PIC.url);PIC.blob=blob;PIC.url=URL.createObjectURL(blob);$('imageNoticePreview').src=PIC.url;PIC.dirty=false;
+   picStatus(picNativeShare(blob)?PIC_DEFAULT_STATUS:'لا يدعم جهازك المشاركة المباشرة. يمكنك تحميل الصورة ونشر التبليغ، ثم مشاركتها يدوياً.');
+   picControls()
+  },'image/png')
+ }catch(e){if(useLogo)return picRender(version,false);picStatus('تعذر تجهيز الصورة.','error');picControls()}
+}
+function picSchedule(immediate=false){
+ if(!PIC.open||PIC.busy||PIC.publication)return;
+ clearTimeout(PIC_DEBOUNCE);PIC.dirty=true;PIC.version++;
+ $('imageNoticeCount').textContent=$('imageNoticeMessage').value.length+' / 1200';picControls();
+ const v=PIC.version;
+ if(immediate)picRender(v);else PIC_DEBOUNCE=setTimeout(()=>picRender(v),140)
+}
+function openImageNotice(){
+ if(!PIC_AUTH_READY)return toast('يرجى تسجيل الدخول من صفحة الإدارة.');
+ if(PIC.open)return;
+ PIC={open:true,theme:0,busy:false,dirty:true,version:PIC.version+1,blob:null,url:'',fallback:false,publication:null,opener:document.activeElement,date:Date.now()};
+ $('imageNoticeTitle').value='';$('imageNoticeMessage').value='';
+ $('imageNoticeOverlay').classList.add('show');document.body.classList.add('image-notice-open');
+ picStatus(PIC_DEFAULT_STATUS);picDrawThumbs();picSchedule(true);$('imageNoticeTitle').focus()
+}
+function closeImageNotice(){
+ if(!PIC.open||PIC.busy)return;
+ clearTimeout(PIC_DEBOUNCE);PIC.version++;PIC.open=false;picRelease(PIC.url,!!PIC.publication);PIC.url='';PIC.blob=null;
+ $('imageNoticePreview').removeAttribute('src');$('imageNoticeOverlay').classList.remove('show');document.body.classList.remove('image-notice-open');
+ if(PIC.opener?.isConnected)PIC.opener.focus()
+}
+function picId(){
+ const b=new Uint32Array(3);
+ if(window.crypto?.getRandomValues)crypto.getRandomValues(b);else for(let i=0;i<b.length;i++)b[i]=Math.floor(Math.random()*4294967296);
+ return 'img_'+Date.now()+'_'+Array.from(b,n=>n.toString(36)).join('')
+}
+function picDownload(){
+ const a=document.createElement('a');
+ if(!('download' in a))throw Error('تحميل الصور غير متاح في هذا المتصفح.');
+ a.href=PIC.url;a.download='tahadi-notice-'+PIC.date+'.png';document.body.append(a);
+ try{a.click()}finally{a.remove()}
+}
+async function picPublish(){
+ const publication=PIC.publication;
+ if(!publication)return;
+ PIC.busy=true;picControls();picStatus('جاري تسجيل التبليغ الرسمي لجميع الطلبة…');
+ try{
+  if(adminCode()!==publication.data.createdBy||!await verifyAdmin())throw Error('صلاحية الإدارة غير متاحة.');
+  const path='notifications/'+encodeURIComponent(publication.id);
+  // A stable per-share key makes network retries idempotent (no duplicate notices).
+  try{await req(path,'PUT',publication.data)}
+  catch(e){
+   let existing=null;try{existing=await dbGet(path)}catch{}
+   if(!existing||existing.createdBy!==publication.data.createdBy||existing.createdAt!==publication.data.createdAt||existing.title!==publication.data.title||existing.message!==publication.data.message)throw e
+  }
+  NOTICES[publication.id]=publication.data;renderNotices();
+  PIC.busy=false;closeImageNotice();toast('تم نشر التبليغ رسمياً لجميع الطلبة');
+ }catch(e){
+  console.error('IMAGE_NOTICE_PUBLISH',e);PIC.busy=false;
+  picStatus('لم يتأكد نشر التبليغ في المنصة. اضغط إعادة محاولة النشر دون إعادة مشاركة الصورة.','error');picControls()
+ }
+}
+async function shareImageNotice(){
+ if(!PIC.open||PIC.busy)return;
+ if(PIC.publication)return picPublish();
+ const snap=picValues();
+ if(!snap.title||!snap.message){picStatus('اكتب العنوان ونص التبليغ أولاً.','error');return}
+ if(PIC.dirty||!PIC.blob)return;
+ const native=picNativeShare(PIC.blob),sharingAdmin=adminCode();
+ if(!sharingAdmin){picStatus("يرجى تسجيل الدخول من الإدارة.","error");return}
+ PIC.busy=true;picStatus(native?'جاري فتح نافذة مشاركة الصورة…':'جاري تجهيز تحميل الصورة…');picControls();
+ try{
+  // Keep the Web Share call in the actual click gesture, before any DB await.
+  if(native)await navigator.share({files:[picFile(PIC.blob)],title:snap.title});
+  else picDownload();
+ }catch(e){
+  PIC.busy=false;
+  if(e?.name==='AbortError'){picStatus('تم إلغاء المشاركة. لم يُنشر التبليغ.');picControls();return}
+  if(native){
+   PIC.fallback=true;picStatus('تعذرت المشاركة المباشرة. يمكنك تحميل الصورة ونشر التبليغ، ثم مشاركتها يدوياً.','error')
+  }else picStatus('تعذر تحميل الصورة. لم يُنشر التبليغ.','error');
+  picControls();return
+ }
+ // Exactly the existing notification schema: no studentCode or classId means everyone.
+ PIC.publication={id:picId(),data:{title:snap.title,message:snap.message,active:true,createdAt:Date.now(),createdBy:sharingAdmin,senderName:'إدارة مدرسة التحدي'}};
+ return picPublish()
+}
+$('openImageNotice').addEventListener('click',openImageNotice);
+$('imageNoticeClose').addEventListener('click',closeImageNotice);
+$('imageNoticeCancel').addEventListener('click',closeImageNotice);
+$('imageNoticeShare').addEventListener('click',shareImageNotice);
+$('imageNoticeTitle').addEventListener('input',()=>picSchedule());
+$('imageNoticeMessage').addEventListener('input',()=>picSchedule());
+$('imageNoticeTitles').addEventListener('click',e=>{
+ const b=e.target.closest('[data-image-title]');if(!b||PIC.busy||PIC.publication)return;
+ $('imageNoticeTitle').value=b.dataset.imageTitle;picSchedule(true)
+});
+$('imageNoticeOverlay').addEventListener('click',e=>{if(e.target===$('imageNoticeOverlay'))closeImageNotice()});
+document.addEventListener('keydown',e=>{
+ if(!PIC.open)return;
+ if(e.key==='Escape'){e.preventDefault();closeImageNotice();return}
+ if(e.key==='Tab'){
+  const focusable=[...$('imageNoticeOverlay').querySelectorAll('button,input,textarea')].filter(el=>!el.disabled&&el.getClientRects().length);
+  if(!focusable.length)return;
+  const first=focusable[0],last=focusable[focusable.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ }
+});
+if(PIC_LOGO)PIC_LOGO.addEventListener('load',()=>{if(PIC.open&&!PIC.busy&&!PIC.publication){picDrawThumbs();picSchedule(true)}});
+
 $("targetType").onchange=updateTargetUI;$("classId").onchange=fillStudents;window.addEventListener("load",init);
 </script></body></html>
