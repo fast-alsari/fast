@@ -1283,7 +1283,7 @@ function submissionUnlockText(period=selectedPeriod){
  const x=submissionState(period);
  if(!submissionAdminReopened(period))return"";
  const by=String(x.unlockedByName||x.unlockedBy||"الإدارة");
- return`تم فتح ${PERIODS[period]?.label||period} للتعديل من ${by}. أي تغيير جديد سيُرسل للإدارة مع الدرجة القديمة والجديدة لاعتماد القرار النهائي.`
+ return`تم فتح ${PERIODS[period]?.label||period} للتعديل من ${by}. بعد الحفظ والقفل تُعتمد الدرجات الجديدة مباشرة.`
 }
 function submissionLocked(period=selectedPeriod){
  const x=submissionState(period);
@@ -1299,7 +1299,7 @@ function editLockText(period=selectedPeriod){
  }
 
  if(submissionPendingAdmin(period)){
-  return`تم قفل ${PERIODS[period]?.label||period} بعد إرسال التعديل للإدارة. الدرجة الرسمية السابقة تبقى معتمدة إلى أن تختار الإدارة اعتماد الدرجة الجديدة أو الإبقاء على القديمة.`
+  return canFinishLegacySubmission(period)?`توجد درجات محفوظة سابقاً. اضغط حفظ وقفل لاعتمادها مباشرة.`:`درجات ${PERIODS[period]?.label||period} مقفلة.`
  }
 
  if(submissionLocked(period)){
@@ -1842,9 +1842,8 @@ function renderFormulaInfo(){
   $("formulaInfo").innerHTML=
    `<div>
      <strong>${esc(a?.subjectName||"المادة")}:</strong> ${esc(editLockText(selectedPeriod))}
-     ${pending?'<div class="admin-review-note">بانتظار قرار الإدارة: اعتماد التعديل الجديد أو الإبقاء على الدرجة الرسمية السابقة.</div>':""}
     </div>
-    <button class="setup" type="button" disabled>${pending?"بانتظار الإدارة":"التعديل مقفل"}</button>`;
+    <button class="setup" type="button" disabled>التعديل مقفل</button>`;
   return
  }
 
@@ -2015,11 +2014,10 @@ function renderGradeTable(){
     })());
   return`<tr><td class="seq-col">${esc(st.serial||i+1)}</td><td class="name-col"><div class="student-name">${esc(st.name||"—")}</div><div class="student-code">${esc(st.code)}</div></td>${inputs}<td id="periodTotal_${safeId(st.code)}" class="total-col period-total-col">${tgNetCell(st.code,selectedPeriod)}${tgHasPrevious(st.code,selectedPeriod)&&!locked?`<small class="tg-old">درجة سابقة</small>`:""}</td><td id="annual_${safeId(st.code)}" class="total-col ${annualLocked?"admin-locked-annual":annualFail?"fail":""}">${annualLocked?"مقفل":(annual===null?"—":annual)}</td></tr>`
  }).join("")}</tbody></table></div>`;
- $("saveGradesBtn").disabled=locked;
- $("saveGradesBtn").classList.toggle("pending",submissionPendingAdmin(selectedPeriod));
- $("saveGradesBtn").textContent=locked
-  ?(submissionPendingAdmin(selectedPeriod)?"بانتظار اعتماد الإدارة":"درجات الفترة مقفلة")
-  :"حفظ وقفل درجات الفترة"
+ const legacyCanSave=canFinishLegacySubmission();
+ $("saveGradesBtn").disabled=(locked&&!legacyCanSave)||LEGACY_SUBMISSION_BUSY;
+ $("saveGradesBtn").classList.remove("pending");
+ $("saveGradesBtn").textContent=locked&&!legacyCanSave?"درجات الفترة مقفلة":"حفظ وقفل درجات الفترة"
 }
 function ensureRecord(code){if(!grades[code])grades[code]={};return grades[code]}
 function scoreFocus(input){if(editLocked(selectedPeriod)){input.blur();toast(editLockText(selectedPeriod),"warn")}}
@@ -2236,8 +2234,11 @@ function gradeChangeRequestData({
  return{
   id,
   type:"grade_change_after_admin_unlock",
-  status:"pending_admin",
-  unread:true,
+  status:"saved_direct",
+  unread:false,
+  finalGrade:newGrade,
+  savedDirectlyAt:now,
+  savedDirectlyBy:TEACHER_CODE,
   studentCode:
    student.code,
   studentName:
@@ -3099,10 +3100,10 @@ async function tgAccess(all){
   const id=a.classId;
   const sub=await dbGet('teacherGradeSubmissions/'+[t.owner,id,a.subjectId,period].map(encodeURIComponent).join('/'))||{};
   const submitted=!!(sub.submittedAt||sub.firstSubmittedAt||Number(sub.revision)>0||sub.everSubmitted===true);
-  const reason=periodLockInfo(period,a,id,locks||{}).locked?'قفل الإدارة':sub.pendingApproval===true?'بانتظار الإدارة':sub.locked===true||(submitted&&sub.locked!==false)?'فصل مقفل':'';
+  const reason=periodLockInfo(period,a,id,locks||{}).locked?'قفل الإدارة':sub.pendingApproval===true?'فصل مقفل':sub.locked===true||(submitted&&sub.locked!==false)?'فصل مقفل':'';
   return {a,name:cc[id]?.name||id,reason,period}
  });
- if(!tgCurrent()||!rows.some(r=>tgSource(r.a)&&r.period===t.period&&!r.reason))throw Error('الفصل الحالي مقفل أو بانتظار موافقة الإدارة. حدّث البيانات.');
+ if(!tgCurrent()||!rows.some(r=>tgSource(r.a)&&r.period===t.period&&!r.reason))throw Error('الفصل الحالي مقفل. حدّث البيانات.');
  return rows
 }
 function tgCandidates(){
@@ -3211,7 +3212,93 @@ $("tableArea").addEventListener("keydown",e=>{
  const input=e.target.closest?.(".score-input");
  if(input)scoreKeyNav(e,input)
 });
+/* Legacy submissions already saved by the teacher can be adopted explicitly
+   without reopening their input cells or overriding any school grade lock. */
+let LEGACY_SUBMISSION_BUSY=false;
+function legacySubmissionIds(sub){
+ return Object.entries(sub?.pendingChangeIds||{}).filter(([,v])=>v===true).map(([id])=>id)
+}
+function canFinishLegacySubmission(period=selectedPeriod){
+ return !periodLocked(period)&&submissionPendingAdmin(period)&&legacySubmissionIds(submissionState(period)).length>0
+}
+async function finishLegacySubmission(){
+ if(LEGACY_SUBMISSION_BUSY)return;
+ const a=activeAssignment(),period=selectedPeriod,cid=selectedClassId,teacherCode=TEACHER_CODE;
+ if(!a||!cid)return;
+ const path=[teacherCode,cid,a.subjectId].map(encodeURIComponent).join('/'),base='teacherGradeSubmissions/'+path+'/'+period;
+ const stillSelected=()=>selectedClassId===cid&&selectedPeriod===period&&activeAssignment()?.subjectId===a.subjectId&&TEACHER_CODE===teacherCode;
+ const btn=$('saveGradesBtn');LEGACY_SUBMISSION_BUSY=true;btn.disabled=true;btn.textContent='جاري الحفظ والقفل...';
+ try{
+  const [sub,locks,allowed]=await Promise.all([dbGet(base),dbGet('settings/gradeLocks'),verifyTeacherWritePermission()]);
+  if(!allowed||!stillSelected())throw Error('تعذر التحقق من صلاحية الحفظ. حدّث الصفحة.');
+  if(periodLockInfo(period,a,cid,locks||{}).locked)throw Error(lockText(period));
+  const ids=legacySubmissionIds(sub);
+  if(!sub?.pendingApproval||!ids.length)throw Error('لم تعد هناك درجات سابقة قابلة للحفظ. حدّث الصفحة.');
+  if(sub.pendingChangeCount!=null&&Number(sub.pendingChangeCount)!==ids.length)throw Error('بيانات الحفظ السابق غير مكتملة. راجع الفترة قبل الحفظ.');
+  const list=await tahadiLimitedReads(ids,6,id=>dbGet('gradeChangeRequests/'+encodeURIComponent(id)));
+  const roster=new Set(studentsOfClass(cid).map(st=>String(st.code))),seenCodes=new Set(),now=Date.now(),updates={};
+  for(let i=0;i<ids.length;i++){
+   const req=list[i],id=ids[i],code=String(req?.studentCode||'');
+   if(!req||req.status!=='pending_admin'||String(req.teacherCode)!==String(teacherCode)||String(req.classId)!==String(cid)||String(req.subjectId)!==String(a.subjectId)||req.period!==period||!roster.has(code)||seenCodes.has(code))throw Error('تعذر التحقق من الدرجات المحفوظة سابقاً. حدّث الصفحة.');
+   if(Number(sub.revision||0)>0&&Number(req.previousRevision||0)+1!==Number(sub.revision))throw Error('توجد نسخة أحدث من الدرجات. حدّث الصفحة قبل الحفظ.');
+   seenCodes.add(code);
+   const newGrade=recordRawValue(req.newGrade),numeric=Number(tgDigits(newGrade));
+   if(!recordHasMark(newGrade)||(Number.isFinite(numeric)&&(numeric<0||numeric>Number(a.maxGrade))))throw Error('توجد درجة غير صالحة ضمن الحفظ السابق.');
+   const raw=await dbGet('grades/'+encodeURIComponent(code)),rec=raw?.[a.subjectId];
+   if(!rec||(!sameGradeValue(rec[period],req.oldGrade)&&!sameGradeValue(rec[period],newGrade)))throw Error('تغيّرت الدرجة الرسمية منذ الحفظ السابق. حدّث الصفحة وأعد فتح الفترة عند الحاجة.');
+   const gradeBase='grades/'+code+'/'+a.subjectId;
+   updates[gradeBase+'/'+period]=newGrade;
+   if(req.newComponents&&typeof req.newComponents==='object'&&!Array.isArray(req.newComponents))updates[gradeBase+'/components/'+period]=Object.keys(req.newComponents).length?req.newComponents:null;
+   const vals=['term1','midyear','term2'].map(p=>recordCalcValue(p===period?newGrade:rec[p]));
+   if(vals.every(Number.isFinite))updates[gradeBase+'/annual']=tgRound((vals[0]+vals[1]+vals[2])/3);
+   updates[gradeBase+'/updatedAt']=now;
+   updates[gradeBase+'/updatedBy']=teacherCode;
+   updates[gradeBase+'/updatedSource']='teacher_locked_submission';
+   updates[gradeBase+'/officialPeriods/'+period]=officialPeriodMeta(period,newGrade,now,Math.max(1,Number(sub.revision||1)));
+   const closed={status:'saved_direct',unread:false,finalGrade:newGrade,savedDirectlyAt:now,savedDirectlyBy:teacherCode};
+   for(const [k,v] of Object.entries(closed)){
+    updates['gradeChangeRequests/'+id+'/'+k]=v;
+    updates['gradeChangeAudit/'+id+'/'+k]=v;
+   }
+   updates['gradeHistory/'+code+'/'+a.subjectId+'/'+period+'/'+id+'/status']='saved_direct';
+   updates['gradeHistory/'+code+'/'+a.subjectId+'/'+period+'/'+id+'/savedDirectlyAt']=now;
+   updates['adminGradeAlerts/'+id+'/status']='saved_direct';
+   updates['adminGradeAlerts/'+id+'/unread']=false;
+   if(req.objectionId){
+    const ob=await dbGet('gradeObjections/'+encodeURIComponent(req.objectionId));
+    if(ob&&ob.changeRequestId===id&&String(ob.studentCode)===code){
+     const obBase='gradeObjections/'+req.objectionId;
+     updates[obBase+'/adminGradeDecisionPending']=false;
+     updates[obBase+'/finalGrade']=newGrade;
+     updates[obBase+'/newGrade']=newGrade;
+     updates[obBase+'/teacherGradeApprovedAt']=now;
+     if(ob.status==='grade_changed_pending_admin')updates[obBase+'/status']='reviewing'
+    }
+   }
+  }
+  // Check the same scope and lock again before one atomic write.
+  const [fresh,finalLocks,finalAllowed]=await Promise.all([dbGet(base),dbGet('settings/gradeLocks'),verifyTeacherWritePermission()]);
+  if(!stillSelected()||!finalAllowed||periodLockInfo(period,a,cid,finalLocks||{}).locked||!fresh?.pendingApproval||Number(fresh.revision||0)!==Number(sub.revision||0)||JSON.stringify(legacySubmissionIds(fresh).sort())!==JSON.stringify(ids.slice().sort()))throw Error('تغيّرت حالة الفترة. حدّث الصفحة قبل الحفظ.');
+  for(const [k,v] of Object.entries({locked:true,pendingApproval:false,pendingChangeCount:0,pendingChangeIds:null,submittedAt:now,lastLockedAt:now,lastLockedBy:teacherCode,lastResubmittedAt:now,adminUnlocked:false}))updates[base+'/'+k]=v;
+  updates['teacherGradeDrafts/'+path+'/'+period]=null;
+  await dbPatch('',updates);
+  gradesDirty=false;
+  if(stillSelected()){
+   if(tgTerm(period))delete TG_PRIOR[period];
+   await loadClassGrades();await loadSavedColumnDrafts();await Promise.all([loadGradeLocks(),loadSubmissionState(),loadTeacherObjections()]);renderPeriodButtons();renderFormulaInfo();renderGradeTable()
+  }
+  toast('تم حفظ واعتماد الدرجات السابقة مباشرة وقفل الفترة.','success')
+ }catch(error){
+  console.error('LEGACY_GRADE_SAVE_ERROR',error);toast(error.message||'تعذر حفظ الدرجات السابقة.','error')
+ }finally{
+  LEGACY_SUBMISSION_BUSY=false;
+  btn.disabled=editLocked(selectedPeriod)&&!canFinishLegacySubmission();
+  btn.textContent=btn.disabled?'درجات الفترة مقفلة':'حفظ وقفل درجات الفترة'
+ }
+}
+
 $("saveGradesBtn").onclick=async()=>{
+ if(canFinishLegacySubmission())return finishLegacySubmission();
  if(
   !selectedClassId||
   !activeAssignment()||
@@ -3274,6 +3361,9 @@ $("saveGradesBtn").onclick=async()=>{
          activeAssignment(),
         now=
          Date.now(),
+        savedClass=selectedClassId,
+        savedPeriod=selectedPeriod,
+        savedTeacher=TEACHER_CODE,
         configured=
          formulaConfigured(
           selectedPeriod
@@ -3321,6 +3411,8 @@ $("saveGradesBtn").onclick=async()=>{
  if(resubmission){
   await refreshObjectionsForAudit()
  }
+ const sameScope=()=>selectedClassId===savedClass&&selectedPeriod===savedPeriod&&TEACHER_CODE===savedTeacher&&activeAssignment()?.subjectId===a.subjectId;
+ if(!sameScope())throw new Error("GRADE_PERIOD_CHANGED");
 
  const updates={},
        changedIds=[],
@@ -3381,10 +3473,10 @@ $("saveGradesBtn").onclick=async()=>{
    )
   }
 
-  if(!resubmission){
+  {
    /*
-     أول اعتماد: الدرجة النهائية للفترة هي الدرجة الرسمية
-     التي تقرأها البورد/المنصة من grades.
+     كل حفظ وقفل معتمد مباشرة، سواء أول مرة أو بعد فتح الإدارة.
+     تُكتب الدرجة الرسمية وسجل التغيير والقفل في تحديث ذري واحد.
    */
    updates[
     `${base}/subjectId`
@@ -3459,15 +3551,10 @@ $("saveGradesBtn").onclick=async()=>{
     ]=null
    }
 
-   continue
   }
 
-  /*
-    بعد فتح الإدارة للقفل:
-    لا نستبدل الدرجة الرسمية فوراً.
-    نرسل القديمة والجديدة للإدارة، والقديمة تبقى رسمية
-    إلى أن تعتمد الإدارة إحدى القيمتين.
-  */
+  // نسجل التعديلات اللاحقة لأغراض التدقيق فقط، من دون طلب موافقة.
+  if(!resubmission)continue;
   const gradeChanged=
          !sameGradeValue(
           oldGrade,
@@ -3526,10 +3613,7 @@ $("saveGradesBtn").onclick=async()=>{
     null
   });
 
-  updates[
-   `gradeChangeRequests/${id}`
-  ]=request;
-
+  updates[`gradeChangeRequests/${id}`]=request; // سجل مغلق للتدقيق فقط، وليس طلب موافقة.
   updates[
    `gradeChangeAudit/${id}`
   ]={
@@ -3543,11 +3627,11 @@ $("saveGradesBtn").onclick=async()=>{
    id,
    category:"grade_change",
    unread:true,
-   status:"pending_admin",
+   status:"saved_direct",
    title:
     objection
-     ?"تعديل درجة بعد اعتراض طالب"
-     :"تعديل درجة بعد فتح القفل",
+     ?"تم حفظ تعديل درجة بعد اعتراض طالب"
+     :"تم حفظ تعديل درجة بعد فتح القفل",
    studentCode:
     st.code,
    studentName:
@@ -3590,7 +3674,7 @@ $("saveGradesBtn").onclick=async()=>{
     TEACHER_CODE,
    changedAt:now,
    changeRequestId:id,
-   status:"pending_admin",
+   status:"saved_direct",
    source:
     objection
      ?"student_objection"
@@ -3618,7 +3702,11 @@ $("saveGradesBtn").onclick=async()=>{
    ]=now;
    updates[
     `gradeObjections/${objection.id}/adminGradeDecisionPending`
-   ]=true
+   ]=false;
+   updates[`gradeObjections/${objection.id}/finalGrade`]=newGrade;
+   updates[`gradeObjections/${objection.id}/newGrade`]=newGrade;
+   updates[`gradeObjections/${objection.id}/teacherGradeApprovedAt`]=now;
+   if(objection.status==="grade_changed_pending_admin")updates[`gradeObjections/${objection.id}/status`]="reviewing"
   }
  }
 
@@ -3675,45 +3763,19 @@ $("saveGradesBtn").onclick=async()=>{
   `${submissionBase}/lastLockedBy`
  ]=TEACHER_CODE;
 
- if(resubmission){
-  updates[
-   `${submissionBase}/pendingApproval`
-  ]=
-   changedIds.length>0;
-  updates[
-   `${submissionBase}/pendingChangeCount`
-  ]=
-   changedIds.length;
-  updates[
-   `${submissionBase}/pendingChangeIds`
-  ]=
-   changedIds.length
-    ?Object.fromEntries(
-      changedIds.map(
-       id=>[
-        id,
-        true
-       ]
-      )
-     )
-    :null;
-  updates[
-   `${submissionBase}/lastResubmittedAt`
-  ]=now;
-  updates[
-   `${submissionBase}/adminUnlocked`
-  ]=false
- }else{
-  updates[
-   `${submissionBase}/pendingApproval`
-  ]=false;
-  updates[
-   `${submissionBase}/pendingChangeCount`
-  ]=0
- }
+ // الحفظ المباشر لا يفتح أي طلب اعتماد جديد.
+ updates[`${submissionBase}/pendingApproval`]=false;
+ updates[`${submissionBase}/pendingChangeCount`]=0;
+ updates[`${submissionBase}/pendingChangeIds`]=null;
+ updates[`${submissionBase}/adminUnlocked`]=false;
+ if(resubmission)updates[`${submissionBase}/lastResubmittedAt`]=now;
 
  // الإرسال النهائي يمسح مسودات الأعمدة في نفس التحديث الذري؛ تبقى الدرجات الرسمية فقط.
  updates[teacherDraftPeriodPath(selectedPeriod)]=null;
+ const [freshLocks,freshSub,freshPermission]=await Promise.all([
+  dbGet("settings/gradeLocks"),dbGet(submissionBase),verifyTeacherWritePermission()
+ ]);
+ if(!sameScope()||!freshPermission||periodLockInfo(savedPeriod,a,savedClass,freshLocks||{}).locked||freshSub?.locked===true||freshSub?.pendingApproval===true||Number(freshSub?.revision||0)!==Number(subBefore.revision||0)||(resubmission&&freshSub?.locked!==false))throw new Error("GRADE_PERIOD_CHANGED");
  await dbPatch(
   "",
   updates
@@ -3722,22 +3784,10 @@ $("saveGradesBtn").onclick=async()=>{
  gradesDirty=false;
 
  if(tgTerm(selectedPeriod))delete TG_PRIOR[selectedPeriod];
- if(!resubmission){
-  toast(
-   `تم حفظ واعتماد درجات ${PERIODS[selectedPeriod].label} وقفلها. الدرجة النهائية للفترة أصبحت هي الدرجة الرسمية المعتمدة في البورد والمنصة.`,
+ toast(
+   `تم حفظ واعتماد درجات ${PERIODS[selectedPeriod].label} مباشرة وقفلها. ظهرت الدرجات الجديدة في السجل والبورد والمنصة.`,
    "success"
-  )
- }else if(changedIds.length){
-  toast(
-   `تم قفل الفترة وإرسال ${changedIds.length} تعديل إلى الإدارة. الدرجات الرسمية القديمة لم تتغير بعد؛ الإدارة سترى الدرجة القديمة والجديدة وتختار ما يتم اعتماده.`,
-   "success"
-  )
- }else{
-  toast(
-   `لم توجد فروقات في الدرجات. تم إعادة قفل ${PERIODS[selectedPeriod].label}.`,
-   "success"
-  )
- }
+ );
 
  await loadClassGrades();
  await loadSavedColumnDrafts();
@@ -3771,6 +3821,8 @@ $("saveGradesBtn").onclick=async()=>{
     "الفترة سبق حفظها وقفلها. يجب أن تفتحها الإدارة أولاً قبل أي تعديل جديد.",
     "error"
    )
+  }else if(message==="GRADE_PERIOD_CHANGED"){
+   toast("تغيّرت صلاحية أو حالة الفترة. حدّث البيانات قبل الحفظ.","error")
   }else if(
    message.startsWith(
     "MISSING_FINAL_PERIOD_GRADE"
@@ -3788,12 +3840,8 @@ $("saveGradesBtn").onclick=async()=>{
   }
  }
  finally{
-  btn.disabled=
-   editLocked(
-    selectedPeriod
-   );
-  btn.textContent=
-   "حفظ وقفل درجات الفترة"
+  btn.disabled=editLocked(selectedPeriod)&&!canFinishLegacySubmission();
+  btn.textContent=btn.disabled?"درجات الفترة مقفلة":"حفظ وقفل درجات الفترة"
  }
 }
 
@@ -4367,7 +4415,7 @@ function teacherObjectionStatusLabel(v){
    :v==="rejected"
     ?"مرفوض"
     :v==="grade_changed_pending_admin"
-     ?"تعديل بانتظار الإدارة"
+     ?"قيد المراجعة"
      :"جديد"
 }
 function teacherObjectionRows(){
@@ -4415,7 +4463,7 @@ function renderTeacherObjections(){
           ?`<div class="teacher-objection-change">
              الدرجة الرسمية قبل التعديل: <b>${esc(o.gradeBeforeChange??o.gradeAtSubmit??"—")}</b><br>
              الدرجة المقترحة بعد التعديل: <b>${esc(o.gradeAfterChange??o.teacherProposedGrade??"—")}</b><br>
-             ${o.adminGradeDecisionPending===true?"بانتظار قرار الإدارة لاعتماد القديمة أو الجديدة.":"تمت معالجة قرار الدرجة من الإدارة."}
+             ${o.adminGradeDecisionPending===true?"":"تمت معالجة الدرجة."}
             </div>`
           :""
         }
@@ -4483,12 +4531,7 @@ async function updateTeacherObjection(id,status){
 
   renderTeacherObjections();
 
-  toast(
-   o.adminGradeDecisionPending===true
-    ?"تم تحديث الاعتراض. تعديل الدرجة ما زال بانتظار اعتماد الإدارة."
-    :"تم تحديث الاعتراض.",
-   "success"
-  )
+  toast("تم تحديث الاعتراض.","success")
  }
  catch(error){
   console.error(error);
