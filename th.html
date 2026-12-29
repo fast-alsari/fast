@@ -592,55 +592,6 @@ body.record-preview-open{overflow:hidden!important}
 @media(max-width:800px){.eval-row{grid-template-columns:32px minmax(120px,1fr);gap:5px 8px}.eval-choices{grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:440px){.eval-choice{min-height:40px;font-size:8px;padding:4px 1px}.eval-choice.selected{font-size:8px}.eval-row{padding:11px 7px}.eval-save{width:100%}.eval-modal .modal-card{padding:14px 11px 20px}}
 
-/* ===== سجل الإدارة فقط: ورق رسمي محايد (للبنين والبنات) مع عناوين كاملة ===== */
-.record-print-page.admin-monochrome,
-.record-cover-page.admin-monochrome{
- --accent:#252525!important;--soft:#f0f0f0!important;
- --record-accent:#252525!important;--record-soft:#f0f0f0!important;
- color:#171717!important;
-}
-.record-print-page.admin-monochrome .record-page-frame,
-.record-cover-page.admin-monochrome .record-cover-frame,
-.record-print-page.admin-monochrome .record-page-corner{
- border-color:#282828!important;outline-color:#282828!important;color:#282828!important;
-}
-.record-print-page.admin-monochrome .record-page-frame:before,
-.record-print-page.admin-monochrome .record-page-frame:after,
-.record-cover-page.admin-monochrome .record-cover-frame:before,
-.record-cover-page.admin-monochrome .record-cover-frame:after{color:#282828!important}
-.record-print-page.admin-monochrome .record-table-pdf th,
-.record-print-page.admin-monochrome .record-table-pdf td{border-color:#292929!important}
-.record-print-page.admin-monochrome .record-table-pdf thead th{
- background:#f1f1f1!important;color:#161616!important;
- height:34mm!important;
-}
-.record-print-page.admin-monochrome .record-table-pdf thead th.vertical{
- height:34mm!important;width:12.75mm!important;overflow:hidden!important;
-}
-.record-print-page.admin-monochrome .record-table-pdf thead th.note{
- width:22mm!important;font-size:13px!important;
-}
-.record-print-page.admin-monochrome .record-table-pdf thead th.vertical .vlabel{
- top:calc(50% + .2mm)!important;
- font-size:14.5px!important;line-height:1.1!important;
-}
-.record-print-page.admin-monochrome .record-table-pdf tbody td{
- height:6.25mm!important;padding:.2mm .55mm!important;
-}
-.record-print-page.admin-monochrome .record-head-center h2,
-.record-print-page.admin-monochrome .record-head-center h3,
-.record-cover-page.admin-monochrome .record-cover-school,
-.record-cover-page.admin-monochrome .record-cover-title{
- color:#202020!important;
-}
-.record-print-page.admin-monochrome .record-meta span,
-.record-cover-page.admin-monochrome .record-cover-line{
- border-color:#292929!important;
-}
-.record-print-page.admin-monochrome .record-footer-pdf{
- display:grid!important;grid-template-columns:1fr 1fr!important;gap:12mm!important;
-}
-
 /* تقسيم درجات الفصلين */
 #termEditor [hidden]{display:none!important}
 #termEditor .tg-shell{display:flex;flex-direction:column;width:min(760px,100%);max-width:760px;max-height:94vh;max-height:94dvh;padding:0;overflow:hidden;color:#153556;font-size:13px;text-align:right}
@@ -782,7 +733,6 @@ body.tg-open{overflow:hidden}
 @media(max-width:360px){#recordsHubModal .records-type,#bookIntro{grid-template-columns:64px 1fr;gap:9px;padding-inline:8px}.book-arrow{display:none}[data-record-kind=draft] .book-mini{width:62px}}
 /* أغلفة A4 */
 .record-cover-page,.record-print-page,.draft-print-page,.oral-print-page{box-sizing:border-box;direction:rtl;-webkit-print-color-adjust:exact;print-color-adjust:exact;border:none;box-shadow:none;line-height:1.35;text-align:right}
-.book-admin,.record-print-page{--rule:#232b33;--wash:#f0f2f3}
 .book-oral,.oral-print-page{--rule:#095e59;--wash:#e7f4ef}
 .book-draft,.draft-print-page{--rule:#193f6a;--wash:#edf3fa}
 .record-cover-page .book-border,.record-print-page .record-page-frame,.draft-print-page .draft-frame,.oral-print-page .draft-frame{position:absolute;top:5.5mm;bottom:5.5mm;left:5.5mm;right:5.5mm;border:2.6px solid var(--rule)!important;outline:none!important;padding:1.05mm;pointer-events:none}
@@ -846,14 +796,38 @@ body.tg-open{overflow:hidden}
 .record-head .record-admin-title .admin-school{font-size:14px}
 .record-head .record-gender-line,.record-head .record-head-center p,.record-head .record-meta{font-size:14px}
 .record-head .record-record-id{font-size:6px}
-.record-print-page.admin-monochrome .record-table-pdf thead th.vertical{width:12.55mm!important;height:23mm!important;padding:0 .5mm!important}
-.record-print-page.admin-monochrome .record-table-pdf thead th.vertical .vlabel{display:block;position:static;transform:none;white-space:normal;font-size:13px!important;line-height:1.48!important;word-break:normal}
-.record-print-page.admin-monochrome .record-table-pdf thead th.note{width:21mm!important}
-.record-print-page.admin-monochrome .record-table-pdf th.name{width:60mm!important}
-.record-print-page.admin-monochrome .record-table-pdf thead th{height:23mm!important;background:#f0f2f4!important}
-.record-print-page.admin-monochrome .record-table-pdf tbody td{height:7mm!important;line-height:1.18!important}
-.record-print-page.admin-monochrome .record-table-pdf{border:2px solid #202933}
-.record-print-page.admin-monochrome .record-table-pdf tbody td.name,.draft-table td.d-name{padding:0 1.5mm!important;text-align:right;white-space:nowrap}
+/* سجل الإدارة وغلافه يتبعان لون الصف. */
+.record-print-page,.record-cover-page.book-admin{
+ --record-accent:var(--accent);--record-soft:var(--soft);--rule:var(--accent);--wash:var(--soft);
+ --admin-ink:#123e79;
+}
+.record-print-page.gender-female,.record-cover-page.book-admin.gender-female{--admin-ink:#832254}
+.record-print-page.gender-mixed,.record-cover-page.book-admin.gender-mixed{
+ --accent:#6d4bd1;--soft:#f1edff;--admin-ink:#473188;
+}
+.record-cover-page.book-admin .book-head,.record-cover-page.book-admin .book-foot,
+.record-cover-page.book-admin .book-hero,.record-cover-page.book-admin .book-line span{color:var(--admin-ink)}
+.record-cover-page.book-admin .book-line{border-color:var(--rule)}
+.record-print-page .record-admin-title,.record-print-page .record-meta,.record-print-page .record-gender-line{color:var(--admin-ink)}
+.record-print-page .record-table-pdf{border:2px solid var(--rule)}
+.record-print-page .record-table-pdf thead th{
+ height:36mm;background:var(--wash)!important;color:var(--admin-ink);font-weight:700;
+}
+.record-print-page .record-table-pdf thead th.vertical{
+ width:12.55mm;height:36mm;text-align:center;vertical-align:middle;padding:0;
+}
+.record-print-page .record-table-pdf thead th.vertical .vlabel{
+ position:absolute;top:50%;left:50%;width:max-content;direction:rtl;white-space:nowrap;
+ font:700 15px/1.25 "Times New Roman",Arial,serif;transform:translate(-50%,-50%) rotate(-90deg);
+}
+.record-print-page .record-table-pdf th.vertical .label-art{display:block;margin:0 auto;width:9mm;height:33mm}
+.record-print-page .record-table-pdf th.vertical .label-art[hidden],
+.record-print-page .record-table-pdf th.vertical .vlabel[hidden]{display:none!important}
+.record-print-page .record-table-pdf th.note{width:21mm;font-size:14px}
+.record-print-page .record-table-pdf th.name{width:60mm}
+.record-print-page .record-table-pdf tbody td{height:6.55mm;padding:.2mm .55mm;line-height:1.18}
+.record-print-page .record-table-pdf tbody td.name,.draft-table td.d-name{padding:0 1.5mm!important;text-align:right;white-space:nowrap}
+.record-print-page .record-footer-pdf{display:grid;grid-template-columns:1fr 1fr;gap:12mm}
 .record-print-page .record-footer-pdf{bottom:13mm;height:17mm;right:12mm;left:12mm;align-items:center}
 .record-footer-pdf .record-signature,.record-footer-pdf .record-manager{transform:none;line-height:1.25;font-size:14px}
 .record-footer-pdf .record-signature strong,.record-footer-pdf .record-manager strong{font-size:16px}
@@ -3919,8 +3893,8 @@ function bookClass(c){
  const {roomNumber,room,...data}=c||{};
  return {...data,name:recordClassName(data.name)}
 }
-function unifiedCoverHTML(ctx,title,orientation="portrait",monochrome=false){
- const landscape=orientation==="landscape",kind=monochrome?'admin':landscape?'draft':'oral';
+function unifiedCoverHTML(ctx,title,orientation="portrait",admin=false){
+ const landscape=orientation==="landscape",kind=admin?'admin':landscape?'draft':'oral';
  const warn=ctx.outdated?'<div class="old-record-warning">هذا الباركود قديم، يوجد سجل أحدث.</div>':'';
  const subtitle=kind==='admin'?(ctx.mode==='blank'?'سجل بدون درجات':'سجل الدرجات'):kind==='oral'?(ctx.periodLabel||'الامتحان الشفهي'):'متابعة درجات الطلبة';
  const classes=ctx.classesText||'الصف',subjects=ctx.subjectsText||'المادة';
@@ -3929,7 +3903,7 @@ function unifiedCoverHTML(ctx,title,orientation="portrait",monochrome=false){
  const info=line(subjects.includes('،')?'المواد':'المادة',subjects,'subject')+
   line('مدرّس المادة',ctx.teacherName)+line(classes.includes('،')?'الصفوف':'الصف',classes,'classes')+line('الجنس',recordGenderLabel(ctx.gender));
  const heading=`<header class="book-head"><div><img src="ministry-logo.PNG" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/ALtahdi-school/student-AhLtahadi/main/ministry-logo.PNG'" alt=""></div><div><p>وزارة التربية</p><b>${esc(ctx.schoolAdminsText||'إدارة مدرسة التحدي الأهلية المختلطة')}</b></div><div><img src="logo.png" onerror="this.style.visibility='hidden'" alt=""></div></header>`;
- return `<section class="record-cover-page book-${kind} ${recordThemeClass(ctx.gender)} ${monochrome?'admin-monochrome':''} ${landscape?'landscape':''}" dir="rtl">
+ return `<section class="record-cover-page book-${kind} ${recordThemeClass(ctx.gender)} ${landscape?'landscape':''}" dir="rtl">
   ${warn}<div class="book-border"><div></div></div>
   <div class="book-inner">
    ${heading}
@@ -3958,7 +3932,7 @@ function fitRecordPages(host){
   shrink(data.querySelector('.classes b'),13,crowded);
   if(crowded()){inner.classList.add('compact');shrink(data.querySelector('.classes b'),11,crowded)}
  }
- for(const td of host.querySelectorAll('td.d-name,td.name,th.vertical .vlabel,th.note,.draft-table thead th')){
+ for(const td of host.querySelectorAll('td.d-name,td.name,th.note,.draft-table thead th')){
   if(!td.textContent)continue;
   shrink(td,10,()=>td.scrollWidth>td.clientWidth+1)
  }
@@ -3974,10 +3948,69 @@ function fitRecordPages(host){
 }
 function officialPageHTML(rows,pageIndex,totalPages,ctx,startIndex,recordId,publicKey=""){
  const blankCount=Math.max(0,25-rows.length),studentHead=personHead(ctx.c,ctx.gender),warn=ctx.outdated?`<div class="old-record-warning">هذا الباركود قديم — يوجد سجل أحدث</div>`:"",body=rows.map((x,i)=>{const row=x.row,p=Number(row.passGrade??ctx.a.passGrade??50);return`<tr><td class="seq">${startIndex+i+1}</td><td class="name" style="font-size:${recordStudentNameSize(x.student.name)}px">${esc(String(x.student.name||"—").trim())}</td>${recordCellGrade(row.term1,p,ctx.mode)}${recordCellGrade(row.midyear,p,ctx.mode)}${recordCellGrade(row.term2,p,ctx.mode)}${recordCellGrade(row.annual,p,ctx.mode)}${recordCellGrade(row.finalExam,p,ctx.mode)}${recordCellGrade(row.final,p,ctx.mode)}${recordCellGrade(row.secondRound,p,ctx.mode)}${recordCellGrade(row.secondFinal,p,ctx.mode)}<td></td></tr>`}).join(""),blanks=Array.from({length:blankCount},()=>`<tr class="blank-row"><td>—</td><td>—</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join(""),qr=ctx.mode==="grades"&&publicKey?`<div class="record-admin-qr-block"><div class="record-qr-code" data-code="${esc(recordQRURL(publicKey))}"></div><div class="record-record-id">${esc(recordId)}</div></div>`:"";
- return`<section class="record-print-page ${recordThemeClass(ctx.gender)} admin-monochrome">${warn}<div class="record-page-frame"><div></div></div><div class="record-page-corner bl">◆</div><div class="record-page-corner tr">◆</div><img class="record-watermark-logo" src="logo.png" alt="">${startIndex>0?`<div class="record-continuation">تكملة ${esc(ctx.c.name||"الصف")}</div>`:""}<div class="record-page-inner"><header class="record-head"><div class="record-head-side"><div class="record-admin-title"><span class="admin-word">إدارة</span><span class="admin-school">${esc(recordClassStageValue(ctx.c)==="primary"?"ابتدائية التحدي الأهلية المختلطة":"ثانوية التحدي الأهلية المختلطة")}</span></div>${qr}</div><div class="record-head-center"><img class="record-ministry-logo" src="ministry-logo.PNG" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/ALtahdi-school/student-AhLtahadi/main/ministry-logo.PNG'" alt=""><h2>سجل خاص بالإدارة</h2><h3>${esc(ctx.c.name||"—")}</h3><div class="record-gender-line">${esc(recordGenderLabel(ctx.gender))}</div><p>للعام الدراسي ${esc(ctx.year)}</p><div class="record-meta"><span>المادة: ${esc(ctx.a.subjectName)}</span></div></div><div class="record-head-side"><img class="record-school-side-logo" src="logo.png" alt=""></div></header><table class="record-table-pdf"><thead><tr><th class="seq">ت</th><th class="name">${esc(studentHead)}</th><th class="vertical"><span class="vlabel">معدل الفصل الأول</span></th><th class="vertical"><span class="vlabel">نصف السنة</span></th><th class="vertical"><span class="vlabel">معدل الفصل الثاني</span></th><th class="vertical"><span class="vlabel">السعي السنوي</span></th><th class="vertical"><span class="vlabel">الامتحان النهائي</span></th><th class="vertical"><span class="vlabel">الدرجة النهائية</span></th><th class="vertical"><span class="vlabel">درجة الدور الثاني</span></th><th class="vertical"><span class="vlabel">الدرجة النهائية</span></th><th class="note">الملاحظات</th></tr></thead><tbody>${body}${blanks}</tbody></table><footer class="record-footer-pdf"><div class="record-signature">مدرس المادة<strong>${esc(ctx.teacherName)}</strong></div><div class="record-manager">${esc(ctx.managerTitle)} المدرسة<strong>${esc(ctx.managerName)}</strong></div></footer><div class="record-page-no">صفحة ${pageIndex+1} من ${totalPages}</div></div></section>`
+ return`<section class="record-print-page ${recordThemeClass(ctx.gender)}">${warn}<div class="record-page-frame"><div></div></div><div class="record-page-corner bl">◆</div><div class="record-page-corner tr">◆</div><img class="record-watermark-logo" src="logo.png" alt="">${startIndex>0?`<div class="record-continuation">تكملة ${esc(ctx.c.name||"الصف")}</div>`:""}<div class="record-page-inner"><header class="record-head"><div class="record-head-side"><div class="record-admin-title"><span class="admin-word">إدارة</span><span class="admin-school">${esc(recordClassStageValue(ctx.c)==="primary"?"ابتدائية التحدي الأهلية المختلطة":"ثانوية التحدي الأهلية المختلطة")}</span></div>${qr}</div><div class="record-head-center"><img class="record-ministry-logo" src="ministry-logo.PNG" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/ALtahdi-school/student-AhLtahadi/main/ministry-logo.PNG'" alt=""><h2>سجل خاص بالإدارة</h2><h3>${esc(ctx.c.name||"—")}</h3><div class="record-gender-line">${esc(recordGenderLabel(ctx.gender))}</div><p>للعام الدراسي <bdi dir="ltr">${esc(ctx.year)}</bdi></p><div class="record-meta"><span>المادة: ${esc(ctx.a.subjectName)}</span></div></div><div class="record-head-side"><img class="record-school-side-logo" src="logo.png" alt=""></div></header><table class="record-table-pdf"><thead><tr><th class="seq">ت</th><th class="name">${esc(studentHead)}</th><th class="vertical"><span class="vlabel">معدل الفصل الأول</span></th><th class="vertical"><span class="vlabel">نصف السنة</span></th><th class="vertical"><span class="vlabel">معدل الفصل الثاني</span></th><th class="vertical"><span class="vlabel">السعي السنوي</span></th><th class="vertical"><span class="vlabel">الامتحان النهائي</span></th><th class="vertical"><span class="vlabel">الدرجة النهائية</span></th><th class="vertical"><span class="vlabel">درجة الدور الثاني</span></th><th class="vertical"><span class="vlabel">الدرجة النهائية</span></th><th class="note">الملاحظات</th></tr></thead><tbody>${body}${blanks}</tbody></table><footer class="record-footer-pdf"><div class="record-signature">مدرس المادة<strong>${esc(ctx.teacherName)}</strong></div><div class="record-manager">${esc(ctx.managerTitle)} المدرسة<strong>${esc(ctx.managerName)}</strong></div></footer><div class="record-page-no">صفحة ${pageIndex+1} من ${totalPages}</div></div></section>`
 }
 function renderRecordQR(root){root.querySelectorAll(".record-qr-code").forEach(el=>{try{el.innerHTML="";const text=String(el.dataset.code||"").trim();if(!text)return;new QRCode(el,{text,width:320,height:320,colorDark:"#000",colorLight:"#fff",correctLevel:QRCode.CorrectLevel.M});requestAnimationFrame(()=>requestAnimationFrame(()=>{const canvas=el.querySelector("canvas"),img=el.querySelector("img");if(canvas){canvas.style.display="block";canvas.style.width="22mm";canvas.style.height="22mm";if(img)img.remove()}}))}catch(e){console.error(e)}})}
-async function waitRecordAssets(root){const imgs=[...root.querySelectorAll("img[src]")];
+// Keep connected Arabic letters and the same vertical alignment through html2canvas and PDF.
+function prepareAdminLabels(root){
+ const labels=[...root.querySelectorAll('.record-print-page .record-table-pdf th.vertical .vlabel')];
+ if(!labels.length)return;
+ const canvas=document.createElement('canvas'),dpi=4;
+ canvas.width=Math.round(9*96/25.4*dpi);
+ canvas.height=Math.round(33*96/25.4*dpi);
+ const ctx=canvas.getContext('2d');
+ if(!ctx)return;
+ ctx.direction='rtl';
+ ctx.textAlign='center';
+ ctx.textBaseline='alphabetic';
+ const titles=new Set(labels.map(el=>el.textContent.trim()));
+ // A common font size keeps all eight headings aligned, even with font substitution.
+ let size=16;
+ do{
+  ctx.font='700 '+(size*dpi)+'px "Times New Roman", Arial, serif';
+  let fits=true;
+  for(const title of titles){
+   const m=ctx.measureText(title);
+   const width=Math.max(m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0));
+   if(width>canvas.height-6*dpi){fits=false;break}
+  }
+  if(fits||size<=10)break;
+  size-=.25
+ }while(true);
+ const cache=new Map();
+ for(const label of labels){
+  const cell=label.parentElement,text=label.textContent.trim();
+  if(!text||cell.querySelector('.label-art'))continue;
+  cell.setAttribute('scope','col');
+  cell.setAttribute('aria-label',text);
+  label.style.fontSize=size+'px';
+  const ink=getComputedStyle(cell).color,key=ink+'|'+text;
+  if(!cache.has(key)){
+   const m=ctx.measureText(text);
+   const x=((m.actualBoundingBoxLeft||0)-(m.actualBoundingBoxRight||0))/2;
+   const y=((m.actualBoundingBoxAscent??(size*dpi*.78))-(m.actualBoundingBoxDescent??(size*dpi*.22)))/2;
+   ctx.clearRect(0,0,canvas.width,canvas.height);
+   ctx.save();
+   ctx.translate(canvas.width/2,canvas.height/2);
+   ctx.rotate(-Math.PI/2);
+   ctx.fillStyle=ink;
+   ctx.fillText(text,x,y,canvas.height-6*dpi);
+   ctx.restore();
+   cache.set(key,canvas.toDataURL('image/png'))
+  }
+  const img=new Image();
+  img.className='label-art';img.alt='';img.hidden=true;
+  img.onload=()=>{label.hidden=true;img.hidden=false};
+  img.onerror=()=>{label.hidden=false;img.remove()};
+  cell.appendChild(img);
+  img.src=cache.get(key)
+ }
+}
+async function waitRecordAssets(root){
+ if(root.querySelector('.record-print-page')){
+  try{prepareAdminLabels(root)}catch(error){console.warn('ADMIN_LABEL_FALLBACK',error)}
+ }
+ const imgs=[...root.querySelectorAll("img[src]")];
  await Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{
   const done=()=>{clearTimeout(timer);img.removeEventListener("load",done);img.removeEventListener("error",done);resolve()};
   const timer=setTimeout(done,7000);
