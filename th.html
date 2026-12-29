@@ -881,6 +881,57 @@ body.tg-open{overflow:hidden}
  #recordPreviewPages .record-preview-pagenum{bottom:-31px;left:50%;transform:translateX(-50%);padding:4px 8px;background:#344a63;font-size:11px;line-height:1.25}
  #recordPreviewTitle{overflow-wrap:anywhere}
 }
+/* تخصيص معادلة الفصل */
+.tg-shortcuts,.tg-equation-mode,.tg-step-tools{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+#termEditor .tg-shortcuts button,#termEditor #tgMore{color:#1058a4;background:#edf6ff;border-color:#c2dffb}
+#termEditor .tg-equation-mode{background:#edf2f9;margin:0 0 14px;padding:4px;border-radius:13px}
+#termEditor .tg-equation-mode button{border-color:transparent;background:transparent;padding:6px}
+#termEditor .tg-equation-mode button[aria-pressed=true]{background:#174978;color:#fff}
+#termEditor .tg-row .tg-name{min-width:0;width:45%;flex:1 1 95px}
+#termEditor .tg-month>.tg-pick{flex:none}
+#termEditor .tg-month select{flex:1;min-width:0;max-width:235px;margin-inline-end:10px;font-weight:700;padding:5px 6px;font-size:12px}
+#termEditor .tg-month .tg-limit{margin-inline-start:auto}
+#tgMath,#tgTryOutput,.tg-error{line-height:1.7}
+.tg-step{padding:12px;background:#f3f7fc;border:1px solid #dbe7f4;border-radius:14px;margin-bottom:10px}
+.tg-step strong{display:block;color:#0c5696;font-size:13px;margin-bottom:7px}
+.tg-operands{display:grid;grid-template-columns:minmax(0,1fr) minmax(94px,.55fr) minmax(0,1fr);gap:9px;align-items:start}
+#termEditor .tg-operands label{display:block;color:#4c6074;font-weight:bold;font-size:11px;min-width:0}
+#termEditor .tg-operands select,#termEditor .tg-operands input{width:100%;margin-top:4px;font-size:13px;min-height:40px;padding:6px}
+#termEditor .tg-operands select[data-side=op]{background:#e4f1ff;color:#0a519f;border-color:#c3d9ef}
+#termEditor .tg-operands input{text-align:center;direction:ltr}
+#termEditor .tg-scale,#tgTryInputs label{display:flex;align-items:center;justify-content:space-between;color:#173d62;font-weight:bold;padding:10px 0 0;border-top:1px solid #e4ebf4}
+#tgTryInputs label{padding:6px 0;overflow-wrap:anywhere}
+#tgTryInputs label small{color:#50657a}
+#tgTester{background:#f2faf6;border:1px solid #c1e3d0;border-radius:10px;color:#0c654b;padding:10px 12px}
+#tgTester summary{cursor:pointer;font-weight:bold;font-size:13px}
+#tgTryOutput{font-weight:bold}
+.tg-error{display:block;font-size:10px;color:#a22d26;white-space:normal;overflow-wrap:anywhere}
+#termEditor .tg-with-steps #tgPickAll,#termEditor .tg-with-steps #tgFirstThird{display:none}
+#termEditor .tg-with-steps .tg-tips{margin:0}
+.tg-toolbar #tgResetPair{color:#0b538d;background:#f2f8ff}
+.tg-toolbar #tgBuild{color:#164b7b}
+@media(max-width:540px){
+ #termEditor .tg-month select{font-size:11px;padding:4px 2px;margin-inline-end:4px}
+ #termEditor .tg-row .tg-name{font-size:12px;padding:6px}
+ #termEditor .tg-shortcuts button,#termEditor .tg-equation-mode button,#termEditor .tg-step-tools button{font-size:11px;padding-inline:4px}
+ .tg-step{padding:10px}
+ .tg-operands{display:flex;flex-direction:column}
+ .tg-operands>*,#termEditor .tg-operands label{width:100%}
+ #termEditor .tg-operands label{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center}
+ #termEditor .tg-operands select{margin-top:0}
+ #termEditor .tg-operands input{width:calc(100% - 72px);margin-right:72px}
+}
+@media(max-width:370px){
+ #termEditor .tg-month .tg-moves{width:54px}
+ #termEditor .tg-month .tg-move{width:24px}
+ #termEditor .tg-month select{font-size:10px}
+ .tg-step{padding:8px}
+}
+
+#termEditor #tgToMath{display:block;width:100%;color:#104d88;background:#e9f3ff;border-color:#c8def6}
+#tgFullNote{padding:10px 12px;color:#81460a;background:#fff8eb;border:1px solid #f2d6a7;font-weight:bold;font-size:12px;line-height:1.8;border-radius:10px;margin:8px 0}
+#tgGroupPanel>.tg-presets{margin-top:8px}
+@supports not (inset:0){.tg-operands>*+*{margin-top:5px}}
 </style></head>
 <body>
 <div id="loaderScreen" class="loader-screen"><div class="loader-box"><img src="logo.png" class="loader-logo" alt=""><div class="spinner"></div><p>جاري تحميل منصة الأستاذ</p></div></div>
@@ -1013,13 +1064,14 @@ body.tg-open{overflow:hidden}
     <section id="tgDirectPanel" class="tg-group" hidden>
      <h4>درجة واحدة لكل طالب</h4>
      <p>تختفي أعمدة الأشهر والمجموعات وتدخل صافي الفصل بنفسك. تبقى الدرجات الرسمية والمسودات المحفوظة كما هي.</p>
-     <label class="tg-pick"><input id="tgBoth" type="checkbox">إلغاء تقسيم الفصل الأول والثاني معًا</label>
+     <div class="tg-shortcuts"><button type="button" id="tgDirectMonths">العودة للشهر الأول والثاني</button><button type="button" id="tgDirectGroups">إعداد مجموعات</button></div>
+     <label class="tg-pick"><input id="tgBoth"  type="checkbox">إلغاء تقسيم الفصل الأول والثاني معًا</label>
      <p class="tg-caption">إذا تركت الخيار فارغًا، يطبّق الإلغاء على الفصل المفتوح فقط. لا يتغيّر نصف السنة والامتحان النهائي والدور الثاني.</p>
     </section>
     <section id="tgMonthPanel" class="tg-group">
      <div class="tg-month-head"><label>عدد الأشهر <select id="tgMonthCount"></select></label>
       <button type="button" data-tg="months">استعادة الشهرين</button></div>
-     <p class="tg-caption">حدّد الأشهر الداخلة في الحساب. استخدم الأسهم لترتيب الأعمدة.</p>
+     <p class="tg-caption">اختر اسم كل شهر ودرجته الكاملة. علامة الصح تحدّد الأشهر الداخلة في الحساب.</p>
      <div id="tgMonthRows"></div>
      <div class="tg-tips"><button type="button" id="tgFirstThird">الأعلى بين الأول والثالث</button><button type="button" id="tgPickAll">تحديد الكل</button></div>
     </section>
@@ -1028,11 +1080,30 @@ body.tg-open{overflow:hidden}
      <button type="button" data-tg="example">مثال امتحان وحضور وإنشاء</button>
      <button type="button" data-tg="blank">تقسيم جديد</button>
     </div>
-    <div class="tg-caption">أضف مفردات كل مجموعة وحدد درجاتها. يمكنك تكرار المفردة في مجموعة أخرى بدرجة مستقلة.</div>
+    <div class="tg-caption">سمِّ كل مجموعة وأضف مفرداتها ودرجاتها الكاملة. يمكنك تعديل اسم أي مفردة. اختر طريقة حساب الفصل أسفل المجموعات.</div>
+    <button type="button" id="tgToMath">إعداد المعادلة بين المجموعات ↓</button>
     <div id="tgGroups"></div>
     <button class="tg-add-group" type="button" data-tg="add-group">＋ إضافة مجموعة</button>
     </div>
     <section class="tg-final" id="tgFinal">
+<div class="tg-equation-mode" id="tgFormat">
+      <button type="button" id="tgSimple">حساب موحّد</button>
+      <button type="button" id="tgAdvanced">معادلة مخصّصة</button>
+     </div>
+     <div id="tgMath" hidden>
+      <h4 id="tgMathHeading"></h4>
+      <p class="tg-caption">حدّد الطرف الأول، ثم العملية، ثم الطرف الثاني. ناتج آخر خطوة هو درجة الفصل.</p>
+      <div id="tgSteps"></div>
+      <div class="tg-step-tools"><button type="button" id="tgMore">＋ إضافة خطوة</button><button type="button" id="tgUndo" class="tg-remove">حذف آخر خطوة</button></div>
+      <label class="tg-scale">الدرجة الكاملة لناتج المعادلة <input type="text" inputmode="decimal" id="tgOutOf" class="tg-max"></label>
+      <p class="tg-caption" id="tgScaleHint"></p>
+      <p id="tgFullNote" role="status" hidden></p>
+      <details id="tgTester">
+       <summary>جرّب المعادلة قبل الاعتماد</summary>
+       <p class="tg-caption">اكتب ناتج كل مجموعة للتجربة فقط. هذه الأرقام لا تُحفظ مع درجات الطلبة.</p>
+       <div id="tgTryInputs"></div><div id="tgTryOutput" aria-live="polite"></div>
+      </details>
+     </div>
      <h4 id="tgRuleTitle">طريقة الحساب</h4>
      <div class="tg-method" id="tgCombine" role="group" aria-label="احتساب صافي الفصل">
       <button type="button" data-tg="average">المتوسط</button><button type="button" data-tg="sum">المجموع</button><button type="button" data-tg="highest">الأعلى</button>
@@ -1398,7 +1469,7 @@ function formulaBasePath(){const a=activeAssignment();return`gradeSchemas/${enco
 /* الفصلان فقط. تبقى مفردات كل مجموعة مستقلة حتى عند تكرار اسم المفردة. */
 const TG_KIND='term_groups_v1';
 const tgTerm=p=>p==='term1'||p==='term2';
-const tgTypes=[{key:'exam',label:'امتحان'},...COMPONENTS.filter(x=>!/^month\d+$/.test(x.key)),...COMPONENTS.filter(x=>/^month\d+$/.test(x.key))];
+const tgTypes=[{key:'exam',label:'امتحان'},{key:'custom',label:'مفردة باسم أكتبه'},...COMPONENTS.filter(x=>!/^month\d+$/.test(x.key)),...COMPONENTS.filter(x=>/^month\d+$/.test(x.key))];
 const tgModes={sum:'المجموع',average:'المتوسط',highest:'الأعلى'};
 const tgClean=n=>Number(Number(n).toFixed(8));
 const tgRound=n=>Math.round(n+Number.EPSILON*Math.max(1,Math.abs(n)));
@@ -1449,6 +1520,107 @@ function tgMonths(max){
   return {title:label,mode:'sum',items:[{key:'month'+i,type:'month'+i,label,max}]}
  })}
 }
+// All operands refer to a group, a literal or the result of an earlier step.
+const tgOps=[['add','+ جمع','+'],['sub','− طرح','-'],['mul','× ضرب','*'],['div','÷ قسمة','/'],['high','الأعلى','MAX'],['avg','المتوسط','AVG']];
+function tgOperation(op,x,y){
+ if(op==='div'&&y===0)throw Error('لا يمكن القسمة على صفر');
+ if(op==='add')return x+y;
+ if(op==='sub')return x-y;
+ if(op==='mul')return x*y;
+ if(op==='div')return x/y;
+ if(op==='high')return Math.max(x,y);
+ if(op==='avg')return (x+y)/2;
+ throw Error('اختر عملية حسابية')
+}
+function tgFormulaPlan(b,plan,parts,a,components){
+ const outOf=tgNumber(b.outOf),maxGrade=Number(a.maxGrade||100);
+ if(!outOf||outOf<=0)throw Error('اكتب الدرجة الكاملة لناتج المعادلة.');
+ if(!Array.isArray(b.steps)||!b.steps.length)throw Error('أضف خطوة للمعادلة.');
+ const used=new Set(),links=new Set(),expr=[],steps=[];
+ b.steps.forEach((s,i)=>{
+  const fail=msg=>{throw Error('الخطوة '+(i+1)+' • '+msg)};
+  const op=tgOps.find(t=>t[0]===s.op);
+  if(!op)fail('اختر العملية.');
+  const row={op:s.op};
+  function read(side){
+   const ref=String(s[side]||'');
+   row[side]=ref;
+   if(ref==='num'){
+    const num=tgNumber(s[side+'Num']);
+    if(num===null)fail('اكتب عددًا صالحًا.');
+    if(side==='right'&&s.op==='div'&&num===0)fail('لا يمكن القسمة على صفر.');
+    row[side+'Num']=num;return String(num)
+   }
+   if(!/^[gs](0|[1-9]\d*)$/.test(ref))fail('اختر الطرفين من جديد.');
+   const n=Number(ref.slice(1));
+   if(ref[0]==='g'&&n<plan.groups.length){
+    used.add(n);return parts[n]
+   }
+   if(ref[0]==='s'&&n<i){
+    links.add(n);return expr[n]
+   }
+   fail('اختر مجموعة موجودة أو ناتج خطوة سابقة.')
+  }
+  const left=read('left'),right=read('right');
+  if(s.left==='num'&&s.right==='num')fail('اختر مجموعة أو ناتجًا سابقًا.');
+  if(s.left===s.right&&['div','sub'].includes(s.op))fail('اختر طرفين مختلفين.');
+  const formula=s.op==='high'||s.op==='avg'?op[2]+'('+left+','+right+')':'('+left+op[2]+right+')';
+  if(formula.length>8192)fail('بسّط المعادلة قبل اعتمادها.');
+  expr.push(formula);steps.push(row)
+ });
+ for(let i=0;i<steps.length-1;i++)if(!links.has(i))throw Error('اربط ناتج الخطوة '+(i+1)+' بخطوة لاحقة حتى يدخل في صافي الفصل.');
+ if(!used.size)throw Error('اربط المعادلة بمجموعة واحدة على الأقل.');
+ plan.groups.forEach((g,i)=>g.selected=used.has(i));
+ Object.assign(plan,{equation:true,rest:'ignore',steps,outOf});
+ const expression=expr[expr.length-1];
+ return {components,builder:plan,expression,maxGrade,maxResult:outOf,scaleMode:outOf===maxGrade?'direct':'normalize',rounding:1,subjectId:a.subjectId,subjectName:a.subjectName}
+}
+function tgFormulaResult(plan,values,maxGrade){
+ const results=[],outOf=tgNumber(plan.outOf);
+ for(const s of plan.steps){
+  const get=k=>s[k]==='num'?tgNumber(s[k+'Num']):(s[k][0]==='g'?values:results)[Number(s[k].slice(1))];
+  const x=get('left'),y=get('right');
+  if(!Number.isFinite(x)||!Number.isFinite(y))return {results,value:null};
+  let n;
+  try{n=tgOperation(s.op,x,y)}
+  catch(e){return {results,value:null,error:e.message+' في الخطوة '+(results.length+1)}}
+  if(!Number.isFinite(n))return {results,value:null,error:'ناتج غير صالح'};
+  results.push(n)
+ }
+ const raw=results[results.length-1];
+ if(!outOf||!Number.isFinite(raw))return {results,value:null};
+ if(raw < -1e-8||raw>outOf+1e-8)return {results,value:null,error:'الناتج '+tgClean(raw)+' خارج المدى من 0 إلى '+outOf};
+ // Round the converted net mark only, never the intermediate operations.
+ const net=(raw/outOf)*maxGrade;
+ return {results,value:tgRound(Math.max(0,Math.min(maxGrade,net)))}
+}
+function tgFormulaText(plan){
+ const texts=[];
+ for(const s of plan.steps||[]){
+  const name=k=>{
+   const r=s[k]||'',n=Number(r.slice(1));
+   if(r==='num')return rawText(s[k+'Num'])||'…';
+   if(r[0]==='s')return texts[n]||'…';
+   return plan.groups[n]?.title||'…'
+  };
+  const x=name('left'),y=name('right'),symbol={add:' + ',sub:' ناقص ',mul:' × ',div:' ÷ '};
+  const text=s.op==='high'?'الأعلى بين ('+x+'، '+y+')':s.op==='avg'?'متوسط ('+x+'، '+y+')':'('+x+symbol[s.op]+y+')';
+  texts.push(text.length>420?'ناتج الخطوة '+(texts.length+1):text)
+ }
+ const outOf=tgNumber(plan.outOf);
+ return (texts[texts.length-1]||'…')+(outOf&&outOf!==subjectMax()?' × '+subjectMax()+' ÷ '+outOf:'')
+}
+function tgRowFormula(code,period,b){
+ return tgFormulaResult(b,b.groups.map(g=>tgGroupGrade(code,period,g)),subjectMax())
+}
+function tgRowError(code,period){
+ const b=tgPlan(period);
+ return b?.equation&&!editLocked(period)?tgRowFormula(code,period,b).error||'':''
+}
+function tgNetCell(code,period){
+ const error=tgRowError(code,period);
+ return error?'<small class="tg-error">'+esc(error)+'</small>':esc(periodTotal(code,period)??'—')
+}
 function tgSchema(builder,a){
  const components={},maxima=[],parts=[],seen=new Set();
  if(!builder||!Array.isArray(builder.groups)||!builder.groups.length||!Object.prototype.hasOwnProperty.call(tgModes,builder.combine))throw Error('اختر طريقة احتساب الفصل.');
@@ -1461,28 +1633,32 @@ function tgSchema(builder,a){
    if(!type||!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(key)||seen.has(key)||!key.startsWith(type.key))throw Error('تحقق من مفردات '+title+'.');
    if(max===null||max<=0)throw Error('حدّد الدرجة العظمى لمفردة '+type.label+' في '+title+'.');
    seen.add(key);components[key]=max;
-   return {key,type:type.key,label:type.label,max}
+   const label=rawText(it.label??type.label);
+   if(!label||label.length>50)throw Error('اكتب اسم المفردة في '+title+'.');
+   return {key,type:type.key,label,max}
   });
+  if(new Set(items.map(c=>c.label)).size!==items.length)throw Error('ميّز أسماء المفردات داخل '+title+'.');
   maxima.push(tgJoin(g.mode,items.map(c=>c.max)));
   parts.push(tgExpr(g.mode,items.map(c=>c.key)));
   return {title,mode:g.mode,selected:g.selected!==false,items}
  });
  const layout=builder.layout==='months'?'months':'groups';
  if(layout==='months'&&groups.some(g=>g.items.length!==1||!/^month\d+$/.test(g.items[0].type)||g.items[0].type!==g.items[0].key))throw Error('راجع الأشهر المحددة.');
- if(!groups.some(g=>g.selected))throw Error(layout==='months'?'اختر شهرًا واحدًا على الأقل.':'اختر مجموعة واحدة على الأقل.');
+ if(!builder.equation&&!groups.some(g=>g.selected))throw Error(layout==='months'?'اختر شهرًا واحدًا على الأقل.':'اختر مجموعة واحدة على الأقل.');
  const rest=builder.rest||'ignore';
  if(rest!=='ignore'&&!Object.prototype.hasOwnProperty.call(tgModes,rest))throw Error('حدّد طريقة حساب الباقي.');
  const plan={kind:TG_KIND,layout,groups,combine:builder.combine,rest};
+ if(builder.equation===true)return tgFormulaPlan(builder,plan,parts,a,components);
  const maxResult=tgClean(tgReduce(plan,maxima,tgJoin)),maxGrade=Number(a.maxGrade||100);
  if(!Number.isFinite(maxResult)||maxResult<=0)throw Error('راجع درجات المجموعات.');
  return {components,builder:plan,expression:tgReduce(plan,parts,tgExpr),
   maxGrade,maxResult,scaleMode:'direct',rounding:1,subjectId:a.subjectId,subjectName:a.subjectName}
 }
-function tgFits(schema){return Math.abs(schema.maxResult-schema.maxGrade)<.00001}
+function tgFits(schema){return schema.builder?.equation===true||Math.abs(schema.maxResult-schema.maxGrade)<.00001}
 function tgDef(a){return tgSchema(tgMonths(Number(a.maxGrade||100)),a)}
 function tgAdapt(plan,fromMax,a){
  const b=deepCopy(plan),ratio=Number(a.maxGrade||100)/fromMax;
- if(ratio!==1){
+ if(!b.equation&&ratio!==1){
   for(const g of b.groups)for(const item of g.items)item.max=tgClean(tgNumber(item.max)*ratio)
  }
  return tgSchema(b,a)
@@ -1495,6 +1671,7 @@ function tgColumns(b){
  return b.groups.flatMap((g,i)=>g.items.map((x,j)=>({...x,group:i,groupTitle:g.title,optional:g.selected===false&&(!b.rest||b.rest==='ignore'),subtotal:g.items.length>1&&j===g.items.length-1})))
 }
 function tgSummary(b){
+ if(b.equation)return tgFormulaText(b);
  return tgReduce(b,b.groups.map(g=>g.title||'…'),(mode,titles)=>{
   if(!titles.length)return 'حدّد ما يدخل في الحساب';
   if(titles.length===1)return titles[0];
@@ -1509,6 +1686,7 @@ function tgGroupGrade(code,period,group){
  return tgJoin(group.mode,values)
 }
 function tgScore(code,period,b){
+ if(b.equation)return tgRowFormula(code,period,b).value;
  const raw=tgReduce(b,b.groups.map(g=>tgGroupGrade(code,period,g)),tgJoin);
  return raw===null?null:Math.min(subjectMax(),Math.max(0,tgRound(raw)))
 }
@@ -1557,9 +1735,12 @@ function tgRenderInfo(){
   (prior?'<small>الدرجة السابقة للعرض فقط. أدخل المفردات الفعلية لاعتماد صافي جديد.</small>':'')+
   (submissionAdminReopened(p)?'<small>'+esc(submissionUnlockText(p))+'</small>':'')+
   '</div><div class="tg-toolbar"><button class="tg-primary" type="button" id="tgEdit">إعادة التقسيم</button>'+
-  (direct?'':'<button type="button" id="tgCancelPlan">إلغاء التقسيم</button>')+
+  (direct?'<button type="button" id="tgBuild">إنشاء مجموعات</button>':'<button type="button" id="tgCancelPlan">إلغاء التقسيم</button>')+
+  (!b||b.layout!=='months'||b.equation||b.combine!=='average'||b.groups.length!==2||b.groups.some((g,i)=>g.selected===false||g.items[0].key!=='month'+(i+1)||Number(g.items[0].max)!==subjectMax())?'<button type="button" id="tgResetPair">العودة للشهر الأول والثاني</button>':'')+
   '<button class="tg-many" type="button" id="tgCopy">'+(direct?'اعتماد الإدخال المباشر على جميع صفوفي':'اعتماد التقسيم على جميع صفوفي')+'</button></div>';
  if(!direct)$('tgCancelPlan').onclick=()=>tgOpen(p,false,true);
+ else $('tgBuild').onclick=()=>tgReturn(p,'groups');
+ if($('tgResetPair'))$('tgResetPair').onclick=()=>tgReturn(p,'months');
  $('tgEdit').onclick=()=>tgOpen(p,false);
  $('tgCopy').onclick=()=>tgOpen(p,true)
 }
@@ -1677,31 +1858,7 @@ function renderPeriodButtons(){
 }
 async function selectPeriod(period){selectedPeriod=period;await Promise.all([loadGradeLocks(),loadSubmissionState()]);renderPeriodButtons();renderFormulaInfo();renderGradeTable();if(editLocked(period))toast(editLockText(period))}
 function renderFormulaInfo(){
- const list=
-        activeComponents(
-         selectedPeriod
-        ),
-       a=
-        activeAssignment(),
-       locked=
-        editLocked(
-         selectedPeriod
-        ),
-       pending=
-        submissionPendingAdmin(
-         selectedPeriod
-        ),
-       reopened=
-        submissionAdminReopened(
-         selectedPeriod
-        ),
-       txt=
-        formulaConfigured(
-         selectedPeriod
-        )
-         ?`${list.map(x=>`${x.label} (${x.max})`).join("، ")} — ${formulas?.[selectedPeriod]?.builder?"احتساب تلقائي بالاختيارات المعتمدة":"التقسيم المعتمد"} — النهائي من ${subjectMax()}`
-         :`يمكن إدخال درجة ${PERIODS[selectedPeriod].label} مباشرة من ${subjectMax()}، أو إعداد تقسيم الدرجة إلى مفردات.`;
-
+ const a=activeAssignment(),locked=editLocked(selectedPeriod),pending=submissionPendingAdmin(selectedPeriod),reopened=submissionAdminReopened(selectedPeriod);
  $("formulaInfo").className=
   `grade-info ${locked?"locked":""} ${pending?"pending-admin":""} ${reopened?"reopened":""}`;
 
@@ -1716,15 +1873,10 @@ function renderFormulaInfo(){
  }
 
  if(tgTerm(selectedPeriod))return tgRenderInfo();
- $("formulaInfo").innerHTML=
-  `<div>
-    <strong>${esc(a?.subjectName||"المادة")}:</strong> ${txt}
-    ${reopened?`<div class="lock-state-line reopened">${esc(submissionUnlockText(selectedPeriod))}</div>`:""}
-   </div>
-   <div class="schema-action-bar">
-    <button class="schema-button schema-create" type="button" onclick="openFormulaModal('${selectedPeriod}')">${formulaConfigured(selectedPeriod)?'تعديل التقسيم':'تقسيم الدرجات'}</button>
-    ${formulas?.[selectedPeriod]?`<button class="schema-button schema-delete" type="button" onclick="deleteGradeDivision('${selectedPeriod}')">حذف التقسيم</button>`:''}
-   </div>`
+ const parts=formulaConfigured(selectedPeriod)?activeComponents(selectedPeriod):[];
+ const note=parts.length?parts.map(x=>x.label+' ('+x.max+')').join('، ')+' • الدرجة النهائية من '+subjectMax():'أدخل درجة '+PERIODS[selectedPeriod].label+' مباشرة من '+subjectMax()+'.';
+ $('formulaInfo').innerHTML='<div><strong>'+esc(a?.subjectName||'المادة')+'</strong> • '+esc(note)+
+  (reopened?'<div class="lock-state-line reopened">'+esc(submissionUnlockText(selectedPeriod))+'</div>':'')+'</div>'
 }
 function filteredStudents(){const q=norm($("searchInput").value);return studentsOfClass(selectedClassId).filter(st=>!q||norm(`${st.name} ${st.code}`).includes(q))}
 function componentValue(code,period,key){
@@ -1868,25 +2020,8 @@ function markGradeColumnUnsaved(key){
  if(b){b.classList.remove('saved');b.textContent='حفظ العمود'}
 }
 async function deleteGradeDivision(period=selectedPeriod){
- if(tgTerm(period))return tgOpen(period,false,true);
- if(await refreshEditLock(period))return toast(editLockText(period),'warn');
- if(submissionPreviouslySubmitted(period))return toast('لا يجوز حذف تقسيم سبق تقديم درجاته رسميًا. يجب مراجعة الإدارة.','warn');
- const current=formulas?.[period];if(!current)return toast('ماكو تقسيم محفوظ لهذه الفترة.','info');
- if(!window.confirm(`حذف تقسيم ${PERIODS[period]?.label||period}؟ سيتم حذف مسودات أعمدته غير المعتمدة، ولن تُحذف درجات الطلاب الرسمية.`))return;
- if(!window.confirm('تأكيد أخير: هل تريد حذف التقسيم والمسودات المرتبطة به؟'))return;
- if(!await verifyTeacherWritePermission())return toast('تعذر التحقق من صلاحية الأستاذ.','error');
- try{
-  const updates={};
-  updates[`${formulaBasePath()}/${period}`]=null;
-  updates[teacherDraftPeriodPath(period)]=null;
-  await dbPatch('',updates);
-  delete formulas[period];
-  await loadClassGrades();await loadSavedColumnDrafts();
-  renderPeriodButtons();renderFormulaInfo();renderGradeTable();
-  toast('تم حذف التقسيم ومسوداته. لم يُمس أي سجل رسمي للدرجات.','success');
- }catch(error){console.error('SCHEMA_DELETE_FAILED',error);toast('تعذر حذف التقسيم: '+error.message,'error')}
+ if(tgTerm(period)&&period===selectedPeriod)return tgOpen(period,false,true)
 }
-
 function renderGradeTable(){
  const list=filteredStudents(),components=activeComponents(selectedPeriod),configured=formulaConfigured(selectedPeriod),max=subjectMax(),pass=subjectPass(),locked=editLocked(selectedPeriod),annualLocked=periodLocked("annual"),c=classes[selectedClassId]||{},gender=classGenderForUI(c,list);
  if(!list.length){$("tableArea").innerHTML=`<div class="empty">لا توجد أسماء مطابقة.</div>`;return}
@@ -1902,7 +2037,7 @@ function renderGradeTable(){
      const raw=directValue(st.code,selectedPeriod),critical=isCriticalGrade(raw,max,pass);
      return`<td class="score-col"><input class="score-input ${critical?"critical":""} ${rawText(raw)!==""&&!Number.isFinite(Number(raw))?"textual":""}" type="text" inputmode="decimal" data-student="${esc(st.code)}" data-direct="1" data-max="${max}" data-pass="${pass}" data-original="${esc(raw)}" value="${esc(raw)}" onfocus="scoreFocus(this)" oninput="scoreChanged(this)"></td>`
     })());
-  return`<tr><td class="seq-col">${esc(st.serial||i+1)}</td><td class="name-col"><div class="student-name">${esc(st.name||"—")}</div><div class="student-code">${esc(st.code)}</div></td>${inputs}<td id="periodTotal_${safeId(st.code)}" class="total-col period-total-col">${periodTotal(st.code,selectedPeriod)??"—"}${tgHasPrevious(st.code,selectedPeriod)&&!locked?`<small class="tg-old">درجة سابقة</small>`:""}</td><td id="annual_${safeId(st.code)}" class="total-col ${annualLocked?"admin-locked-annual":annualFail?"fail":""}">${annualLocked?"مقفل":(annual===null?"—":annual)}</td></tr>`
+  return`<tr><td class="seq-col">${esc(st.serial||i+1)}</td><td class="name-col"><div class="student-name">${esc(st.name||"—")}</div><div class="student-code">${esc(st.code)}</div></td>${inputs}<td id="periodTotal_${safeId(st.code)}" class="total-col period-total-col">${tgNetCell(st.code,selectedPeriod)}${tgHasPrevious(st.code,selectedPeriod)&&!locked?`<small class="tg-old">درجة سابقة</small>`:""}</td><td id="annual_${safeId(st.code)}" class="total-col ${annualLocked?"admin-locked-annual":annualFail?"fail":""}">${annualLocked?"مقفل":(annual===null?"—":annual)}</td></tr>`
  }).join("")}</tbody></table></div>`;
  $("saveGradesBtn").disabled=locked;
  $("saveGradesBtn").classList.toggle("pending",submissionPendingAdmin(selectedPeriod));
@@ -1936,7 +2071,7 @@ function scoreChanged(input){
  if(input.dataset.direct){if(raw==="")delete rec[selectedPeriod];else rec[selectedPeriod]=stored}
  else{hydrateComponentsFromDirect(code,selectedPeriod);if(rec.components==null)rec.components={};if(rec.components[selectedPeriod]==null)rec.components[selectedPeriod]={};if(raw==="")delete rec.components[selectedPeriod][input.dataset.component];else rec.components[selectedPeriod][input.dataset.component]=stored;const total=periodTotal(code,selectedPeriod);if(total===null)delete rec[selectedPeriod];else rec[selectedPeriod]=total}
  tgUpdateRow(code);
- const periodCell=$(`periodTotal_${safeId(code)}`);if(periodCell)periodCell.textContent=periodTotal(code,selectedPeriod)??"—";
+ const periodCell=$(`periodTotal_${safeId(code)}`);if(periodCell)periodCell.innerHTML=tgNetCell(code,selectedPeriod);
  const annual=annualPreview(code),annualCell=$(`annual_${safeId(code)}`),annualLocked=periodLocked("annual");if(annualCell){annualCell.textContent=annualLocked?"مقفل":(annual===null?"—":annual);annualCell.classList.toggle("admin-locked-annual",annualLocked);annualCell.classList.toggle("fail",!annualLocked&&annual!==null&&annual<subjectPass())}
 }
 
@@ -2412,6 +2547,7 @@ function builderGenerate(list,b){
  return{expression:parts.join(''),description:'التقسيم السابق'}
 }
 function openFormulaModal(period){
+ if(!tgTerm(period))return;
  if(tgTerm(period)){
   $("formulaModal").classList.remove("show");
   if(selectedPeriod===period)return tgOpen(period,false);
@@ -2420,7 +2556,7 @@ function openFormulaModal(period){
  if(editLocked(period)){toast(editLockText(period),"warn");return}
  editingPeriod=period;BUILDER_DRAFT=null;const f=formulas?.[period]||{},values=f.components||{};
  $("formulaModalTitle").textContent=`تقسيم ${PERIODS[period].label}`;
-  $("formulaTargetPeriod").innerHTML=Object.entries(PERIODS).map(([key,val])=>`<option value="${esc(key)}" ${key===period?"selected":""}>${esc(val.label)}</option>`).join("");
+  $("formulaTargetPeriod").innerHTML=Object.entries(PERIODS).filter(([key])=>tgTerm(key)).map(([key,val])=>`<option value="${esc(key)}" ${key===period?"selected":""}>${esc(val.label)}</option>`).join("");
  $("formulaModalDesc").textContent=`الدرجة النهائية لمادة ${activeAssignment()?.subjectName||"—"} من ${subjectMax()}. اختر الأقسام أولًا، ثم حدد درجاتها، وبعدها وزع الأقسام على مجموعات الجمع والطرح والأعلى والقسمة.`;
  $("componentList").innerHTML=COMPONENTS.map(comp=>`<label class="component-choice"><input type="checkbox" class="component-check" data-key="${esc(comp.key)}" ${Number(values[comp.key])>0?"checked":""}><span>${esc(comp.label)}</span><small>اختر</small></label>`).join("");
  $("formulaExpression").value=f.expression||"";$("formulaScaleMode").value="direct";$("formulaRounding").value=String(f.rounding??"0.5");
@@ -2508,6 +2644,7 @@ function updateFormulaTotal(){
  }
 }
 $("saveFormulaBtn").onclick=async()=>{
+ if(!tgTerm(editingPeriod))return;
  if(await refreshEditLock(editingPeriod)){toast(editLockText(editingPeriod),"warn");$("formulaModal").classList.remove("show");renderPeriodButtons();renderFormulaInfo();renderGradeTable();return}
  if(!await verifyTeacherWritePermission()){toast("تعذر التحقق من صلاحية حساب الأستاذ.","error");return}
  if(!updateFormulaTotal()){toast("راجع درجات المفردات وخيارات التقسيم.","warn");return}
@@ -2600,6 +2737,141 @@ function tgNewKey(type){
 }
 const tgMonthItems=COMPONENTS.filter(x=>/^month\d+$/.test(x.key));
 $('tgMonthCount').innerHTML=builderOptionList(tgMonthItems.map((_,i)=>[i+1,i+1]),2);
+function tgQuickChoose(mode){
+ if(!TG_EDIT||TG_EDIT.busy)return;
+ if(mode==='months'){
+  TG_EDIT.monthCache={};TG_EDIT.plans.months=tgMonths(subjectMax())
+ }
+ tgSwitch(mode)
+}
+function tgReturn(p,mode){
+ tgOpen(p,false);
+ if(TG_EDIT&&tgCurrent())tgQuickChoose(mode)
+}
+$('tgDirectMonths').onclick=()=>tgQuickChoose('months');
+$('tgDirectGroups').onclick=()=>tgQuickChoose('groups');
+function tgSlideRefs(b,order){
+ // Keep references attached to the same groups after a move or deletion.
+ for(const s of b.steps||[])for(const k of ['left','right']){
+  if(!s[k]||s[k][0]!=='g')continue;
+  const next=order.indexOf(Number(s[k].slice(1)));
+  s[k]=next<0?'':'g'+next
+ }
+}
+function tgStartStep(b){
+ const i=b.steps.length,refs=new Set();
+ for(const s of b.steps){refs.add(s.left);refs.add(s.right)}
+ const first=Math.max(0,b.groups.findIndex(g=>g.selected!==false));
+ const left=i?'s'+(i-1):'g'+first;
+ const next=b.groups.findIndex((g,j)=>g.selected!==false&&j!==first&&!refs.has('g'+j));
+ b.steps.push(next>=0?{left,op:'add',right:'g'+next}:{left,op:'div',right:'num',rightNum:i?2:1})
+}
+function tgEquationMode(on){
+ if(!TG_EDIT||TG_EDIT.busy)return;
+ const b=TG_EDIT.plan;
+ b.equation=on;
+ if(on){
+  if(!b.steps?.length){b.steps=[];tgStartStep(b)}
+  if(b.outOf===undefined)b.outOf=subjectMax()
+ }
+ tgRender();
+ $('tgFormat').scrollIntoView({block:'nearest'})
+}
+$('tgToMath').onclick=()=>{
+ if(!TG_EDIT||TG_EDIT.busy)return;
+ tgEquationMode(true);
+ $('tgFormat').scrollIntoView({block:'start'})
+};
+$('tgSimple').onclick=()=>tgEquationMode(false);
+$('tgAdvanced').onclick=()=>tgEquationMode(true);
+function tgStepControl(plan,row,i,side){
+ const opts=plan.groups.map((g,j)=>['g'+j,(j+1)+' · '+(g.title||'مجموعة')]);
+ for(let j=0;j<i;j++)opts.push(['s'+j,'ناتج الخطوة '+(j+1)]);
+ opts.push(['num','عدد ثابت']);
+ const label=side==='left'?'الطرف الأول':'الطرف الثاني';
+ const ref=row[side];
+ if(!ref)opts.unshift(['','اختر من جديد']);
+ return '<div class="tg-part"><label>'+label+'<select data-side="'+side+'" aria-label="'+label+' للخطوة '+(i+1)+'">'+builderOptionList(opts,ref)+'</select></label>'+
+  (ref==='num'?'<input class="tg-lit" aria-label="قيمة '+label+' للخطوة '+(i+1)+'" inputmode="decimal" type="text" data-number="'+side+'" value="'+esc(row[side+'Num']??'')+'" placeholder="العدد">':'')+'</div>'
+}
+function tgUsed(plan){
+ const used=new Set();
+ for(const row of plan.steps||[])for(const ref of [row.left,row.right])if(ref&&ref[0]==='g')used.add(Number(ref.slice(1)));
+ return used
+}
+function tgDrawEquation(){
+ const b=TG_EDIT.plan,active=!!b.equation;
+ $('tgSimple').setAttribute('aria-pressed',String(!active));
+ $('tgAdvanced').setAttribute('aria-pressed',String(active));
+ $('tgRuleTitle').hidden=$('tgCombine').hidden=active;
+ $('tgMath').hidden=!active;
+ $('tgDesign').classList.toggle('tg-with-steps',active);
+ $('tgDesign').querySelectorAll('[data-pick]').forEach(el=>el.closest('label').hidden=active);
+ if(!active)return;
+ $('tgMathHeading').textContent='معادلة '+PERIODS[TG_EDIT.period].label;
+ $('tgSteps').innerHTML=b.steps.map((s,i)=>
+  '<section class="tg-step" data-step="'+i+'"><strong>الخطوة '+(i+1)+'</strong><div class="tg-operands">'+
+  tgStepControl(b,s,i,'left')+'<label>العملية<select data-side="op" aria-label="عملية الخطوة '+(i+1)+'">'+builderOptionList(tgOps,s.op)+'</select></label>'+
+  tgStepControl(b,s,i,'right')+'</div></section>').join('');
+ $('tgUndo').hidden=b.steps.length<=1;
+ $('tgOutOf').value=b.outOf??'';
+ const used=tgUsed(b);
+ $('tgTryInputs').innerHTML=b.groups.map((g,i)=>used.has(i)?'<label><span>'+esc(g.title)+' <small>من '+(tgJoin(g.mode,g.items.map(x=>tgNumber(x.max)))??'…')+'</small></span><input class="tg-max" type="text" inputmode="decimal" data-test-group="'+i+'" value="'+esc(g.trial??'')+'"></label>':'').join('');
+ tgTryCalc()
+}
+function tgTryCalc(){
+ if(!TG_EDIT?.plan?.equation)return;
+ const b=TG_EDIT.plan,used=tgUsed(b),values=[];
+ const out=$('tgTryOutput'),asNum=tgNumber(b.outOf);
+ const target=subjectMax();
+ $('tgScaleHint').textContent=asNum&&asNum!==target?'يُحوّل الناتج من '+asNum+' إلى '+target+' ثم يُقرّب مرة واحدة.':'إذا كان المجموع من '+(target*2)+'، اكتب '+(target*2)+' هنا أو اقسمه على ٢ ضمن المعادلة وأبقِ الدرجة من '+target+'.';
+ const full=b.groups.map(g=>tgJoin(g.mode,g.items.map(x=>tgNumber(x.max))));
+ const example=tgFormulaResult(b,full,target),note=$('tgFullNote');
+ const raw=example.results[example.results.length-1];
+ note.hidden=true;
+ if(asNum&&example.error&&example.results.length===b.steps.length&&raw>asNum){
+  note.textContent='عند إدخال الدرجات الكاملة يصبح الناتج '+tgClean(raw)+'، وهو أكبر من '+asNum+'. راجع الدرجة الكاملة أو أضف خطوة للقسمة. لن تُعتمد أي درجة تتجاوز الحد.';
+  note.hidden=false
+ }
+ out.textContent='';
+ for(let i=0;i<b.groups.length;i++){
+  if(!used.has(i))continue;
+  const g=b.groups[i],value=tgNumber(g.trial),max=tgJoin(g.mode,g.items.map(x=>tgNumber(x.max)));
+  if(value===null||max===null)return;
+  if(value>max){out.textContent='راجع درجة '+g.title;return}
+  values[i]=value
+ }
+ const run=tgFormulaResult(b,values,subjectMax());
+ out.textContent=run.error||(run.value===null?'أكمل المعادلة':run.results.map((n,i)=>'الخطوة '+(i+1)+' = '+tgClean(n)).join('  •  ')+'  ←  '+PERIODS[TG_EDIT.period].label+' = '+run.value)
+}
+$('tgMore').onclick=()=>{
+ if(!TG_EDIT||TG_EDIT.busy)return;
+ tgStartStep(TG_EDIT.plan);tgDrawEquation();tgPreview();
+ $('tgSteps').lastElementChild.scrollIntoView({block:'nearest'})
+};
+$('tgUndo').onclick=()=>{
+ if(!TG_EDIT||TG_EDIT.busy||TG_EDIT.plan.steps.length<=1)return;
+ TG_EDIT.plan.steps.pop();tgDrawEquation();tgPreview()
+};
+$('tgSteps').addEventListener('change',e=>{
+ if(!TG_EDIT||TG_EDIT.busy||!e.target.dataset.side)return;
+ const key=e.target.dataset.side;
+ const step=TG_EDIT.plan.steps[Number(e.target.closest('[data-step]').dataset.step)];
+ step[key]=e.target.value;
+ if(e.target.value==='num'&&step[key+'Num']===undefined)step[key+'Num']='';
+ tgDrawEquation();tgPreview()
+});
+$('tgMath').addEventListener('input',e=>{
+ if(!TG_EDIT||TG_EDIT.busy)return;
+ const el=e.target;
+ if(el.hasAttribute('data-test-group')){
+  TG_EDIT.plan.groups[Number(el.dataset.testGroup)].trial=el.value;tgTryCalc();return
+ }
+ if(el.id==='tgOutOf')TG_EDIT.plan.outOf=el.value;
+ else if(el.dataset.number)TG_EDIT.plan.steps[Number(el.closest('[data-step]').dataset.step)][el.dataset.number+'Num']=el.value;
+ else return;
+ tgPreview()
+});
 function tgSwitch(mode){
  const t=TG_EDIT;
  if(!t||t.busy)return;
@@ -2617,7 +2889,8 @@ function tgDrawMonths(){
  $('tgMonthCount').value=String(groups.length);
  $('tgMonthRows').innerHTML=groups.map((g,i)=>{
   const item=g.items[0];
-  return '<div class="tg-month" data-group-index="'+i+'"><label class="tg-pick"><input type="checkbox" data-pick="'+i+'" '+(g.selected===false?'':'checked')+'>'+esc(item.label)+'</label>'+
+  return '<div class="tg-month" data-group-index="'+i+'"><label class="tg-pick"><input type="checkbox" aria-label="احتساب '+esc(item.label)+'" data-pick="'+i+'" '+(g.selected===false?'':'checked')+'></label>'+
+   '<select data-month="'+i+'" aria-label="اختيار الشهر للعمود '+(i+1)+'">'+builderOptionList(tgMonthItems.map(m=>[m.key,m.label]),item.key)+'</select>'+
    '<label class="tg-limit">من <input type="text" class="tg-max" data-limit="'+i+'" inputmode="decimal" autocomplete="off" aria-label="الدرجة العظمى في '+esc(item.label)+'" value="'+esc(item.max)+'"></label>'+
    tgMoveButtons(i,groups.length,item.label)+'</div>'
  }).join('')
@@ -2627,13 +2900,30 @@ function tgMonthCount(n){
  if(t.mode!=='months'||!Number.isInteger(n)||n<1||n>tgMonthItems.length)return;
  const cache=t.monthCache||(t.monthCache={});
  groups.forEach(g=>cache[g.items[0].key]=g);
- const order=tgMonthItems.slice(0,n);
- const keep=groups.filter(g=>order.some(it=>it.key===g.items[0].key));
- for(const it of order){
+ const keep=groups.slice(0,n);
+ for(const it of tgMonthItems){
+  if(keep.length>=n)break;
   if(!keep.some(g=>g.items[0].key===it.key))keep.push(cache[it.key]||{title:it.label,mode:'sum',selected:true,items:[{...it,type:it.key,max:subjectMax()}]})
  }
+ tgSlideRefs(t.plan,keep.map(g=>groups.indexOf(g)));
  t.plan.groups=keep
 }
+$('tgMonthRows').addEventListener('change',e=>{
+ if(!TG_EDIT||TG_EDIT.busy||!e.target.hasAttribute('data-month'))return;
+ const t=TG_EDIT,groups=t.plan.groups,i=Number(e.target.dataset.month),key=e.target.value,it=tgMonthItems.find(x=>x.key===key);
+ if(!it)return;
+ const j=groups.findIndex(g=>g.items[0].key===key);
+ if(j>=0){
+  const order=groups.map((_,k)=>k);
+  order[i]=j;order[j]=i;tgSlideRefs(t.plan,order);
+  [groups[i],groups[j]]=[groups[j],groups[i]]
+ }else{
+  const cache=t.monthCache||(t.monthCache={});
+  cache[groups[i].items[0].key]=groups[i];
+  groups[i]=cache[key]||{title:it.label,mode:'sum',selected:true,items:[{...it,type:key,max:subjectMax()}]}
+ }
+ tgRender()
+});
 $('tgMonthCount').onchange=e=>{
  if(!TG_EDIT||TG_EDIT.busy)return;
  tgMonthCount(Number(e.target.value));tgRender()
@@ -2641,7 +2931,15 @@ $('tgMonthCount').onchange=e=>{
 $('tgFirstThird').onclick=()=>{
  if(!TG_EDIT||TG_EDIT.busy)return;
  const b=TG_EDIT.plan;
- tgMonthCount(Math.max(3,b.groups.length));
+ const n=Math.max(3,b.groups.length);
+ b.equation=false;
+ tgMonthCount(n);
+ const order=b.groups.slice();
+ for(const item of tgMonthItems.slice(0,3))if(!order.some(g=>g.items[0].key===item.key)){
+  const i=order.findIndex(g=>!['month1','month2','month3'].includes(g.items[0].key));
+  order[i]={title:item.label,mode:'sum',items:[{...item,type:item.key,max:subjectMax()}]}
+ }
+ b.groups=order;
  b.groups.forEach(g=>g.selected=['month1','month3'].includes(g.items[0].key));
  b.combine='highest';b.rest='ignore';tgRender()
 };
@@ -2674,7 +2972,7 @@ function tgRender(){
  $('tgGroups').innerHTML='';
  $('tgMonthRows').innerHTML='';
  if(t.mode!=='groups'){
-  if(t.mode==='months')tgDrawMonths();
+  if(t.mode==='months'){tgDrawMonths();tgDrawEquation()}
   return tgPreview()
  }
  const options=tgTypes.map(t=>'<option value="'+t.key+'">'+esc(t.label)+'</option>').join('');
@@ -2684,14 +2982,14 @@ function tgRender(){
    tgMoveButtons(i,b.groups.length,'المجموعة')+'<input data-edit="title" aria-label="اسم المجموعة '+n+'" maxlength="50" value="'+esc(g.title)+'">'+
    '<button type="button" data-tg="duplicate">تكرار</button>'+
    (b.groups.length>1?'<button type="button" data-tg="remove-group" class="tg-remove">حذف</button>':'')+'</div>'+
-   g.items.map((x,j)=>'<div class="tg-row" data-item-index="'+j+'"><strong>'+esc(x.label)+'</strong>'+
+   g.items.map((x,j)=>'<div class="tg-row" data-item-index="'+j+'"><input class="tg-name" data-edit="label" aria-label="اسم المفردة '+(j+1)+' في المجموعة '+n+'" maxlength="50" value="'+esc(x.label)+'" placeholder="اسم المفردة">'+
     '<label>من <input type="text" class="tg-max" inputmode="decimal" autocomplete="off" data-edit="max" aria-label="الدرجة العظمى لمفردة '+esc(x.label)+' في المجموعة '+n+'" value="'+esc(x.max)+'"></label>'+
     '<button type="button" class="tg-remove" data-tg="remove" aria-label="حذف '+esc(x.label)+'">×</button></div>').join('')+
    '<div class="tg-add"><select data-type aria-label="مفردة جديدة للمجموعة '+n+'">'+options+'</select><button type="button" data-tg="add">＋ إضافة مفردة</button></div>'+
    '<div class="tg-rules"><label>داخل المجموعة<select data-edit="mode">'+builderOptionList([['sum','جمع الدرجات'],['average','أخذ المتوسط'],['highest','أعلى درجة']],g.mode)+'</select></label>'+
    '<span id="tgCapacity'+i+'"></span></div><label class="tg-pick"><input type="checkbox" data-pick="'+i+'" '+(g.selected!==false?'checked':'')+'>اختيار هذه المجموعة للحساب</label></section>'
  }).join('');
- tgPreview()
+ tgDrawEquation();tgPreview()
 }
 function tgPreview(){
  if(!TG_EDIT)return;
@@ -2704,7 +3002,7 @@ function tgPreview(){
  }
  const months=t.mode==='months',rest=b.groups.filter(g=>g.selected===false);
  $('tgRuleTitle').textContent=months?'كيف تُحسب الأشهر المحددة؟':'كيف تُحسب المجموعات المحددة؟';
- $('tgRestWrap').hidden=!rest.length;
+ $('tgRestWrap').hidden=!!b.equation||!rest.length;
  $('tgRestLabel').textContent='ماذا نفعل بالباقي؟ '+rest.map(g=>g.title).join('، ');
  if(!rest.length)b.rest='ignore';
  $('tgRest').value=b.rest||'ignore';
@@ -2713,12 +3011,16 @@ function tgPreview(){
   const max=tgJoin(g.mode,g.items.map(x=>tgNumber(x.max)));
   if(!months)$('tgCapacity'+i).textContent=max===null?'حدّد المفردات':'العظمى '+tgClean(max)
  });
- $('tgEquation').textContent=PERIODS[TG_EDIT.period].label+' = '+tgSummary(b);
+ const outside=b.equation?b.groups.filter((g,i)=>!tgUsed(b).has(i)).map(g=>g.title):[];
+ $('tgEquation').textContent=PERIODS[TG_EDIT.period].label+' = '+tgSummary(b)+(outside.length?' • خارج الحساب '+outside.join('، '):'');
+ if(b.equation)tgTryCalc();
  let ok=false;
  try{
   const s=tgSchema(b,activeAssignment());ok=tgFits(s);
   const delta=tgClean(s.maxGrade-s.maxResult);
-  tgMessage('الدرجة الكاملة '+s.maxResult+' من '+s.maxGrade+(ok?' • التقسيم جاهز للاعتماد':delta>0?' • تبقّى '+delta+' للوصول إلى درجة المادة.':' • الزيادة '+(-delta)+'، راجع الدرجات أو اختر المتوسط.'),!ok)
+  if(b.equation&&!$('tgFullNote').hidden)tgMessage('تنبيه • ناتج الدرجات الكاملة يتجاوز '+s.maxResult+'. راجع المعادلة.',true);
+  else if(b.equation)tgMessage('صافي '+PERIODS[t.period].label+' من '+s.maxGrade+(s.maxResult!==s.maxGrade?' • يُحوّل من '+s.maxResult:'')+' • المعادلة جاهزة');
+  else tgMessage('الدرجة الكاملة '+s.maxResult+' من '+s.maxGrade+(ok?' • التقسيم جاهز للاعتماد':delta>0?' • تبقّى '+delta+' للوصول إلى درجة المادة.':' • الزيادة '+(-delta)+'، راجع الدرجات أو اختر المتوسط.'),!ok)
  }catch(e){tgMessage(e.message,true)}
  $('tgSave').disabled=$('tgAll').disabled=!ok||TG_EDIT.busy;
  return ok
@@ -2728,8 +3030,10 @@ function tgEditValue(e){
  if(!TG_EDIT||TG_EDIT.busy||!field)return;
  const g=TG_EDIT.plan.groups[Number(el.closest('[data-group-index]').dataset.groupIndex)];
  if(field==='max')g.items[Number(el.closest('[data-item-index]').dataset.itemIndex)].max=el.value;
+ if(field==='label')g.items[Number(el.closest('[data-item-index]').dataset.itemIndex)].label=el.value;
  if(field==='mode')g.mode=el.value;
  if(field==='title')g.title=el.value;
+ if(TG_EDIT.plan.equation)tgDrawEquation();
  tgPreview()
 }
 $('tgGroups').addEventListener('input',tgEditValue);
@@ -2742,6 +3046,7 @@ $('tgDesign').addEventListener('click',e=>{
  if(action==='up'||action==='down'){
   const j=i+(action==='up'?-1:1);
   if(!groups[j])return;
+  const order=groups.map((_,k)=>k);order[i]=j;order[j]=i;tgSlideRefs(plan,order);
   [groups[i],groups[j]]=[groups[j],groups[i]];
   tgRender();
   const row=$(TG_EDIT.mode==='months'?'tgMonthRows':'tgGroups').children[j];
@@ -2760,21 +3065,22 @@ $('tgDesign').addEventListener('click',e=>{
   if(action==='duplicate')for(const item of g.items)next.items.push({...item,key:tgNewKey(item.type)});
   focus=groups.length-1
  }else if(action==='remove-group'&&groups.length>1){
+  tgSlideRefs(plan,groups.map((_,k)=>k).filter(k=>k!==i));
   groups.splice(i,1)
  }else if(action==='remove'){
   g.items.splice(Number(button.closest('[data-item-index]').dataset.itemIndex),1)
  }else if(action==='add'){
   const type=card.querySelector('[data-type]').value,item=tgTypes.find(t=>t.key===type);
   if(!item)return;
-  if(g.items.some(it=>it.type===type))return tgMessage('هذه المفردة موجودة في المجموعة. يمكنك إضافتها إلى مجموعة أخرى.',true);
+  if(type!=='custom'&&g.items.some(it=>it.type===type))return tgMessage('هذه المفردة موجودة في المجموعة. يمكنك إضافتها إلى مجموعة أخرى.',true);
   const remaining=tgClean(subjectMax()-g.items.reduce((s,x)=>s+(tgNumber(x.max)||0),0));
-  g.items.push({key:tgNewKey(type),type,label:item.label,max:g.mode==='sum'&&remaining>0?remaining:subjectMax()});
+  g.items.push({key:type==='custom'?'custom_'+Date.now().toString(36)+'_'+tgNewKey(type):tgNewKey(type),type,label:type==='custom'?'':item.label,max:g.mode==='sum'&&remaining>0?remaining:subjectMax()});
   focus=i;focusMax=true
  }
  tgRender();
  if(focus>=0){
   const row=$('tgGroups').children[focus];
-  const fields=row.querySelectorAll('.tg-max');
+  const fields=row.querySelectorAll(g?.items?.length&&g.items[g.items.length-1].type==='custom'?'.tg-name':'.tg-max');
   const input=focusMax?fields[fields.length-1]:row.querySelector('[data-edit="title"]');
   input?.focus();input?.select()
  }
@@ -2853,7 +3159,7 @@ async function tgShowTargets(){
    'إلغاء التقسيم واعتماد درجة واحدة لكل طالب في '+tgTerms().map(p=>PERIODS[p].label).join(' و')+' للمواد المفتوحة أدناه. تبقى الدرجات الرسمية والمسودات المحفوظة كما هي.':
    PERIODS[TG_EDIT.period].label+' فقط • '+(TG_EDIT.legacy?'التقسيم المحفوظ':tgSummary(TG_EDIT.plan))+
    '. سيحل هذا التقسيم محل التقسيم السابق في المواد المفتوحة أدناه. لن تُنسخ درجات الطلبة أو تُحذف مسوداتهم.'+
-   (different?(TG_EDIT.legacy?' ستُحوّل النتيجة حسب الدرجة العظمى لكل مادة.':' ستتغيّر حدود المفردات بالتناسب مع الدرجة العظمى لكل مادة.'):'');
+   (different?(TG_EDIT.plan.equation?' تبقى حدود المفردات ثابتة ويُحوّل صافي المعادلة إلى الدرجة العظمى لكل مادة.':TG_EDIT.legacy?' ستُحوّل النتيجة حسب الدرجة العظمى لكل مادة.':' ستتغيّر حدود المفردات بالتناسب مع الدرجة العظمى لكل مادة.'):'');
   tgStage(true)
  }catch(err){
   if(TG_EDIT.copyOnly){TG_EDIT.busy=false;tgClose();tgFailure(err);return}
@@ -2918,6 +3224,8 @@ function missingGradeEntry(){
     if(n===null||n>comp.max)return {student:st,field:comp.groupTitle+' • '+comp.label}
    }
   }
+  const error=tgRowError(st.code,selectedPeriod);
+  if(error)return {student:st,error};
   if(configured){for(const comp of comps){if(!comp.optional&&rawText(componentValue(st.code,selectedPeriod,comp.key))==="")return{student:st,field:comp.label}}}
   else if(rawText(directValue(st.code,selectedPeriod))==="")return{student:st,field:PERIODS[selectedPeriod].label}
  }
@@ -2957,6 +3265,11 @@ $("saveGradesBtn").onclick=async()=>{
   missingGradeEntry();
 
  if(missing){
+  if(missing.error){
+   const el=$('periodTotal_'+safeId(missing.student.code));
+   if(el)el.scrollIntoView({block:'center'});
+   toast('لا يمكن اعتماد درجة '+(missing.student.name||'الطالب')+' • '+missing.error+'. راجع الأرقام أو المعادلة.','error');return
+  }
   toast(
    `لا يمكن الحفظ والقفل: تركت ${missing.field} فارغة عند ${missing.student.name||"أحد الطلبة"}. أكمل جميع مفردات الفترة أولاً.`
   );
