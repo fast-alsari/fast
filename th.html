@@ -592,320 +592,55 @@ body.record-preview-open{overflow:hidden!important}
 @media(max-width:800px){.eval-row{grid-template-columns:32px minmax(120px,1fr);gap:5px 8px}.eval-choices{grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:440px){.eval-choice{min-height:40px;font-size:8px;padding:4px 1px}.eval-choice.selected{font-size:8px}.eval-row{padding:11px 7px}.eval-save{width:100%}.eval-modal .modal-card{padding:14px 11px 20px}}
 
-/* تقسيم درجات الفصلين */
-#termEditor [hidden]{display:none!important}
-#termEditor .tg-shell{display:flex;flex-direction:column;width:min(760px,100%);max-width:760px;max-height:94vh;max-height:94dvh;padding:0;overflow:hidden;color:#153556;font-size:13px;text-align:right}
-#termEditor .modal-head{padding:17px 20px 6px;margin:0;flex:none}
-#termEditor .modal-head h3{font-size:18px;line-height:1.5;color:#10365d}
-#tgContext{margin:0;padding:0 20px 14px;color:#4c627b;font-weight:700;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
-.tg-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;background:#f4f7fc;padding:15px 18px;border-block:1px solid #dfe7f0}
-.tg-presets,.tg-actions,.tg-method,.tg-row,.tg-add,.tg-ghead,.tg-rules,.tg-card-foot,.tg-target,.tg-toolbar{display:flex;align-items:center;gap:8px}
-.tg-presets,.tg-actions,.tg-rules,.tg-toolbar{flex-wrap:wrap}
-#termEditor button:not(.close),#termEditor input,#termEditor select,.tg-toolbar button{font:700 12px Tahoma,Arial,sans-serif;color:#21466e;background:#fff;border:1px solid #cbd9eb;padding:8px 11px;border-radius:11px;min-height:40px;min-width:0;line-height:1.5;max-width:100%}
-#termEditor input,#termEditor select{font-size:13px}
-#termEditor button:disabled{opacity:.52;cursor:not-allowed}
-#termEditor button:not(:disabled):hover,.tg-toolbar button:hover{border-color:#075fcf}
-#termEditor button:focus-visible,#termEditor input:focus,#termEditor select:focus{outline:2px solid #548fde;outline-offset:1px}
-#termEditor .tg-presets button{flex:1 1 auto;color:#12559a;padding-inline:8px}
-.tg-caption{font-size:12px;line-height:1.85;color:#51677f;margin:10px 0}
-.tg-group,.tg-final{border:1px solid #d8e4f1;border-radius:17px;background:white;padding:14px;margin:12px 0;box-shadow:0 3px 8px #173f7310}
-.tg-ghead{margin-bottom:10px;flex-wrap:wrap}
-.tg-ghead b,.tg-badge{color:#0d579e;background:#eaf4ff;border-radius:9px;padding:7px 9px;font-size:12px}
-#termEditor .tg-ghead input{flex:1 1 120px;width:120px;font-size:14px}
-#termEditor button.tg-remove{min-height:36px;color:#a6203b;border-color:#f5ced8;background:#fff7f8;padding-inline:10px}
-.tg-row{padding:7px 0;border-top:1px solid #edf1f7}
-.tg-row strong{flex:1;overflow-wrap:anywhere;font-size:13px}
-.tg-row label,.tg-rules label,.tg-scope{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#51677f}
-#termEditor .tg-max{width:82px;text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
-.tg-add{margin:9px 0}.tg-add select{flex:1}
-#termEditor .tg-add button,#termEditor .tg-add-group{color:#075fcf;background:#f2f7ff;border-color:#bed7f6}
-#termEditor .tg-add-group{width:100%;border-style:dashed;min-height:44px}
-.tg-rules{justify-content:space-between;border-top:1px solid #edf1f7;padding-top:11px;margin-top:12px}
-.tg-rules span{color:#096548;font-size:12px;font-weight:800}
-.tg-final h4{font-size:14px;margin:0 0 10px}
-.tg-method button{flex:1}
-#termEditor .tg-method button[aria-pressed=true],#termEditor button.tg-primary,.tg-toolbar .tg-primary{background:#075fcf;color:white;border-color:#075fcf}
-#tgEquation{color:#0d497c;padding:10px 12px;background:#edf6ff;border-radius:10px;font-weight:700;line-height:1.9;overflow-wrap:anywhere;margin-top:10px}
-.tg-bottom{padding:12px 18px max(15px,env(safe-area-inset-bottom));background:white;flex:none}
-#tgResult{margin-bottom:9px;font-size:12px;line-height:1.65;font-weight:800;color:#06764b}
-#tgResult[data-error=true]{color:#a12233}
-.tg-actions button{flex:1 1 180px}
-#termEditor #tgAll,.tg-toolbar .tg-many{background:#eaf8f3;color:#066446;border-color:#b8e2d3}
-.tg-scope{margin:12px 0;flex-wrap:wrap}.tg-scope select{flex:1}
-.tg-target{justify-content:space-between;border-radius:11px;background:white;border:1px solid #dde6f2;padding:11px 13px;margin:6px 0;line-height:1.7;font-size:12px;overflow-wrap:anywhere}
-.tg-target span{color:#08664f}.tg-target.tg-skip span{color:#9a4c0c}
-.grade-info.tg-info{padding:13px 15px;gap:12px;font-size:12px;line-height:1.8}
-.tg-info>div:first-child{flex:1 1 240px;overflow-wrap:anywhere}
-.tg-info strong{font-size:13px;color:#0e4479}.tg-info small{display:block;color:#4a647e;font-size:11px}
-.tg-col-head{display:block;font-size:10px;color:#186399;line-height:1.6;max-width:120px;white-space:normal;overflow-wrap:anywhere}
-.grade-table .tg-subtotal{background:#eaf6fb;color:#125874;font-weight:800;min-width:80px;max-width:130px;white-space:normal;overflow-wrap:anywhere}
-.tg-old{display:block;font-weight:600;font-size:10px;color:#80521a}
-@media(max-width:550px){.tg-scroll{padding:11px}.tg-group,.tg-final{padding:11px}.tg-bottom{padding-inline:12px}
- .tg-toolbar{width:100%}.tg-toolbar button{flex:1 1 130px}.tg-actions button{flex:1 1 125px}
- #termEditor .tg-method button{padding:7px 4px}#termEditor .tg-ghead button{font-size:11px;padding-inline:8px}
- #termEditor .tg-ghead input{flex:1 1 50%}.tg-row label{gap:4px}#termEditor .tg-max{width:66px;padding:6px}.tg-row strong{font-size:12px}}
-#termEditor{top:0;right:0;bottom:0;left:0}
-body.tg-open{overflow:hidden}
-@supports not (inset:0){.screen-alert{top:0;right:0;bottom:0;left:0}}
-/* Both default month inputs and their net grade fit the mobile view. */
-.grade-table.tg-grade .column-title,.grade-table.tg-grade .student-name{font-size:12px;line-height:1.5}
-.grade-table.tg-grade .column-max,.grade-table.tg-grade .student-code{font-size:10px}
-.grade-table.tg-grade .total-col{font-size:13px!important}
-@media(max-width:720px){
- .grade-table.tg-grade{--seq:25px;--name:104px}
- .grade-table.tg-grade th,.grade-table.tg-grade td{padding:5px 3px;overflow-wrap:anywhere}
- .grade-table.tg-grade .student-name,.grade-table.tg-grade .column-title{font-size:10px}
- .grade-table.tg-grade .student-code,.grade-table.tg-grade .column-max{font-size:9px}
- .grade-table.tg-grade .score-col{width:80px;min-width:80px}
- .grade-table.tg-grade .column-save-btn{min-width:0;width:100%;padding:1px 0;font-size:9px;white-space:normal;line-height:1.3}
- .grade-table.tg-grade .score-input{max-width:100%;width:65px;padding:1px}
- .grade-table.tg-grade.tg-pair{width:100%;table-layout:fixed;--name:28%}
- .tg-grade.tg-pair .score-col,.tg-grade.tg-pair .total-col{width:auto;min-width:0}
- .tg-grade.tg-pair .score-input{width:100%;font-size:14px}
- .tg-grade.tg-pair .name-col{box-shadow:none}
- .tg-grade.tg-pair .student-code{font-size:8px}
- .tg-grade.tg-pair .column-max{font-size:8px;line-height:1.4}
- .tg-grade.tg-pair .tg-old{font-size:8px}
+/* ===== سجل الإدارة فقط: ورق رسمي محايد (للبنين والبنات) مع عناوين كاملة ===== */
+.record-print-page.admin-monochrome,
+.record-cover-page.admin-monochrome{
+ --accent:#252525!important;--soft:#f0f0f0!important;
+ --record-accent:#252525!important;--record-soft:#f0f0f0!important;
+ color:#171717!important;
 }
-@supports not (inset:0){
- .tg-presets>button,.tg-actions>button,.tg-method>button,.tg-ghead>*,.tg-add>*,.tg-toolbar>button,.tg-row>*,.tg-rules label>select{margin:2px}
+.record-print-page.admin-monochrome .record-page-frame,
+.record-cover-page.admin-monochrome .record-cover-frame,
+.record-print-page.admin-monochrome .record-page-corner{
+ border-color:#282828!important;outline-color:#282828!important;color:#282828!important;
 }
-#tgMode{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#e7edf6;padding:5px;border-radius:15px}
-#termEditor #tgMode button{border:1px solid transparent;background:transparent;color:#475d76}
-#termEditor #tgMode button[aria-pressed=true]{background:#fff;border-color:#cee0f8;color:#0757b8;box-shadow:0 2px 5px #1d365417}
-.tg-toolbar #tgCancelPlan{color:#993743;background:#fff;border:1px solid #e7cbd0}
-#termEditor .tg-pick{cursor:pointer;display:flex;align-items:center;font-weight:700;min-width:0;line-height:1.65;color:#183c64}
-#termEditor .tg-pick input{margin:0 0 0 7px;min-height:18px;height:18px;width:18px;flex:none;accent-color:#075fcf;padding:0}
-#tgDirectPanel p{line-height:1.9;margin:8px 0}
-#tgDirectPanel .tg-pick,.tg-group .tg-rules+.tg-pick{margin-top:12px;padding:10px;border-radius:10px;background:#f1f6fd}
-.tg-month-head,.tg-month-head label,.tg-month,.tg-tips,.tg-moves,.tg-limit{display:flex;align-items:center;justify-content:space-between}
-.tg-month-head label{font-weight:bold;white-space:nowrap}
-#termEditor #tgMonthCount{width:68px;margin-inline-start:9px}
-#termEditor .tg-month-head button{color:#125aa8;background:#f5f9ff;border-color:#dae7f9;min-height:36px;padding:6px 8px}
-.tg-month{border-top:1px solid #e6edf5;padding:8px 0}
-.tg-month>.tg-pick{flex:1}
-.tg-limit{font-size:12px;color:#445d79}
-#termEditor .tg-limit input{margin:0 4px;width:70px;min-height:36px;padding:6px}
-.tg-moves{justify-content:flex-end}
-.tg-month .tg-moves{width:76px}
-#termEditor button.tg-move{border-radius:9px;font:700 17px Arial;width:34px;min-height:36px;padding:4px;margin-right:3px}
-.tg-tips{margin-top:10px;flex-wrap:wrap}
-#termEditor .tg-tips button{color:#0755ae;background:#f1f7ff;border-color:#d9e6f8;margin:2px 0}
-#tgRestWrap{display:block;font-size:12px;line-height:1.7;margin-top:12px;overflow-wrap:anywhere}
-#termEditor #tgRest{width:100%;margin-top:6px}
-.tg-excluded{color:#985716}
-@media(max-width:500px){
- #termEditor #tgMode button,#termEditor .tg-tips button,#termEditor .tg-month-head button{font-size:11px;padding-inline:4px}
- .tg-month .tg-moves{width:65px}
- #termEditor button.tg-move{width:29px}
- #termEditor .tg-pick,.tg-month-head label{font-size:11px}
- #termEditor #tgMonthCount{width:50px;margin-inline-start:4px;padding-inline:3px}
- #termEditor .tg-limit input{width:48px;padding:4px}
- #termEditor .tg-pick input{margin-left:4px}
- .tg-group .tg-ghead b{flex:auto}
+.record-print-page.admin-monochrome .record-page-frame:before,
+.record-print-page.admin-monochrome .record-page-frame:after,
+.record-cover-page.admin-monochrome .record-cover-frame:before,
+.record-cover-page.admin-monochrome .record-cover-frame:after{color:#282828!important}
+.record-print-page.admin-monochrome .record-table-pdf th,
+.record-print-page.admin-monochrome .record-table-pdf td{border-color:#292929!important}
+.record-print-page.admin-monochrome .record-table-pdf thead th{
+ background:#f1f1f1!important;color:#161616!important;
+ height:34mm!important;
 }
-/* إعداد كل سجل */
-#recordsHubModal,#recordPreviewOverlay{top:0;bottom:0;left:0;right:0}
-#recordsHubModal .records-hub-card{max-width:690px;color:#203855}
-#recordsHubModal .modal-head h3{font-size:18px}
-#recordsHubModal .modal-desc,#recordsHubModal .records-hub-back,#recordsHubModal .records-home-btn{font-size:12px;line-height:1.75}
-#recordsHubModal .records-types{grid-template-columns:1fr;gap:12px;margin:14px 0}
-#recordsHubModal [data-record-kind=admin]{--ink:#27374b;--pale:#f1f4f7;--line:#ced8e2}
-#recordsHubModal [data-record-kind=oral]{--ink:#08675f;--pale:#effaf6;--line:#b5e4db}
-#recordsHubModal [data-record-kind=draft]{--ink:#224e88;--pale:#eff5ff;--line:#c5d7f0}
-#recordsHubModal .records-type,#bookIntro{display:grid;grid-template-columns:72px 1fr auto;align-items:center;padding:14px 12px;gap:12px;background:var(--pale);border:1px solid var(--line);text-align:right;font:normal 12px/1.75 Tahoma,Arial,sans-serif;color:#354961;border-radius:16px}
-#recordsHubModal .records-type:hover,#recordsHubModal .records-type:focus{border-color:var(--ink)}
-#recordsHubModal .records-type b,#recordsConfigTitle{color:var(--ink);font-size:16px;margin:0 0 2px;line-height:1.55}
-#recordsHubModal .records-type small,#bookIntro small{display:block;font-size:11px;margin-top:2px;color:#50647c}
-.book-arrow{font:26px Arial;color:var(--ink);padding-left:6px}
-.book-mini{width:51px;height:70px;position:relative;justify-self:center;display:block;background:#fff;color:var(--ink);border:4px double currentColor;box-shadow:0 4px 7px #18365619}
-.book-mini i{display:block;border-top:2px solid;border-bottom:1px solid;width:70%;position:absolute;top:16%;right:15%;height:23%}
-.book-mini:after{content:"";display:block;border-top:1px solid;border-bottom:1px solid;width:68%;position:absolute;top:55%;right:16%;height:16%}
-[data-record-kind=oral] .book-mini i{border-radius:22px 22px 0 0;background:var(--pale);border:1px solid;height:31%;top:10%}
-[data-record-kind=draft] .book-mini{width:71px;height:51px;border-right:19px solid}
-#bookIntro{margin:8px 0 16px;grid-template-columns:76px 1fr}
-#recordsConfigView .record-field>label,#recordsConfigView .record-mode-option label,#recordsConfigView .record-class-option h4,#recordsConfigView .record-field input,#recordsConfigView .record-field select,#recordsConfigView .custom-heads-grid input{font-size:12px;line-height:1.6}
-#recordsConfigView .record-class-option p,#recordsConfigView .record-selection-note{font-size:11px}
-#recordsConfigView .records-download{background:var(--ink);font-size:14px;margin:14px 0 8px}
-#recordsConfigView .record-common-grid,#recordsConfigView .records-config{margin:12px 0}
-#recordsConfigView .record-common-grid{grid-template-columns:1fr 2fr}
-#recordsConfigView .record-mode-option input:checked+label{border-color:var(--ink);background:var(--pale);color:var(--ink)}
-@media(max-width:360px){#recordsHubModal .records-type,#bookIntro{grid-template-columns:64px 1fr;gap:9px;padding-inline:8px}.book-arrow{display:none}[data-record-kind=draft] .book-mini{width:62px}}
-/* أغلفة A4 */
-.record-cover-page,.record-print-page,.draft-print-page,.oral-print-page{box-sizing:border-box;direction:rtl;-webkit-print-color-adjust:exact;print-color-adjust:exact;border:none;box-shadow:none;line-height:1.35;text-align:right}
-.book-oral,.oral-print-page{--rule:#095e59;--wash:#e7f4ef}
-.book-draft,.draft-print-page{--rule:#193f6a;--wash:#edf3fa}
-.record-cover-page .book-border,.record-print-page .record-page-frame,.draft-print-page .draft-frame,.oral-print-page .draft-frame{position:absolute;top:5.5mm;bottom:5.5mm;left:5.5mm;right:5.5mm;border:2.6px solid var(--rule)!important;outline:none!important;padding:1.05mm;pointer-events:none}
-.book-border>div,.record-page-frame>div,.draft-frame>div{height:100%;border:1.15px solid var(--rule)}
-.record-cover-page .book-border{top:8mm;bottom:8mm;left:8mm;right:8mm;padding:1.6mm;border-width:3.5px!important}
-.record-page-frame:before,.record-page-frame:after,.record-page-corner{display:none!important}
-.book-inner{position:absolute;top:20mm;bottom:20mm;right:23mm;left:23mm;display:flex;flex-direction:column;font-weight:700;text-align:center;color:var(--rule)}
-.book-head{display:grid;grid-template-columns:28mm 1fr 28mm;align-items:center;padding-bottom:6mm;border-bottom:1.5px solid var(--rule);flex:none}
-.book-head p{font-size:19px;margin-bottom:2mm}
-.book-head b{font-size:23px;line-height:1.5}
-.book-head img{display:block;width:26mm;height:26mm;object-fit:contain;margin:auto}
-.book-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6mm 0;overflow-wrap:anywhere}
-.book-hero{flex:none;padding:5mm 0 10mm;text-align:center;width:100%}
-.book-rule{display:flex;justify-content:center;align-items:center;margin-bottom:5mm}
-.book-rule i{height:2px;width:21mm;background:var(--rule)}
-.book-rule b{width:3mm;height:3mm;background:var(--rule);margin:0 3mm;transform:rotate(45deg)}
-.book-hero h1{font:700 49px/1.45 "Times New Roman",Times,serif;color:inherit;margin:0 auto 2mm}
-.book-hero p{font-size:23px}
-.book-admin .book-hero p{display:inline-block;border-bottom:1px solid;padding:0 6mm 2mm}
-.book-data{width:96%;flex:none}
-.book-line{display:grid;grid-template-columns:38mm minmax(0,1fr);align-items:center;border-bottom:1px solid #abb8be;text-align:right;min-height:19mm;padding:3mm 0}
-.book-line span{color:var(--rule);font-size:19px;text-align:center;background:var(--wash);padding:2mm 1mm}
-.book-line b{font-size:23px;color:#172531;padding:0 6mm 0 0;line-height:1.55}
-.book-line.subject b{font-size:26px}
-.book-line.classes b{font-size:21px}
-.book-foot{flex:none;display:flex;justify-content:space-between;align-items:center;text-align:right;border-top:1.5px solid var(--rule);padding-top:5mm}
-.book-foot>div:last-child{text-align:left;flex:none}
-.book-foot span{display:block;font-size:17px;margin-bottom:1mm}
-.book-foot b,.book-foot .book-year{font-size:21px;font-weight:bold;line-height:1.4}
-.book-oral .book-border>div{border-radius:35mm 35mm 0 0}
-.book-oral .book-head{margin:0 4mm;border-bottom:0}
-.book-oral .book-hero{background:var(--wash);width:84%;border-radius:70mm 70mm 0 0;padding:13mm 3mm 7mm;border-bottom:3px solid var(--rule);margin:0 0 9mm}
-.book-oral .book-rule{margin-bottom:2mm}
-.book-oral .book-line{border:0;border-bottom:1px solid #adcbc4}
-.book-oral .book-line span{background:none;text-align:right;padding-right:3mm}
-.book-draft .book-inner{top:17mm;bottom:17mm;right:19mm;left:19mm}
-.book-draft .book-head{padding-bottom:4mm}
-.book-draft .book-head img{width:21mm;height:21mm}
-.book-draft .book-head p{font-size:17px;margin-bottom:1mm}
-.book-draft .book-main{flex-direction:row;justify-content:space-between;align-items:center;padding:6mm 0}
-.book-draft .book-hero{width:34%;background:var(--rule);color:#fff;padding:8mm 3mm;align-self:stretch;display:flex;flex-direction:column;justify-content:center;border-bottom:3mm solid #c8a874}
-.book-draft .book-hero h1{font-size:35px}
-.book-draft .book-hero p{font-size:18px}
-.book-draft .book-rule b,.book-draft .book-rule i{background:#e8c685}
-.book-draft .book-data{width:61%}
-.book-draft .book-line{min-height:17mm}
-.book-draft .book-foot{padding-top:4mm}
-.book-main.compact .book-hero{padding:3mm;margin-bottom:2mm}
-.book-main.compact .book-line{min-height:10mm;padding:1mm 0}
-.book-main.compact .book-rule{display:none}
-.book-main.compact .book-hero h1{font-size:32px}
-.book-main.compact .book-line b{line-height:1.34}
-/* طباعة الجدول */
-.record-print-page .record-page-inner{padding:10.5mm 10mm 10mm}
-.record-print-page .record-head{min-height:45mm;grid-template-columns:minmax(0,1fr) 75mm minmax(0,1fr);align-items:center;gap:2mm;padding:0 1mm 2mm;line-height:1.2}
-.record-print-page .record-head-side{padding-top:0}
-.record-print-page .record-ministry-logo{height:17mm;width:17mm}
-.record-print-page .record-school-side-logo{width:33mm;height:33mm}
-.record-print-page .record-head h2{font-size:20px;margin-bottom:.7mm}
-.record-head .record-admin-title{font-size:15px;line-height:1.34}
-.record-head .record-admin-title .admin-school{font-size:14px}
-.record-head .record-gender-line,.record-head .record-head-center p,.record-head .record-meta{font-size:14px}
-.record-head .record-record-id{font-size:6px}
-/* سجل الإدارة وغلافه يتبعان لون الصف. */
-.record-print-page,.record-cover-page.book-admin{
- --record-accent:var(--accent);--record-soft:var(--soft);--rule:var(--accent);--wash:var(--soft);
- --admin-ink:#123e79;
+.record-print-page.admin-monochrome .record-table-pdf thead th.vertical{
+ height:34mm!important;width:12.75mm!important;overflow:hidden!important;
 }
-.record-print-page.gender-female,.record-cover-page.book-admin.gender-female{--admin-ink:#832254}
-.record-print-page.gender-mixed,.record-cover-page.book-admin.gender-mixed{
- --accent:#6d4bd1;--soft:#f1edff;--admin-ink:#473188;
+.record-print-page.admin-monochrome .record-table-pdf thead th.note{
+ width:22mm!important;font-size:13px!important;
 }
-.record-cover-page.book-admin .book-head,.record-cover-page.book-admin .book-foot,
-.record-cover-page.book-admin .book-hero,.record-cover-page.book-admin .book-line span{color:var(--admin-ink)}
-.record-cover-page.book-admin .book-line{border-color:var(--rule)}
-.record-print-page .record-admin-title,.record-print-page .record-meta,.record-print-page .record-gender-line{color:var(--admin-ink)}
-.record-print-page .record-table-pdf{border:2px solid var(--rule)}
-.record-print-page .record-table-pdf thead th{
- height:36mm;background:var(--wash)!important;color:var(--admin-ink);font-weight:700;
+.record-print-page.admin-monochrome .record-table-pdf thead th.vertical .vlabel{
+ top:calc(50% + .2mm)!important;
+ font-size:14.5px!important;line-height:1.1!important;
 }
-.record-print-page .record-table-pdf thead th.vertical{
- width:12.55mm;height:36mm;text-align:center;vertical-align:middle;padding:0;
+.record-print-page.admin-monochrome .record-table-pdf tbody td{
+ height:6.25mm!important;padding:.2mm .55mm!important;
 }
-.record-print-page .record-table-pdf thead th.vertical .vlabel{
- position:absolute;top:50%;left:50%;width:max-content;direction:rtl;white-space:nowrap;
- font:700 15px/1.25 "Times New Roman",Arial,serif;transform:translate(-50%,-50%) rotate(-90deg);
+.record-print-page.admin-monochrome .record-head-center h2,
+.record-print-page.admin-monochrome .record-head-center h3,
+.record-cover-page.admin-monochrome .record-cover-school,
+.record-cover-page.admin-monochrome .record-cover-title{
+ color:#202020!important;
 }
-.record-print-page .record-table-pdf th.vertical .label-art{display:block;margin:0 auto;width:9mm;height:33mm}
-.record-print-page .record-table-pdf th.vertical .label-art[hidden],
-.record-print-page .record-table-pdf th.vertical .vlabel[hidden]{display:none!important}
-.record-print-page .record-table-pdf th.note{width:21mm;font-size:14px}
-.record-print-page .record-table-pdf th.name{width:60mm}
-.record-print-page .record-table-pdf tbody td{height:6.55mm;padding:.2mm .55mm;line-height:1.18}
-.record-print-page .record-table-pdf tbody td.name,.draft-table td.d-name{padding:0 1.5mm!important;text-align:right;white-space:nowrap}
-.record-print-page .record-footer-pdf{display:grid;grid-template-columns:1fr 1fr;gap:12mm}
-.record-print-page .record-footer-pdf{bottom:13mm;height:17mm;right:12mm;left:12mm;align-items:center}
-.record-footer-pdf .record-signature,.record-footer-pdf .record-manager{transform:none;line-height:1.25;font-size:14px}
-.record-footer-pdf .record-signature strong,.record-footer-pdf .record-manager strong{font-size:16px}
-.record-print-page .record-page-no,.draft-page-no,.draft-note{bottom:9mm;left:11mm;font-size:11px;padding:0}
-.draft-note{right:11mm;left:auto}
-.record-print-page .record-continuation,.draft-cont{top:9mm;left:11mm;font-size:11px;padding:0;background:white}
-.draft-print-page .draft-inner,.oral-print-page .draft-inner{padding:10mm}
-.draft-print-page .draft-title,.oral-print-page .draft-title{font-size:20px;color:var(--rule);margin-bottom:1.5mm}
-.draft-print-page .draft-meta{grid-template-columns:1.3fr 1fr .6fr;gap:2mm;margin-bottom:2.5mm}
-.oral-print-page .draft-meta{grid-template-columns:1.3fr 1fr .6fr 1fr;gap:1.5mm;margin:3mm 0 4mm}
-.draft-inner .draft-meta span{border:1.4px solid var(--rule)!important;padding:1mm;font-size:14px;align-self:stretch}
-.draft-inner .draft-table{border:2.2px solid var(--rule);font-size:15px}
-.draft-inner .draft-table thead th,.draft-inner .draft-table tbody td{border-color:#344953!important;line-height:1.25;padding:.5mm .7mm;font-size:15px}
-.draft-inner .draft-table thead th{height:11mm;background:var(--wash)!important;color:var(--rule);font-size:14px;overflow-wrap:anywhere}
-.oral-print-page .draft-inner .draft-table thead th{height:15mm}
-.oral-print-page .draft-inner .draft-table tbody td{height:8.85mm}
-.draft-print-page .draft-inner .draft-table tbody td{height:7.35mm}
-.draft-inner .draft-table .d-name{width:61mm}
-.draft-print-page .draft-inner .draft-table .d-name{width:74mm}
-@media screen{
- #recordPreviewScroll{min-height:0;padding:15px 9px 25px}
- #recordPreviewPages .record-preview-sheet{max-width:794px!important;min-width:0!important;width:100%!important;height:auto!important;margin:0 auto 38px!important;overflow:visible}
- #recordPreviewPages .record-preview-sheet.landscape{max-width:1123px!important}
- #recordPreviewPages .record-preview-sheet img{height:auto!important}
- #recordPreviewPages .record-preview-pagenum{bottom:-31px;left:50%;transform:translateX(-50%);padding:4px 8px;background:#344a63;font-size:11px;line-height:1.25}
- #recordPreviewTitle{overflow-wrap:anywhere}
+.record-print-page.admin-monochrome .record-meta span,
+.record-cover-page.admin-monochrome .record-cover-line{
+ border-color:#292929!important;
 }
-/* تخصيص معادلة الفصل */
-.tg-shortcuts,.tg-equation-mode,.tg-step-tools{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
-#termEditor .tg-shortcuts button,#termEditor #tgMore{color:#1058a4;background:#edf6ff;border-color:#c2dffb}
-#termEditor .tg-equation-mode{background:#edf2f9;margin:0 0 14px;padding:4px;border-radius:13px}
-#termEditor .tg-equation-mode button{border-color:transparent;background:transparent;padding:6px}
-#termEditor .tg-equation-mode button[aria-pressed=true]{background:#174978;color:#fff}
-#termEditor .tg-row .tg-name{min-width:0;width:45%;flex:1 1 95px}
-#termEditor .tg-month>.tg-pick{flex:none}
-#termEditor .tg-month select{flex:1;min-width:0;max-width:235px;margin-inline-end:10px;font-weight:700;padding:5px 6px;font-size:12px}
-#termEditor .tg-month .tg-limit{margin-inline-start:auto}
-#tgMath,#tgTryOutput,.tg-error{line-height:1.7}
-.tg-step{padding:12px;background:#f3f7fc;border:1px solid #dbe7f4;border-radius:14px;margin-bottom:10px}
-.tg-step strong{display:block;color:#0c5696;font-size:13px;margin-bottom:7px}
-.tg-operands{display:grid;grid-template-columns:minmax(0,1fr) minmax(94px,.55fr) minmax(0,1fr);gap:9px;align-items:start}
-#termEditor .tg-operands label{display:block;color:#4c6074;font-weight:bold;font-size:11px;min-width:0}
-#termEditor .tg-operands select,#termEditor .tg-operands input{width:100%;margin-top:4px;font-size:13px;min-height:40px;padding:6px}
-#termEditor .tg-operands select[data-side=op]{background:#e4f1ff;color:#0a519f;border-color:#c3d9ef}
-#termEditor .tg-operands input{text-align:center;direction:ltr}
-#termEditor .tg-scale,#tgTryInputs label{display:flex;align-items:center;justify-content:space-between;color:#173d62;font-weight:bold;padding:10px 0 0;border-top:1px solid #e4ebf4}
-#tgTryInputs label{padding:6px 0;overflow-wrap:anywhere}
-#tgTryInputs label small{color:#50657a}
-#tgTester{background:#f2faf6;border:1px solid #c1e3d0;border-radius:10px;color:#0c654b;padding:10px 12px}
-#tgTester summary{cursor:pointer;font-weight:bold;font-size:13px}
-#tgTryOutput{font-weight:bold}
-.tg-error{display:block;font-size:10px;color:#a22d26;white-space:normal;overflow-wrap:anywhere}
-#termEditor .tg-with-steps #tgPickAll,#termEditor .tg-with-steps #tgFirstThird{display:none}
-#termEditor .tg-with-steps .tg-tips{margin:0}
-.tg-toolbar #tgResetPair{color:#0b538d;background:#f2f8ff}
-.tg-toolbar #tgBuild{color:#164b7b}
-@media(max-width:540px){
- #termEditor .tg-month select{font-size:11px;padding:4px 2px;margin-inline-end:4px}
- #termEditor .tg-row .tg-name{font-size:12px;padding:6px}
- #termEditor .tg-shortcuts button,#termEditor .tg-equation-mode button,#termEditor .tg-step-tools button{font-size:11px;padding-inline:4px}
- .tg-step{padding:10px}
- .tg-operands{display:flex;flex-direction:column}
- .tg-operands>*,#termEditor .tg-operands label{width:100%}
- #termEditor .tg-operands label{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center}
- #termEditor .tg-operands select{margin-top:0}
- #termEditor .tg-operands input{width:calc(100% - 72px);margin-right:72px}
-}
-@media(max-width:370px){
- #termEditor .tg-month .tg-moves{width:54px}
- #termEditor .tg-month .tg-move{width:24px}
- #termEditor .tg-month select{font-size:10px}
- .tg-step{padding:8px}
+.record-print-page.admin-monochrome .record-footer-pdf{
+ display:grid!important;grid-template-columns:1fr 1fr!important;gap:12mm!important;
 }
 
-#termEditor #tgToMath{display:block;width:100%;color:#104d88;background:#e9f3ff;border-color:#c8def6}
-#tgFullNote{padding:10px 12px;color:#81460a;background:#fff8eb;border:1px solid #f2d6a7;font-weight:bold;font-size:12px;line-height:1.8;border-radius:10px;margin:8px 0}
-#tgGroupPanel>.tg-presets{margin-top:8px}
-@supports not (inset:0){.tg-operands>*+*{margin-top:5px}}
 </style></head>
 <body>
 <div id="loaderScreen" class="loader-screen"><div class="loader-box"><img src="logo.png" class="loader-logo" alt=""><div class="spinner"></div><p>جاري تحميل منصة الأستاذ</p></div></div>
@@ -926,24 +661,20 @@ body.tg-open{overflow:hidden}
  <div class="modal-card records-hub-card">
   <div id="recordsTypesView">
    <div class="modal-head"><h3>سحب السجلات</h3><button id="closeRecordsHubBtn" class="close" type="button">×</button></div>
-<p class="modal-desc">اختر السجل لتحديد الصفوف وتجهيز الغلاف وصفحات الأسماء.</p>
+   <p class="modal-desc">اختر نوع السجل. بعد ذلك تظهر لك الصفوف والمواد المسندة إلى حسابك لتحدد الصف المطلوب.</p>
    <div class="records-types">
-    <button type="button" class="records-type admin" data-record-kind="admin">
-     <span class="book-mini" aria-hidden="true"><i></i></span><span><b>سجل الإدارة</b>درجات الطلبة أو سجل فارغ<small>عمودي · ٢٥ اسمًا في الصفحة</small></span><span class="book-arrow">‹</span>
-    </button>
-    <button type="button" class="records-type oral" data-record-kind="oral">
-     <span class="book-mini" aria-hidden="true"><i></i></span><span><b>سجل الشفهي</b>اختيار الفترة وكتابة ٦ عناوين<small>عمودي · ٢٥ اسمًا في الصفحة</small></span><span class="book-arrow">‹</span>
-    </button>
-    <button type="button" class="records-type draft" data-record-kind="draft">
-     <span class="book-mini" aria-hidden="true"><i></i></span><span><b>مسودة الأستاذ</b>٨ أعمدة بعناوين من اختيارك<small>أفقي · ٢٠ اسمًا في الصفحة</small></span><span class="book-arrow">‹</span>
-    </button>
+    <button type="button" class="records-type admin" data-record-kind="admin"><b>سحب الإدارة</b>سجل الإدارة بدرجات أو بدون درجات</button>
+    <button type="button" class="records-type oral" data-record-kind="oral"><b>سجل الشفهي</b>سجل شفهي عامودي فارغ</button>
+    <button type="button" class="records-type draft" data-record-kind="draft"><b>المسودة</b>مسودة الأستاذ A4 أفقية</button>
    </div>
    <button id="recordsHomeBtn" class="records-home-btn" type="button" style="margin-top:12px">رجوع إلى الصفحة الرئيسية</button>
   </div>
 
   <div id="recordsConfigView" class="hidden">
    <div class="records-hub-head"><button id="recordsBackTypesBtn" class="records-hub-back" type="button">رجوع إلى أنواع السجلات</button><button id="closeRecordsHubBtn2" class="close" type="button">×</button></div>
-   <div id="bookIntro"><span class="book-mini" aria-hidden="true"><i></i></span><div><h3 id="recordsConfigTitle">إعداد السجل</h3><p id="bookDesc"></p><small id="bookSummary"></small></div></div>
+   <div class="modal-head"><h3 id="recordsConfigTitle">إعداد السجل</h3></div>
+   <p class="modal-desc">اختر الصف والمادة أولاً، ثم أدخل بيانات الإدارة. اسم الأستاذ والمادة يؤخذان تلقائياً من قاعدة البيانات.</p>
+
    <div class="record-field"><label>الصفوف والمواد التي يدرسها الأستاذ — يمكن تحديد أكثر من صف</label><div id="recordClassChoices" class="record-class-grid"></div><div id="recordSelectionNote" class="record-selection-note">لم يتم تحديد أي صف بعد.</div></div>
 
    <div class="record-common-grid">
@@ -1024,88 +755,6 @@ body.tg-open{overflow:hidden}
 @media(max-width:560px){#formulaMathStage .chain-card{width:174px}#formulaMathStage .chain-ops{min-width:95px}#formulaMathStage .chain-op-grid{grid-template-columns:repeat(2,40px)}#formulaMathStage .chain-op-btn{width:40px}}
 </style>
 
-<div id="termEditor" class="modal" role="dialog" aria-modal="true" aria-labelledby="termHeading">
- <div class="modal-card tg-shell">
-  <header class="modal-head"><h3 id="termHeading">إعادة التقسيم</h3><button id="tgClose" class="close" type="button" aria-label="إغلاق">×</button></header>
-  <p id="tgContext"></p>
-  <div class="tg-scroll">
-   <div id="tgDesign">
-<div id="tgMode" class="tg-method" role="group" aria-label="طريقة إدخال الدرجات">
-     <button type="button" data-mode="months">الأشهر</button>
-     <button type="button" data-mode="groups">المجموعات</button>
-     <button type="button" data-mode="direct">بدون تقسيم</button>
-    </div>
-    <section id="tgDirectPanel" class="tg-group" hidden>
-     <h4>درجة واحدة لكل طالب</h4>
-     <p>تختفي أعمدة الأشهر والمجموعات وتدخل صافي الفصل بنفسك. تبقى الدرجات الرسمية والمسودات المحفوظة كما هي.</p>
-     <div class="tg-shortcuts"><button type="button" id="tgDirectMonths">العودة للشهر الأول والثاني</button><button type="button" id="tgDirectGroups">إعداد مجموعات</button></div>
-     <label class="tg-pick"><input id="tgBoth"  type="checkbox">إلغاء تقسيم الفصل الأول والثاني معًا</label>
-     <p class="tg-caption">إذا تركت الخيار فارغًا، يطبّق الإلغاء على الفصل المفتوح فقط. لا يتغيّر نصف السنة والامتحان النهائي والدور الثاني.</p>
-    </section>
-    <section id="tgMonthPanel" class="tg-group">
-     <div class="tg-month-head"><label>عدد الأشهر <select id="tgMonthCount"></select></label>
-      <button type="button" data-tg="months">استعادة الشهرين</button></div>
-     <p class="tg-caption">اختر اسم كل شهر ودرجته الكاملة. علامة الصح تحدّد الأشهر الداخلة في الحساب.</p>
-     <div id="tgMonthRows"></div>
-     <div class="tg-tips"><button type="button" id="tgFirstThird">الأعلى بين الأول والثالث</button><button type="button" id="tgPickAll">تحديد الكل</button></div>
-    </section>
-    <div id="tgGroupPanel">
-    <div class="tg-presets">
-     <button type="button" data-tg="example">مثال امتحان وحضور وإنشاء</button>
-     <button type="button" data-tg="blank">تقسيم جديد</button>
-    </div>
-    <div class="tg-caption">سمِّ كل مجموعة وأضف مفرداتها ودرجاتها الكاملة. يمكنك تعديل اسم أي مفردة. اختر طريقة حساب الفصل أسفل المجموعات.</div>
-    <button type="button" id="tgToMath">إعداد المعادلة بين المجموعات ↓</button>
-    <div id="tgGroups"></div>
-    <button class="tg-add-group" type="button" data-tg="add-group">＋ إضافة مجموعة</button>
-    </div>
-    <section class="tg-final" id="tgFinal">
-<div class="tg-equation-mode" id="tgFormat">
-      <button type="button" id="tgSimple">حساب موحّد</button>
-      <button type="button" id="tgAdvanced">معادلة مخصّصة</button>
-     </div>
-     <div id="tgMath" hidden>
-      <h4 id="tgMathHeading"></h4>
-      <p class="tg-caption">حدّد الطرف الأول، ثم العملية، ثم الطرف الثاني. ناتج آخر خطوة هو درجة الفصل.</p>
-      <div id="tgSteps"></div>
-      <div class="tg-step-tools"><button type="button" id="tgMore">＋ إضافة خطوة</button><button type="button" id="tgUndo" class="tg-remove">حذف آخر خطوة</button></div>
-      <label class="tg-scale">الدرجة الكاملة لناتج المعادلة <input type="text" inputmode="decimal" id="tgOutOf" class="tg-max"></label>
-      <p class="tg-caption" id="tgScaleHint"></p>
-      <p id="tgFullNote" role="status" hidden></p>
-      <details id="tgTester">
-       <summary>جرّب المعادلة قبل الاعتماد</summary>
-       <p class="tg-caption">اكتب ناتج كل مجموعة للتجربة فقط. هذه الأرقام لا تُحفظ مع درجات الطلبة.</p>
-       <div id="tgTryInputs"></div><div id="tgTryOutput" aria-live="polite"></div>
-      </details>
-     </div>
-     <h4 id="tgRuleTitle">طريقة الحساب</h4>
-     <div class="tg-method" id="tgCombine" role="group" aria-label="احتساب صافي الفصل">
-      <button type="button" data-tg="average">المتوسط</button><button type="button" data-tg="sum">المجموع</button><button type="button" data-tg="highest">الأعلى</button>
-     </div>
-     <label class="tg-rest" id="tgRestWrap" hidden><strong id="tgRestLabel"></strong>
-      <select id="tgRest"><option value="ignore">اعتماد النتيجة وحدها</option><option value="average">متوسط النتيجة مع الباقي</option><option value="sum">جمع النتيجة مع الباقي</option><option value="highest">الأعلى بين النتيجة والباقي</option></select>
-     </label>
-     <div id="tgEquation"></div>
-     <div class="tg-caption">يُقرّب صافي الفصل مرة واحدة لأقرب عدد صحيح. مثال ٨٤٫٥ تصبح ٨٥ و٨٤٫٤ تصبح ٨٤.</div>
-    </section>
-   </div>
-   <div id="tgSpread" hidden>
-    <div class="tg-caption" id="tgSpreadIntro"></div>
-    <label class="tg-scope">نطاق التطبيق<select id="tgScope"><option value="all">جميع صفوفي وموادي</option><option value="subject">صفوف المادة الحالية فقط</option></select></label>
-    <div id="tgTargets"></div>
-   </div>
-  </div>
-  <div class="tg-bottom">
-   <div id="tgResult" role="status" aria-live="polite"></div>
-   <div class="tg-actions">
-    <button type="button" id="tgSave" class="tg-primary">اعتماد لهذا الصف</button>
-    <button type="button" id="tgAll">اعتماد التقسيم على جميع صفوفي</button>
-    <button type="button" id="tgApply" class="tg-primary" hidden>تأكيد التعميم</button>
-    <button type="button" id="tgBack" hidden>رجوع</button>
-   </div>
-  </div>
- </div>
-</div>
 <div id="formulaModal" class="modal" aria-modal="true" role="dialog" aria-label="تقسيم درجات المادة">
  <div class="modal-card formula-wizard-card">
   <div class="modal-head"><h3 id="formulaModalTitle">تقسيم الدرجة</h3><button id="closeFormulaModal" class="close" type="button">×</button></div>
@@ -1223,8 +872,8 @@ function storedGradeValue(v){const t=rawText(v);if(!t)return"";const n=Number(t)
 function calcGradeValue(v){const t=rawText(v);if(!t)return null;const n=Number(t);return Number.isFinite(n)?n:0}
 function lockNode(v){if(v===true)return{locked:true};if(v&&typeof v==="object")return{...v,locked:v.locked!==false};return{locked:false}}
 async function loadGradeLocks(){try{GRADE_LOCKS=await dbGet("settings/gradeLocks")||{}}catch{GRADE_LOCKS={}}}
-function periodLockInfo(period=selectedPeriod,a=activeAssignment(),cid=selectedClassId,x=GRADE_LOCKS||{}){
- const sid=a?.subjectId||"";
+function periodLockInfo(period=selectedPeriod){
+ const a=activeAssignment(),cid=selectedClassId,sid=a?.subjectId||"",x=GRADE_LOCKS||{};
  const candidates=[
   x?.teachers?.[TEACHER_CODE]?.[period],
   x?.global?.[period],x?.periods?.[period],
@@ -1326,16 +975,16 @@ async function verifyTeacherWritePermission(){
 function logout(){sessionStorage.removeItem("tahadi_session");sessionStorage.removeItem("tahadi_code");sessionStorage.removeItem("tahadi_role");localStorage.removeItem("tahadi_remembered_login");location.replace("index.html")}
 function loadSession(){try{session=JSON.parse(sessionStorage.getItem("tahadi_session")||"{}")}catch{session={}}if(!session.code){location.replace("index.html");return false}return true}
 function normalizeClassSubjects(c){let rows=Array.isArray(c?.subjects)?c.subjects:Object.values(c?.subjects||{});return rows.filter(Boolean).map((s,i)=>({id:String(s.id||`SUB_${i+1}`),name:String(s.name||s.subjectName||"").trim(),maxGrade:Number(s.maxGrade||100),passGrade:Number(s.passGrade??50),order:Number(s.order||i+1),autoType:s.autoType||""})).filter(s=>s.name).sort((a,b)=>a.order-b.order)}
-function classSubject(classId,subjectId="",subjectName="",sourceClasses=classes){const list=normalizeClassSubjects(sourceClasses[classId]);return list.find(s=>!s.autoType&&String(s.id)===String(subjectId))||list.find(s=>!s.autoType&&norm(s.name)===norm(subjectName))||null}
-function rawClassIds(owner=teacher){const x=owner.classIds;return Array.isArray(x)?x:(x&&typeof x==="object"?Object.keys(x).filter(k=>x[k]):[])}
-function resolveAssignments(owner=teacher,sourceClasses=classes){
- const hasExplicit=Array.isArray(owner.assignments)||Boolean(owner.assignments&&typeof owner.assignments==="object");
- const source=hasExplicit?(Array.isArray(owner.assignments)?owner.assignments:Object.values(owner.assignments)):
-   rawClassIds(owner).map(classId=>({classId,subjectName:owner.subject||""}));
+function classSubject(classId,subjectId="",subjectName=""){const list=normalizeClassSubjects(classes[classId]);return list.find(s=>!s.autoType&&String(s.id)===String(subjectId))||list.find(s=>!s.autoType&&norm(s.name)===norm(subjectName))||null}
+function rawClassIds(){const x=teacher.classIds;return Array.isArray(x)?x:(x&&typeof x==="object"?Object.keys(x).filter(k=>x[k]):[])}
+function resolveAssignments(){
+ const hasExplicit=Array.isArray(teacher.assignments)||Boolean(teacher.assignments&&typeof teacher.assignments==="object");
+ const source=hasExplicit?(Array.isArray(teacher.assignments)?teacher.assignments:Object.values(teacher.assignments)):
+   rawClassIds().map(classId=>({classId,subjectName:teacher.subject||""}));
  const seen=new Set();
  return source.filter(Boolean).map(a=>{
-  const classId=String(a.classId||"");const s=classSubject(classId,a.subjectId,a.subjectName||owner.subject,sourceClasses);
-  return s&&sourceClasses[classId]?{classId,subjectId:String(s.id),subjectName:s.name,maxGrade:s.maxGrade,passGrade:s.passGrade}:null;
+  const classId=String(a.classId||"");const s=classSubject(classId,a.subjectId,a.subjectName||teacher.subject);
+  return s&&classes[classId]?{classId,subjectId:String(s.id),subjectName:s.name,maxGrade:s.maxGrade,passGrade:s.passGrade}:null;
  }).filter(a=>{
   if(!a)return false;const key=JSON.stringify([a.classId,a.subjectId]);
   if(seen.has(key))return false;seen.add(key);return true;
@@ -1439,307 +1088,10 @@ function gradePath(code){const a=activeAssignment();return`grades/${encodeURICom
   }
  )
 }
-function formulaBasePath(){const a=activeAssignment();return`gradeSchemas/${encodeURIComponent(TEACHER_CODE)}/${encodeURIComponent(selectedClassId)}/${encodeURIComponent(a.subjectId)}`}
-/* الفصلان فقط. تبقى مفردات كل مجموعة مستقلة حتى عند تكرار اسم المفردة. */
-const TG_KIND='term_groups_v1';
-const tgTerm=p=>p==='term1'||p==='term2';
-const tgTypes=[{key:'exam',label:'امتحان'},{key:'custom',label:'مفردة باسم أكتبه'},...COMPONENTS.filter(x=>!/^month\d+$/.test(x.key)),...COMPONENTS.filter(x=>/^month\d+$/.test(x.key))];
-const tgModes={sum:'المجموع',average:'المتوسط',highest:'الأعلى'};
-const tgClean=n=>Number(Number(n).toFixed(8));
-const tgRound=n=>Math.round(n+Number.EPSILON*Math.max(1,Math.abs(n)));
-const tgDigits=x=>String(x??'').trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[٫,]/g,'.');
-function tgNumber(value){
- const s=tgDigits(value);
- return /^(?:\d+\.?\d*|\.\d+)$/.test(s)&&Number.isFinite(Number(s))?Number(s):null
-}
-function tgJoin(mode,values){
- if(!values.length||values.some(n=>!Number.isFinite(n)))return null;
- if(mode==='highest')return Math.max(...values);
- const sum=values.reduce((s,x)=>s+x,0);
- return mode==='average'?sum/values.length:sum
-}
-function tgExpr(mode,values){
- if(values.length===1)return values[0];
- return mode==='highest'?'MAX('+values.join(',')+')':mode==='average'?'AVG('+values.join(',')+')':'('+values.join('+')+')'
-}
-// A common reducer keeps the displayed rule, expression, maximum and actual marks in sync.
-function tgReduce(plan,values,join){
- const picked=[],rest=[];
- plan.groups.forEach((g,i)=>(g.selected===false?rest:picked).push(values[i]));
- const first=join(plan.combine,picked);
- if(!picked.length||!rest.length||!plan.rest||plan.rest==='ignore')return first;
- return join(plan.rest,[first,...rest])
-}
-function tgDirect(p){return tgTerm(p)&&formulas?.[p]?.gradingMode==='direct'}
-function tgTerms(){
- return TG_EDIT.mode==='direct'&&$('tgBoth').checked?['term1','term2']:[TG_EDIT.period]
-}
-// Manual marks are independent of automatically calculated net scores.
-function tgInstall(p,schema){
- const fromManual=tgDirect(p),toManual=schema.gradingMode==='direct';
- if(fromManual&&!toManual){
-  TG_PRIOR[p]={};
-  for(const code of Object.keys(grades))if(rawText(grades[code][p])!=='')TG_PRIOR[p][code]=grades[code][p]
- }
- formulas[p]=schema;
- for(const [code,record] of Object.entries(grades)){
-  if(toManual&&fromManual)continue;
-  const value=toManual?(TG_PRIOR[p]?(TG_PRIOR[p][code]??''):currentOfficialGrade(code,p)):periodTotal(code,p);
-  if(rawText(value)==='')delete record[p];else record[p]=value
- }
-}
-function tgMonths(max){
- return {kind:TG_KIND,layout:'months',combine:'average',rest:'ignore',groups:[1,2].map(i=>{
-  const label=i===1?'الشهر الأول':'الشهر الثاني';
-  return {title:label,mode:'sum',items:[{key:'month'+i,type:'month'+i,label,max}]}
- })}
-}
-// All operands refer to a group, a literal or the result of an earlier step.
-const tgOps=[['add','+ جمع','+'],['sub','− طرح','-'],['mul','× ضرب','*'],['div','÷ قسمة','/'],['high','الأعلى','MAX'],['avg','المتوسط','AVG']];
-function tgOperation(op,x,y){
- if(op==='div'&&y===0)throw Error('لا يمكن القسمة على صفر');
- if(op==='add')return x+y;
- if(op==='sub')return x-y;
- if(op==='mul')return x*y;
- if(op==='div')return x/y;
- if(op==='high')return Math.max(x,y);
- if(op==='avg')return (x+y)/2;
- throw Error('اختر عملية حسابية')
-}
-function tgFormulaPlan(b,plan,parts,a,components){
- const outOf=tgNumber(b.outOf),maxGrade=Number(a.maxGrade||100);
- if(!outOf||outOf<=0)throw Error('اكتب الدرجة الكاملة لناتج المعادلة.');
- if(!Array.isArray(b.steps)||!b.steps.length)throw Error('أضف خطوة للمعادلة.');
- const used=new Set(),links=new Set(),expr=[],steps=[];
- b.steps.forEach((s,i)=>{
-  const fail=msg=>{throw Error('الخطوة '+(i+1)+' • '+msg)};
-  const op=tgOps.find(t=>t[0]===s.op);
-  if(!op)fail('اختر العملية.');
-  const row={op:s.op};
-  function read(side){
-   const ref=String(s[side]||'');
-   row[side]=ref;
-   if(ref==='num'){
-    const num=tgNumber(s[side+'Num']);
-    if(num===null)fail('اكتب عددًا صالحًا.');
-    if(side==='right'&&s.op==='div'&&num===0)fail('لا يمكن القسمة على صفر.');
-    row[side+'Num']=num;return String(num)
-   }
-   if(!/^[gs](0|[1-9]\d*)$/.test(ref))fail('اختر الطرفين من جديد.');
-   const n=Number(ref.slice(1));
-   if(ref[0]==='g'&&n<plan.groups.length){
-    used.add(n);return parts[n]
-   }
-   if(ref[0]==='s'&&n<i){
-    links.add(n);return expr[n]
-   }
-   fail('اختر مجموعة موجودة أو ناتج خطوة سابقة.')
-  }
-  const left=read('left'),right=read('right');
-  if(s.left==='num'&&s.right==='num')fail('اختر مجموعة أو ناتجًا سابقًا.');
-  if(s.left===s.right&&['div','sub'].includes(s.op))fail('اختر طرفين مختلفين.');
-  const formula=s.op==='high'||s.op==='avg'?op[2]+'('+left+','+right+')':'('+left+op[2]+right+')';
-  if(formula.length>8192)fail('بسّط المعادلة قبل اعتمادها.');
-  expr.push(formula);steps.push(row)
- });
- for(let i=0;i<steps.length-1;i++)if(!links.has(i))throw Error('اربط ناتج الخطوة '+(i+1)+' بخطوة لاحقة حتى يدخل في صافي الفصل.');
- if(!used.size)throw Error('اربط المعادلة بمجموعة واحدة على الأقل.');
- plan.groups.forEach((g,i)=>g.selected=used.has(i));
- Object.assign(plan,{equation:true,rest:'ignore',steps,outOf});
- const expression=expr[expr.length-1];
- return {components,builder:plan,expression,maxGrade,maxResult:outOf,scaleMode:outOf===maxGrade?'direct':'normalize',rounding:1,subjectId:a.subjectId,subjectName:a.subjectName}
-}
-function tgFormulaResult(plan,values,maxGrade){
- const results=[],outOf=tgNumber(plan.outOf);
- for(const s of plan.steps){
-  const get=k=>s[k]==='num'?tgNumber(s[k+'Num']):(s[k][0]==='g'?values:results)[Number(s[k].slice(1))];
-  const x=get('left'),y=get('right');
-  if(!Number.isFinite(x)||!Number.isFinite(y))return {results,value:null};
-  let n;
-  try{n=tgOperation(s.op,x,y)}
-  catch(e){return {results,value:null,error:e.message+' في الخطوة '+(results.length+1)}}
-  if(!Number.isFinite(n))return {results,value:null,error:'ناتج غير صالح'};
-  results.push(n)
- }
- const raw=results[results.length-1];
- if(!outOf||!Number.isFinite(raw))return {results,value:null};
- if(raw < -1e-8||raw>outOf+1e-8)return {results,value:null,error:'الناتج '+tgClean(raw)+' خارج المدى من 0 إلى '+outOf};
- // Round the converted net mark only, never the intermediate operations.
- const net=(raw/outOf)*maxGrade;
- return {results,value:tgRound(Math.max(0,Math.min(maxGrade,net)))}
-}
-function tgFormulaText(plan){
- const texts=[];
- for(const s of plan.steps||[]){
-  const name=k=>{
-   const r=s[k]||'',n=Number(r.slice(1));
-   if(r==='num')return rawText(s[k+'Num'])||'…';
-   if(r[0]==='s')return texts[n]||'…';
-   return plan.groups[n]?.title||'…'
-  };
-  const x=name('left'),y=name('right'),symbol={add:' + ',sub:' ناقص ',mul:' × ',div:' ÷ '};
-  const text=s.op==='high'?'الأعلى بين ('+x+'، '+y+')':s.op==='avg'?'متوسط ('+x+'، '+y+')':'('+x+symbol[s.op]+y+')';
-  texts.push(text.length>420?'ناتج الخطوة '+(texts.length+1):text)
- }
- const outOf=tgNumber(plan.outOf);
- return (texts[texts.length-1]||'…')+(outOf&&outOf!==subjectMax()?' × '+subjectMax()+' ÷ '+outOf:'')
-}
-function tgRowFormula(code,period,b){
- return tgFormulaResult(b,b.groups.map(g=>tgGroupGrade(code,period,g)),subjectMax())
-}
-function tgRowError(code,period){
- const b=tgPlan(period);
- return b?.equation&&!editLocked(period)?tgRowFormula(code,period,b).error||'':''
-}
-function tgNetCell(code,period){
- const error=tgRowError(code,period);
- return error?'<small class="tg-error">'+esc(error)+'</small>':esc(periodTotal(code,period)??'—')
-}
-function tgSchema(builder,a){
- const components={},maxima=[],parts=[],seen=new Set();
- if(!builder||!Array.isArray(builder.groups)||!builder.groups.length||!Object.prototype.hasOwnProperty.call(tgModes,builder.combine))throw Error('اختر طريقة احتساب الفصل.');
- const groups=builder.groups.map((g,i)=>{
-  const title=rawText(g.title);
-  if(!title)throw Error('اكتب اسم المجموعة '+(i+1)+'.');
-  if(!Object.prototype.hasOwnProperty.call(tgModes,g.mode)||!Array.isArray(g.items)||!g.items.length)throw Error('أضف مفردة إلى '+title+'.');
-  const items=g.items.map(it=>{
-   const key=String(it.key),type=tgTypes.find(x=>x.key===it.type),max=tgNumber(it.max);
-   if(!type||!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(key)||seen.has(key)||!key.startsWith(type.key))throw Error('تحقق من مفردات '+title+'.');
-   if(max===null||max<=0)throw Error('حدّد الدرجة العظمى لمفردة '+type.label+' في '+title+'.');
-   seen.add(key);components[key]=max;
-   const label=rawText(it.label??type.label);
-   if(!label||label.length>50)throw Error('اكتب اسم المفردة في '+title+'.');
-   return {key,type:type.key,label,max}
-  });
-  if(new Set(items.map(c=>c.label)).size!==items.length)throw Error('ميّز أسماء المفردات داخل '+title+'.');
-  maxima.push(tgJoin(g.mode,items.map(c=>c.max)));
-  parts.push(tgExpr(g.mode,items.map(c=>c.key)));
-  return {title,mode:g.mode,selected:g.selected!==false,items}
- });
- const layout=builder.layout==='months'?'months':'groups';
- if(layout==='months'&&groups.some(g=>g.items.length!==1||!/^month\d+$/.test(g.items[0].type)||g.items[0].type!==g.items[0].key))throw Error('راجع الأشهر المحددة.');
- if(!builder.equation&&!groups.some(g=>g.selected))throw Error(layout==='months'?'اختر شهرًا واحدًا على الأقل.':'اختر مجموعة واحدة على الأقل.');
- const rest=builder.rest||'ignore';
- if(rest!=='ignore'&&!Object.prototype.hasOwnProperty.call(tgModes,rest))throw Error('حدّد طريقة حساب الباقي.');
- const plan={kind:TG_KIND,layout,groups,combine:builder.combine,rest};
- if(builder.equation===true)return tgFormulaPlan(builder,plan,parts,a,components);
- const maxResult=tgClean(tgReduce(plan,maxima,tgJoin)),maxGrade=Number(a.maxGrade||100);
- if(!Number.isFinite(maxResult)||maxResult<=0)throw Error('راجع درجات المجموعات.');
- return {components,builder:plan,expression:tgReduce(plan,parts,tgExpr),
-  maxGrade,maxResult,scaleMode:'direct',rounding:1,subjectId:a.subjectId,subjectName:a.subjectName}
-}
-function tgFits(schema){return schema.builder?.equation===true||Math.abs(schema.maxResult-schema.maxGrade)<.00001}
-function tgDef(a){return tgSchema(tgMonths(Number(a.maxGrade||100)),a)}
-function tgAdapt(plan,fromMax,a){
- const b=deepCopy(plan),ratio=Number(a.maxGrade||100)/fromMax;
- if(!b.equation&&ratio!==1){
-  for(const g of b.groups)for(const item of g.items)item.max=tgClean(tgNumber(item.max)*ratio)
- }
- return tgSchema(b,a)
-}
-function tgPlan(period){
- const b=formulas?.[period]?.builder;
- return tgTerm(period)&&b?.kind===TG_KIND?b:null
-}
-function tgColumns(b){
- return b.groups.flatMap((g,i)=>g.items.map((x,j)=>({...x,group:i,groupTitle:g.title,optional:g.selected===false&&(!b.rest||b.rest==='ignore'),subtotal:g.items.length>1&&j===g.items.length-1})))
-}
-function tgSummary(b){
- if(b.equation)return tgFormulaText(b);
- return tgReduce(b,b.groups.map(g=>g.title||'…'),(mode,titles)=>{
-  if(!titles.length)return 'حدّد ما يدخل في الحساب';
-  if(titles.length===1)return titles[0];
-  return mode==='highest'?'الأعلى بين ('+titles.join('، ')+')':mode==='average'?'('+titles.join(' + ')+') ÷ '+titles.length:'('+titles.join(' + ')+')'
- })
-}
-function tgGroupGrade(code,period,group){
- const values=group.items.map(x=>{
-  const v=tgNumber(componentValue(code,period,x.key));
-  return v!==null&&v<=x.max?v:null
- });
- return tgJoin(group.mode,values)
-}
-function tgScore(code,period,b){
- if(b.equation)return tgRowFormula(code,period,b).value;
- const raw=tgReduce(b,b.groups.map(g=>tgGroupGrade(code,period,g)),tgJoin);
- return raw===null?null:Math.min(subjectMax(),Math.max(0,tgRound(raw)))
-}
-function tgHasPrevious(code,period){
- if(!tgPlan(period)||rawText(gradePrior(code,period))==='')return false;
- return !activeComponents(period).some(c=>!c.optional&&rawText(componentValue(code,period,c.key))!=='')
-}
-function gradePrior(code,period){
- return GRADE_BASELINE?.[code]?.[period]??TG_PRIOR[period]?.[code]??''
-}
-let TG_PRIOR={};
-async function loadFormulas(){
- const a=activeAssignment(),id=selectedClassId,path=formulaBasePath();
- const current=await dbGet(path)||{};
- const legacy=safeKey(a?.subjectName||'');
- let prior={};
- if(legacy&&legacy!==a.subjectId&&(!current.term1||!current.term2||Object.values(current).some(f=>f?.builder?.kind===TG_KIND))){
-  prior=await dbGet('gradeSchemas/'+encodeURIComponent(TEACHER_CODE)+'/'+encodeURIComponent(id)+'/'+encodeURIComponent(legacy))||{}
- }
- if(selectedClassId!==id||selectedSubjectId!==a.subjectId)return;
- const next={...prior,...current};
- for(const p of ['term1','term2']){
-  const f=next[p];
-  if(f?.gradingMode==='direct')continue;
-  if(!f||!Object.keys(f.components||{}).length){next[p]=tgDef(a);continue}
-  if(f.builder?.kind===TG_KIND){
-   const original=f.builder;
-   const layout=original.layout||((original.groups||[]).every(g=>g.items?.length===1&&/^month\d+$/.test(g.items[0].type)&&g.items[0].type===g.items[0].key&&g.title===g.items[0].label)?'months':'groups');
-   const checked=tgAdapt({...original,layout},Number(f.maxGrade||a.maxGrade),a);
-   if(!tgFits(checked))throw Error('تغيّرت الدرجة العظمى للمادة. راجع تقسيم الفصل.');
-   next[p]={...f,...checked}
-  }else if(Object.keys(f.components).length===2&&Number(f.components.month1)===a.maxGrade&&Number(f.components.month2)===a.maxGrade){
-   const expr=String(f.expression||'').replace(/\s/g,'');
-   if(['AVG(month1,month2)','(month1+month2)/2','((month1+month2)/2)','(((month1+month2)/2))'].includes(expr))next[p]=tgDef(a)
-  }
- }
- formulas=next;TG_PRIOR={}
-}
-function tgRenderInfo(){
- const p=selectedPeriod,b=tgPlan(p),a=activeAssignment(),el=$('formulaInfo');
- const direct=tgDirect(p),text=direct?'بدون تقسيم':b?tgSummary(b):'تقسيم محفوظ سابقًا';
- const prior=studentsOfClass(selectedClassId).some(s=>tgHasPrevious(s.code,p));
- const note=direct?'أدخل درجة الفصل مباشرة من '+subjectMax()+'. يمكنك تفعيل الأشهر أو المجموعات متى شئت.':b?'الصافي من '+subjectMax()+' • يُجبر الكسر من ٠٫٥ فأعلى بعد اكتمال المفردات.':'يبقى التقسيم السابق معتمدًا حتى تغيّره. يمكنك اختيار الشهرين من «إعادة التقسيم».';
- el.classList.add('tg-info');
- el.innerHTML='<div><strong>'+esc(a.subjectName)+' • '+esc(PERIODS[p].label)+'</strong><div>'+esc(text)+'</div><small>'+esc(note)+'</small>'+
-  (prior?'<small>الدرجة السابقة للعرض فقط. أدخل المفردات الفعلية لاعتماد صافي جديد.</small>':'')+
-  (submissionAdminReopened(p)?'<small>'+esc(submissionUnlockText(p))+'</small>':'')+
-  '</div><div class="tg-toolbar"><button class="tg-primary" type="button" id="tgEdit">إعادة التقسيم</button>'+
-  (direct?'<button type="button" id="tgBuild">إنشاء مجموعات</button>':'<button type="button" id="tgCancelPlan">إلغاء التقسيم</button>')+
-  (!b||b.layout!=='months'||b.equation||b.combine!=='average'||b.groups.length!==2||b.groups.some((g,i)=>g.selected===false||g.items[0].key!=='month'+(i+1)||Number(g.items[0].max)!==subjectMax())?'<button type="button" id="tgResetPair">العودة للشهر الأول والثاني</button>':'')+
-  '<button class="tg-many" type="button" id="tgCopy">'+(direct?'اعتماد الإدخال المباشر على جميع صفوفي':'اعتماد التقسيم على جميع صفوفي')+'</button></div>';
- if(!direct)$('tgCancelPlan').onclick=()=>tgOpen(p,false,true);
- else $('tgBuild').onclick=()=>tgReturn(p,'groups');
- if($('tgResetPair'))$('tgResetPair').onclick=()=>tgReturn(p,'months');
- $('tgEdit').onclick=()=>tgOpen(p,false);
- $('tgCopy').onclick=()=>tgOpen(p,true)
-}
-function tgHeader(c){
- if(c.optional)return '<span class="tg-col-head tg-excluded">'+(c.groupTitle!==c.label?esc(c.groupTitle)+' • ':'')+'خارج الحساب</span>';
- return c.groupTitle&&c.groupTitle!==c.label?'<span class="tg-col-head">'+esc(c.groupTitle)+'</span>':''
-}
-function tgSumCell(c,code,locked){
- if(!c.subtotal)return '';
- if(!code)return '<th class="tg-subtotal">'+esc('ناتج '+c.groupTitle)+'</th>';
- const v=locked?null:tgGroupGrade(code,selectedPeriod,tgPlan(selectedPeriod).groups[c.group]);
- return '<td class="tg-subtotal" id="tgSub_'+safeId(code)+'_'+c.group+'">'+(locked?'مقفل':v===null?'—':tgClean(v))+'</td>'
-}
-function tgUpdateRow(code){
- const b=tgPlan(selectedPeriod);
- if(!b)return;
- b.groups.forEach((g,i)=>{
-  const el=$('tgSub_'+safeId(code)+'_'+i);
-  if(el){const v=tgGroupGrade(code,selectedPeriod,g);el.textContent=v===null?'—':tgClean(v)}
- })
-}
-function activeComponents(period){if(tgPlan(period))return tgColumns(tgPlan(period));const c=formulas?.[period]?.components||{};return COMPONENTS.filter(x=>num(c[x.key])!==null&&Number(c[x.key])>0).map(x=>({...x,max:Number(c[x.key])}))}
+function formulaBasePath(){const a=activeAssignment();return`gradeSchemas/${encodeURIComponent(TEACHER_CODE)}/${encodeURIComponent(selectedClassId)}/${encodeURIComponent(a.subjectId)}`}async function loadFormulas(){formulas=await dbGet(formulaBasePath())||{};if(!Object.keys(formulas).length){const a=activeAssignment(),legacy=safeKey(a?.subjectName||"");if(legacy&&legacy!==a?.subjectId)formulas=await dbGet(`gradeSchemas/${encodeURIComponent(TEACHER_CODE)}/${encodeURIComponent(selectedClassId)}/${encodeURIComponent(legacy)}`)||{}}}
+function activeComponents(period){const c=formulas?.[period]?.components||{};return COMPONENTS.filter(x=>num(c[x.key])!==null&&Number(c[x.key])>0).map(x=>({...x,max:Number(c[x.key])}))}
 /* The previous additive schemas remain valid. New schemas carry an explicit expression. */
 function formulaConfigured(period){
- if(tgPlan(period))return true;
  const f=formulas?.[period],list=activeComponents(period);
  if(!list.length)return false;
  if(f?.expression){try{if(f.builder){const upper=builderUpperBound(list,f.builder,f.expression);return upper>0}validateGradeExpression(f.expression,list);return true}catch{return false}}
@@ -1794,7 +1146,6 @@ function roundGradeResult(n,step){
  const v=Number(step);return Number((v>0?Math.round((n+Number.EPSILON)/v)*v:Math.round(n*100)/100).toFixed(2))
 }
 function calculateConfiguredPeriod(period,code){
- if(tgPlan(period))return tgScore(code,period,tgPlan(period));
  const f=formulas?.[period],comps=activeComponents(period),values={};
  for(const comp of comps){
   const raw=componentValue(code,period,comp.key);if(rawText(raw)==="")return null;
@@ -1832,7 +1183,31 @@ function renderPeriodButtons(){
 }
 async function selectPeriod(period){selectedPeriod=period;await Promise.all([loadGradeLocks(),loadSubmissionState()]);renderPeriodButtons();renderFormulaInfo();renderGradeTable();if(editLocked(period))toast(editLockText(period))}
 function renderFormulaInfo(){
- const a=activeAssignment(),locked=editLocked(selectedPeriod),pending=submissionPendingAdmin(selectedPeriod),reopened=submissionAdminReopened(selectedPeriod);
+ const list=
+        activeComponents(
+         selectedPeriod
+        ),
+       a=
+        activeAssignment(),
+       locked=
+        editLocked(
+         selectedPeriod
+        ),
+       pending=
+        submissionPendingAdmin(
+         selectedPeriod
+        ),
+       reopened=
+        submissionAdminReopened(
+         selectedPeriod
+        ),
+       txt=
+        formulaConfigured(
+         selectedPeriod
+        )
+         ?`${list.map(x=>`${x.label} (${x.max})`).join("، ")} — ${formulas?.[selectedPeriod]?.builder?"احتساب تلقائي بالاختيارات المعتمدة":"التقسيم المعتمد"} — النهائي من ${subjectMax()}`
+         :`يمكن إدخال درجة ${PERIODS[selectedPeriod].label} مباشرة من ${subjectMax()}، أو إعداد تقسيم الدرجة إلى مفردات.`;
+
  $("formulaInfo").className=
   `grade-info ${locked?"locked":""} ${pending?"pending-admin":""} ${reopened?"reopened":""}`;
 
@@ -1846,11 +1221,15 @@ function renderFormulaInfo(){
   return
  }
 
- if(tgTerm(selectedPeriod))return tgRenderInfo();
- const parts=formulaConfigured(selectedPeriod)?activeComponents(selectedPeriod):[];
- const note=parts.length?parts.map(x=>x.label+' ('+x.max+')').join('، ')+' • الدرجة النهائية من '+subjectMax():'أدخل درجة '+PERIODS[selectedPeriod].label+' مباشرة من '+subjectMax()+'.';
- $('formulaInfo').innerHTML='<div><strong>'+esc(a?.subjectName||'المادة')+'</strong> • '+esc(note)+
-  (reopened?'<div class="lock-state-line reopened">'+esc(submissionUnlockText(selectedPeriod))+'</div>':'')+'</div>'
+ $("formulaInfo").innerHTML=
+  `<div>
+    <strong>${esc(a?.subjectName||"المادة")}:</strong> ${txt}
+    ${reopened?`<div class="lock-state-line reopened">${esc(submissionUnlockText(selectedPeriod))}</div>`:""}
+   </div>
+   <div class="schema-action-bar">
+    <button class="schema-button schema-create" type="button" onclick="openFormulaModal('${selectedPeriod}')">${formulaConfigured(selectedPeriod)?'تعديل التقسيم':'تقسيم الدرجات'}</button>
+    ${formulas?.[selectedPeriod]?`<button class="schema-button schema-delete" type="button" onclick="deleteGradeDivision('${selectedPeriod}')">حذف التقسيم</button>`:''}
+   </div>`
 }
 function filteredStudents(){const q=norm($("searchInput").value);return studentsOfClass(selectedClassId).filter(st=>!q||norm(`${st.name} ${st.code}`).includes(q))}
 function componentValue(code,period,key){
@@ -1880,11 +1259,6 @@ function hydrateComponentsFromDirect(code,period){
 }
 function directValue(code,period){return grades[code]?.[period]??""}
 function periodTotal(code,period){
- if(tgTerm(period)){
-  const official=currentOfficialGrade(code,period);
-  if(editLocked(period)&&rawText(official)!=="")return calcGradeValue(official);
-  if(tgHasPrevious(code,period))return calcGradeValue(gradePrior(code,period))
- }
  if(!formulaConfigured(period)){
   return calcGradeValue(
    directValue(
@@ -1903,6 +1277,7 @@ function annualPreview(code){
 function recordNormalizeGender(value){const g=norm(typeof value==="object"?value?.gender:value);if(["female","f","girl","girls","اناث","إناث","انثى","أنثى","بنات"].includes(g))return"female";if(["mixed","mix","مختلط","مختلطة"].includes(g))return"mixed";return"male"}
 function recordGenderLabel(v){const g=recordNormalizeGender(v);return g==="female"?"بنات":g==="mixed"?"مختلط":"بنين"}
 function recordClassStageValue(c){const raw=norm(c?.stage||c?.classStage||c?.schoolStage||"");if(["primary","ابتدائية","ابتدائي"].includes(raw))return"primary";if(["secondary","ثانوية","ثانوي"].includes(raw))return"secondary";return/ابتدائ|ابتدائي/.test(norm(c?.name||""))?"primary":"secondary"}
+function recordRoomLabel(v){const n=Number(v);if(n===101)return"الطلاب الجدد";if(n===102)return"الطلاب المنقولين";return n?`القاعة ${n}`:"بدون قاعة"}
 function classGenderForUI(c,list){
  const vals=[...new Set((list||[]).map(x=>recordNormalizeGender(x.gender||x.studentGender)).filter(Boolean))];
  if(vals.length===1)return vals[0];
@@ -1923,23 +1298,20 @@ async function loadSavedColumnDrafts(){
  for(const [period,record] of Object.entries(drafts)){
   if(!PERIODS[period]||!record||typeof record!=='object')continue;
   for(const [key,row] of Object.entries(record.components||{})){
-   if(!COMPONENTS.some(c=>c.key===key)&&!activeComponents(period).some(c=>c.key===key)&&
-      !(tgTerm(period)&&tgTypes.some(c=>key===c.key||key.startsWith(c.key+'_'))&&/^[a-zA-Z][a-zA-Z0-9_]*$/.test(key)))continue;
+   if(!COMPONENTS.some(c=>c.key===key))continue;
    for(const code of Object.keys(grades)){
-    const rec=ensureRecord(code);if(rec.components==null)rec.components={};if(rec.components[period]==null)rec.components[period]={};
+    const rec=ensureRecord(code);rec.components??={};rec.components[period]??={};
     // Blank student entries are intentional deletions in this already-saved column.
     if(!Object.prototype.hasOwnProperty.call(row?.scores||{},code))delete rec.components[period][key];
    }
    for(const [code,value] of Object.entries(row?.scores||{})){
     if(!Object.prototype.hasOwnProperty.call(grades,code))continue;
-    const rec=ensureRecord(code);if(rec.components==null)rec.components={};if(rec.components[period]==null)rec.components[period]={};
+    const rec=ensureRecord(code);rec.components??={};rec.components[period]??={};
     if(value===null||value===undefined||value==='')delete rec.components[period][key];
     else rec.components[period][key]=value;
    }
   }
-  if(record.direct?.scores){
-   if(tgTerm(period))TG_PRIOR[period]={...record.direct.scores};
-   for(const code of Object.keys(grades)){
+  if(record.direct?.scores){for(const code of Object.keys(grades)){
    if(!Object.prototype.hasOwnProperty.call(record.direct.scores,code))delete grades[code][period];
   }}
   for(const [code,value] of Object.entries(record.direct?.scores||{})){
@@ -1973,7 +1345,7 @@ async function saveGradeColumn(key){
   const raw=key==='direct'?directValue(st.code,period):componentValue(st.code,period,key);
   if(rawText(raw)==='')continue;
   const n=Number(raw),max=key==='direct'?subjectMax():comp.max;
-  if((tgPlan(period)&&tgNumber(raw)===null)||(Number.isFinite(n)&&(n<0||n>max))){toast(`درجة ${st.name||st.code} في هذا العمود يجب أن تكون بين 0 و ${max}.`,'warn');return}
+  if(Number.isFinite(n)&&(n<0||n>max)){toast(`درجة ${st.name||st.code} في هذا العمود يجب أن تكون بين 0 و ${max}.`,'warn');return}
   // A few existing school workflows use textual grade indicators; keep their original value.
   scores[st.code]=Number.isFinite(n)?n:String(raw);filled++;
  }
@@ -1994,24 +1366,40 @@ function markGradeColumnUnsaved(key){
  if(b){b.classList.remove('saved');b.textContent='حفظ العمود'}
 }
 async function deleteGradeDivision(period=selectedPeriod){
- if(tgTerm(period)&&period===selectedPeriod)return tgOpen(period,false,true)
+ if(await refreshEditLock(period))return toast(editLockText(period),'warn');
+ if(submissionPreviouslySubmitted(period))return toast('لا يجوز حذف تقسيم سبق تقديم درجاته رسميًا. يجب مراجعة الإدارة.','warn');
+ const current=formulas?.[period];if(!current)return toast('ماكو تقسيم محفوظ لهذه الفترة.','info');
+ if(!window.confirm(`حذف تقسيم ${PERIODS[period]?.label||period}؟ سيتم حذف مسودات أعمدته غير المعتمدة، ولن تُحذف درجات الطلاب الرسمية.`))return;
+ if(!window.confirm('تأكيد أخير: هل تريد حذف التقسيم والمسودات المرتبطة به؟'))return;
+ if(!await verifyTeacherWritePermission())return toast('تعذر التحقق من صلاحية الأستاذ.','error');
+ try{
+  const updates={};
+  updates[`${formulaBasePath()}/${period}`]=null;
+  updates[teacherDraftPeriodPath(period)]=null;
+  await dbPatch('',updates);
+  delete formulas[period];
+  await loadClassGrades();await loadSavedColumnDrafts();
+  renderPeriodButtons();renderFormulaInfo();renderGradeTable();
+  toast('تم حذف التقسيم ومسوداته. لم يُمس أي سجل رسمي للدرجات.','success');
+ }catch(error){console.error('SCHEMA_DELETE_FAILED',error);toast('تعذر حذف التقسيم: '+error.message,'error')}
 }
+
 function renderGradeTable(){
  const list=filteredStudents(),components=activeComponents(selectedPeriod),configured=formulaConfigured(selectedPeriod),max=subjectMax(),pass=subjectPass(),locked=editLocked(selectedPeriod),annualLocked=periodLocked("annual"),c=classes[selectedClassId]||{},gender=classGenderForUI(c,list);
  if(!list.length){$("tableArea").innerHTML=`<div class="empty">لا توجد أسماء مطابقة.</div>`;return}
- const cols=configured?components.map(comp=>`<th class="score-col">${tgHeader(comp)}<span class="column-title">${esc(comp.label)}</span><span class="column-max">من ${comp.max}</span>${!locked?`<button type="button" class="column-save-btn" data-column-save="${esc(comp.key)}" onclick="saveGradeColumn('${comp.key}')">حفظ العمود</button>`:''}</th>`+tgSumCell(comp)).join(""):`<th class="score-col"><span class="column-title">${esc(PERIODS[selectedPeriod].label)}</span><span class="column-max">من ${max}</span>${!locked?`<button type="button" class="column-save-btn" data-column-save="direct" onclick="saveGradeColumn('direct')">حفظ العمود</button>`:''}</th>`;
- $("tableArea").innerHTML=`<div class="table-wrap"><table class="grade-table${tgDirect(selectedPeriod)?" tg-grade tg-pair":tgPlan(selectedPeriod)?(components.length<=3&&!components.some(x=>x.subtotal)?" tg-grade tg-pair":" tg-grade"):""}"><thead><tr><th class="seq-col">ت</th><th class="name-col">${esc(personHead(c,gender))}</th>${cols}<th class="total-col period-total-col"><span class="column-title">الناتج الصافي ${esc(PERIODS[selectedPeriod].label)}</span><span class="column-max">من ${max}</span></th><th class="total-col ${annualLocked?"admin-locked-annual":""}"><span class="column-title">السعي السنوي</span><span class="column-max">${annualLocked?"مقفل من الإدارة":"محسوب تلقائياً"}</span></th></tr></thead><tbody>${list.map((st,i)=>{
+ const cols=configured?components.map(comp=>`<th class="score-col"><span class="column-title">${esc(comp.label)}</span><span class="column-max">من ${comp.max}</span>${!locked?`<button type="button" class="column-save-btn" data-column-save="${esc(comp.key)}" onclick="saveGradeColumn('${comp.key}')">حفظ العمود</button>`:''}</th>`).join(""):`<th class="score-col"><span class="column-title">${esc(PERIODS[selectedPeriod].label)}</span><span class="column-max">من ${max}</span>${!locked?`<button type="button" class="column-save-btn" data-column-save="direct" onclick="saveGradeColumn('direct')">حفظ العمود</button>`:''}</th>`;
+ $("tableArea").innerHTML=`<div class="table-wrap"><table class="grade-table"><thead><tr><th class="seq-col">ت</th><th class="name-col">${esc(personHead(c,gender))}</th>${cols}<th class="total-col period-total-col"><span class="column-title">الناتج الصافي ${esc(PERIODS[selectedPeriod].label)}</span><span class="column-max">من ${max}</span></th><th class="total-col ${annualLocked?"admin-locked-annual":""}"><span class="column-title">السعي السنوي</span><span class="column-max">${annualLocked?"مقفل من الإدارة":"محسوب تلقائياً"}</span></th></tr></thead><tbody>${list.map((st,i)=>{
   const annual=annualPreview(st.code),annualFail=!annualLocked&&annual!==null&&annual<pass;
   const inputs=locked
-   ?(configured?components.map(comp=>`<td class="score-col"><div class="admin-locked-score">مقفل</div></td>`+tgSumCell(comp,st.code,true)).join(""):`<td class="score-col"><div class="admin-locked-score">مقفل</div></td>`)
+   ?(configured?components.map(()=>`<td class="score-col"><div class="admin-locked-score">مقفل</div></td>`).join(""):`<td class="score-col"><div class="admin-locked-score">مقفل</div></td>`)
    :(configured?components.map(comp=>{
      const raw=componentValue(st.code,selectedPeriod,comp.key),localPass=Number(comp.max)*.5,critical=isCriticalGrade(raw,comp.max,localPass);
-     return`<td class="score-col"><input class="score-input ${critical?"critical":""} ${rawText(raw)!==""&&!Number.isFinite(Number(raw))?"textual":""}" type="text" inputmode="decimal" data-student="${esc(st.code)}" data-component="${esc(comp.key)}" data-max="${comp.max}" data-pass="${localPass}" data-original="${esc(raw)}" value="${esc(raw)}" onfocus="scoreFocus(this)" oninput="scoreChanged(this)"></td>`+tgSumCell(comp,st.code,false)
+     return`<td class="score-col"><input class="score-input ${critical?"critical":""} ${rawText(raw)!==""&&!Number.isFinite(Number(raw))?"textual":""}" type="text" inputmode="decimal" data-student="${esc(st.code)}" data-component="${esc(comp.key)}" data-max="${comp.max}" data-pass="${localPass}" data-original="${esc(raw)}" value="${esc(raw)}" onfocus="scoreFocus(this)" oninput="scoreChanged(this)"></td>`
     }).join(""):(()=>{
      const raw=directValue(st.code,selectedPeriod),critical=isCriticalGrade(raw,max,pass);
      return`<td class="score-col"><input class="score-input ${critical?"critical":""} ${rawText(raw)!==""&&!Number.isFinite(Number(raw))?"textual":""}" type="text" inputmode="decimal" data-student="${esc(st.code)}" data-direct="1" data-max="${max}" data-pass="${pass}" data-original="${esc(raw)}" value="${esc(raw)}" onfocus="scoreFocus(this)" oninput="scoreChanged(this)"></td>`
     })());
-  return`<tr><td class="seq-col">${esc(st.serial||i+1)}</td><td class="name-col"><div class="student-name">${esc(st.name||"—")}</div><div class="student-code">${esc(st.code)}</div></td>${inputs}<td id="periodTotal_${safeId(st.code)}" class="total-col period-total-col">${tgNetCell(st.code,selectedPeriod)}${tgHasPrevious(st.code,selectedPeriod)&&!locked?`<small class="tg-old">درجة سابقة</small>`:""}</td><td id="annual_${safeId(st.code)}" class="total-col ${annualLocked?"admin-locked-annual":annualFail?"fail":""}">${annualLocked?"مقفل":(annual===null?"—":annual)}</td></tr>`
+  return`<tr><td class="seq-col">${esc(st.serial||i+1)}</td><td class="name-col"><div class="student-name">${esc(st.name||"—")}</div><div class="student-code">${esc(st.code)}</div></td>${inputs}<td id="periodTotal_${safeId(st.code)}" class="total-col period-total-col">${periodTotal(st.code,selectedPeriod)??"—"}</td><td id="annual_${safeId(st.code)}" class="total-col ${annualLocked?"admin-locked-annual":annualFail?"fail":""}">${annualLocked?"مقفل":(annual===null?"—":annual)}</td></tr>`
  }).join("")}</tbody></table></div>`;
  $("saveGradesBtn").disabled=locked;
  $("saveGradesBtn").classList.toggle("pending",submissionPendingAdmin(selectedPeriod));
@@ -2023,29 +1411,16 @@ function ensureRecord(code){if(!grades[code])grades[code]={};return grades[code]
 function scoreFocus(input){if(editLocked(selectedPeriod)){input.blur();toast(editLockText(selectedPeriod),"warn")}}
 function scoreChanged(input){
  if(editLocked(selectedPeriod)){input.value=input.dataset.original||"";toast(editLockText(selectedPeriod),"warn");return}
- if(tgPlan(selectedPeriod)||tgDirect(selectedPeriod)){
-  const v=tgDigits(input.value);
-  if(input.value!==v)input.value=v
- }
  gradesDirty=true;
  markGradeColumnUnsaved(input.dataset.component||'direct');
- const code=input.dataset.student,max=Number(input.dataset.max),pass=Number(input.dataset.pass??subjectPass()),raw=input.value.trim(),numeric=raw===""?null:Number(raw),isNum=raw!==""&&Number.isFinite(numeric),invalid=(isNum&&(numeric<0||numeric>max))||!!(tgPlan(selectedPeriod)&&raw!==""&&tgNumber(raw)===null);
- input.classList.toggle("invalid",invalid);input.classList.toggle("textual",raw!==""&&!isNum);
- if(invalid&&tgPlan(selectedPeriod)){
-  const rec=ensureRecord(code);if(rec.components==null)rec.components={};if(rec.components[selectedPeriod]==null)rec.components[selectedPeriod]={};
-  rec.components[selectedPeriod][input.dataset.component]=raw;delete rec[selectedPeriod];
-  const cell=$("periodTotal_"+safeId(code));if(cell)cell.textContent="—";
-  const annual=$("annual_"+safeId(code));if(annual&&!periodLocked("annual"))annual.textContent="—";
-  tgUpdateRow(code);return
- }
- if(invalid)return;
+ const code=input.dataset.student,max=Number(input.dataset.max),pass=Number(input.dataset.pass??subjectPass()),raw=input.value.trim(),numeric=raw===""?null:Number(raw),isNum=raw!==""&&Number.isFinite(numeric),invalid=isNum&&(numeric<0||numeric>max);
+ input.classList.toggle("invalid",invalid);input.classList.toggle("textual",raw!==""&&!isNum);if(invalid)return;
  const critical=isCriticalGrade(raw,max,pass);input.classList.toggle("critical",critical);
  if(critical){const key=`${code}|${selectedPeriod}|${input.dataset.component||"direct"}|${raw}`;if(lastCriticalKey!==key){lastCriticalKey=key;toast(`تنبيه: هذه الدرجة حرجة وقريبة من النجاح (${raw} من ${max}). راجعها قبل الحفظ.`,"warn")}}
  const rec=ensureRecord(code),stored=storedGradeValue(raw);
  if(input.dataset.direct){if(raw==="")delete rec[selectedPeriod];else rec[selectedPeriod]=stored}
- else{hydrateComponentsFromDirect(code,selectedPeriod);if(rec.components==null)rec.components={};if(rec.components[selectedPeriod]==null)rec.components[selectedPeriod]={};if(raw==="")delete rec.components[selectedPeriod][input.dataset.component];else rec.components[selectedPeriod][input.dataset.component]=stored;const total=periodTotal(code,selectedPeriod);if(total===null)delete rec[selectedPeriod];else rec[selectedPeriod]=total}
- tgUpdateRow(code);
- const periodCell=$(`periodTotal_${safeId(code)}`);if(periodCell)periodCell.innerHTML=tgNetCell(code,selectedPeriod);
+ else{hydrateComponentsFromDirect(code,selectedPeriod);rec.components??={};rec.components[selectedPeriod]??={};if(raw==="")delete rec.components[selectedPeriod][input.dataset.component];else rec.components[selectedPeriod][input.dataset.component]=stored;const total=periodTotal(code,selectedPeriod);if(total===null)delete rec[selectedPeriod];else rec[selectedPeriod]=total}
+ const periodCell=$(`periodTotal_${safeId(code)}`);if(periodCell)periodCell.textContent=periodTotal(code,selectedPeriod)??"—";
  const annual=annualPreview(code),annualCell=$(`annual_${safeId(code)}`),annualLocked=periodLocked("annual");if(annualCell){annualCell.textContent=annualLocked?"مقفل":(annual===null?"—":annual);annualCell.classList.toggle("admin-locked-annual",annualLocked);annualCell.classList.toggle("fail",!annualLocked&&annual!==null&&annual<subjectPass())}
 }
 
@@ -2521,16 +1896,10 @@ function builderGenerate(list,b){
  return{expression:parts.join(''),description:'التقسيم السابق'}
 }
 function openFormulaModal(period){
- if(!tgTerm(period))return;
- if(tgTerm(period)){
-  $("formulaModal").classList.remove("show");
-  if(selectedPeriod===period)return tgOpen(period,false);
-  return selectPeriod(period).then(()=>{if(!editLocked(period))tgOpen(period,false)})
- }
  if(editLocked(period)){toast(editLockText(period),"warn");return}
  editingPeriod=period;BUILDER_DRAFT=null;const f=formulas?.[period]||{},values=f.components||{};
  $("formulaModalTitle").textContent=`تقسيم ${PERIODS[period].label}`;
-  $("formulaTargetPeriod").innerHTML=Object.entries(PERIODS).filter(([key])=>tgTerm(key)).map(([key,val])=>`<option value="${esc(key)}" ${key===period?"selected":""}>${esc(val.label)}</option>`).join("");
+  $("formulaTargetPeriod").innerHTML=Object.entries(PERIODS).map(([key,val])=>`<option value="${esc(key)}" ${key===period?"selected":""}>${esc(val.label)}</option>`).join("");
  $("formulaModalDesc").textContent=`الدرجة النهائية لمادة ${activeAssignment()?.subjectName||"—"} من ${subjectMax()}. اختر الأقسام أولًا، ثم حدد درجاتها، وبعدها وزع الأقسام على مجموعات الجمع والطرح والأعلى والقسمة.`;
  $("componentList").innerHTML=COMPONENTS.map(comp=>`<label class="component-choice"><input type="checkbox" class="component-check" data-key="${esc(comp.key)}" ${Number(values[comp.key])>0?"checked":""}><span>${esc(comp.label)}</span><small>اختر</small></label>`).join("");
  $("formulaExpression").value=f.expression||"";$("formulaScaleMode").value="direct";$("formulaRounding").value=String(f.rounding??"0.5");
@@ -2618,7 +1987,6 @@ function updateFormulaTotal(){
  }
 }
 $("saveFormulaBtn").onclick=async()=>{
- if(!tgTerm(editingPeriod))return;
  if(await refreshEditLock(editingPeriod)){toast(editLockText(editingPeriod),"warn");$("formulaModal").classList.remove("show");renderPeriodButtons();renderFormulaInfo();renderGradeTable();return}
  if(!await verifyTeacherWritePermission()){toast("تعذر التحقق من صلاحية حساب الأستاذ.","error");return}
  if(!updateFormulaTotal()){toast("راجع درجات المفردات وخيارات التقسيم.","warn");return}
@@ -2642,565 +2010,14 @@ $("saveFormulaBtn").onclick=async()=>{
  finally{button.disabled=false}
 };
 $("closeFormulaModal").onclick=()=>$("formulaModal").classList.remove("show");$("formulaModal").addEventListener("click",e=>{if(e.target===$("formulaModal"))$("formulaModal").classList.remove("show")});
-let TG_EDIT=null;
-function tgCurrent(){
- return TG_EDIT&&TG_EDIT.owner===TEACHER_CODE&&TG_EDIT.user===session.code&&TG_EDIT.cid===selectedClassId&&TG_EDIT.sid===selectedSubjectId&&TG_EDIT.period===selectedPeriod
-}
-function tgOpen(p,copy,cancel=false){
- if(!tgTerm(p)||editLocked(p)||COLUMN_SAVE_IN_PROGRESS||!activeAssignment())return;
- if(!validateScores())return;
- const b=tgPlan(p),a=activeAssignment();
- const direct=tgDirect(p);
- if(!b&&!direct&&!copy&&!cancel&&!window.confirm('سيبقى تقسيمك السابق معتمدًا حتى تحفظ طريقة جديدة. هل تريد المتابعة؟'))return;
- if(copy&&!b&&!direct&&!formulaConfigured(p))return toast('اعتمد تقسيمًا صالحًا لهذا الفصل أولًا.','warn');
- const mode=cancel||direct?'direct':b?.layout==='groups'?'groups':'months';
- const plans={months:b?.layout==='months'?deepCopy(b):tgMonths(subjectMax()),groups:b?.layout==='groups'?deepCopy(b):tgPreset('blank')};
- TG_EDIT={owner:TEACHER_CODE,user:session.code,cid:selectedClassId,sid:a.subjectId,period:p,busy:false,
-  mode,plans,plan:plans[mode]||plans.months,copyOnly:copy,legacy:copy&&!b&&!direct?deepCopy(formulas[p]):null,targets:[]};
- $('tgBoth').checked=false;
- $('termHeading').textContent=(copy?(direct?'تعميم الإدخال المباشر • ':'تعميم تقسيم '):'إعادة التقسيم • ')+PERIODS[p].label;
- $('tgContext').textContent=[classes[selectedClassId]?.name,a.subjectName,'من '+subjectMax()].join(' • ');
- $('tgScope').value='all';$('termEditor').classList.add('show');document.body.classList.add('tg-open');
- $('termEditor').querySelector('.tg-scroll').scrollTop=0;
- tgStage(false);tgRender();
- if(copy)tgShowTargets();
- $('tgClose').focus({preventScroll:true})
-}
-function tgClose(){
- if(!TG_EDIT||TG_EDIT.busy)return;
- const btn=$(TG_EDIT.copyOnly?'tgCopy':'tgEdit');
- $('termEditor').classList.remove('show');document.body.classList.remove('tg-open');TG_EDIT=null;
- btn?.focus({preventScroll:true})
-}
-function tgStage(spread){
- $('tgDesign').hidden=$('tgSave').hidden=$('tgAll').hidden=spread;
- $('tgSpread').hidden=$('tgApply').hidden=$('tgBack').hidden=!spread;
- $('tgBack').textContent=TG_EDIT.copyOnly?'إلغاء':'رجوع';
- $('termEditor').querySelector('.tg-scroll').scrollTop=0
-}
-function tgMessage(text,error=false){
- $('tgResult').textContent=text;$('tgResult').dataset.error=String(error)
-}
-function tgBusy(on){
- TG_EDIT.busy=on;
- $('termEditor').querySelectorAll('input,select,button').forEach(el=>el.disabled=on);
- if(!on){
-  if($('tgSpread').hidden)tgPreview();else tgFilterTargets()
- }
-}
-function tgPreset(which){
- const max=subjectMax(),plan=tgMonths(max);
- if(which!=='months')plan.layout='groups';
- if(which==='blank'){
-  plan.combine='sum';plan.groups=[{title:'المجموعة 1',mode:'sum',items:[]}]
- }
- if(which==='example'){
-  plan.groups.forEach((g,i)=>{
-   g.items=['exam','attendance','composition'].map((type,k)=>({
-    key:type+(i?'_2':''),type,label:tgTypes.find(c=>c.key===type).label,max:tgClean(max*(k===0 ? .8 : .1))
-   }))
-  })
- }
- return plan
-}
-function tgNewKey(type){
- const keys=new Set(TG_EDIT.plan.groups.flatMap(g=>g.items.map(x=>x.key)));
- if(!keys.has(type))return type;
- let i=2;while(keys.has(type+'_'+i))i++;
- return type+'_'+i
-}
-const tgMonthItems=COMPONENTS.filter(x=>/^month\d+$/.test(x.key));
-$('tgMonthCount').innerHTML=builderOptionList(tgMonthItems.map((_,i)=>[i+1,i+1]),2);
-function tgQuickChoose(mode){
- if(!TG_EDIT||TG_EDIT.busy)return;
- if(mode==='months'){
-  TG_EDIT.monthCache={};TG_EDIT.plans.months=tgMonths(subjectMax())
- }
- tgSwitch(mode)
-}
-function tgReturn(p,mode){
- tgOpen(p,false);
- if(TG_EDIT&&tgCurrent())tgQuickChoose(mode)
-}
-$('tgDirectMonths').onclick=()=>tgQuickChoose('months');
-$('tgDirectGroups').onclick=()=>tgQuickChoose('groups');
-function tgSlideRefs(b,order){
- // Keep references attached to the same groups after a move or deletion.
- for(const s of b.steps||[])for(const k of ['left','right']){
-  if(!s[k]||s[k][0]!=='g')continue;
-  const next=order.indexOf(Number(s[k].slice(1)));
-  s[k]=next<0?'':'g'+next
- }
-}
-function tgStartStep(b){
- const i=b.steps.length,refs=new Set();
- for(const s of b.steps){refs.add(s.left);refs.add(s.right)}
- const first=Math.max(0,b.groups.findIndex(g=>g.selected!==false));
- const left=i?'s'+(i-1):'g'+first;
- const next=b.groups.findIndex((g,j)=>g.selected!==false&&j!==first&&!refs.has('g'+j));
- b.steps.push(next>=0?{left,op:'add',right:'g'+next}:{left,op:'div',right:'num',rightNum:i?2:1})
-}
-function tgEquationMode(on){
- if(!TG_EDIT||TG_EDIT.busy)return;
- const b=TG_EDIT.plan;
- b.equation=on;
- if(on){
-  if(!b.steps?.length){b.steps=[];tgStartStep(b)}
-  if(b.outOf===undefined)b.outOf=subjectMax()
- }
- tgRender();
- $('tgFormat').scrollIntoView({block:'nearest'})
-}
-$('tgToMath').onclick=()=>{
- if(!TG_EDIT||TG_EDIT.busy)return;
- tgEquationMode(true);
- $('tgFormat').scrollIntoView({block:'start'})
-};
-$('tgSimple').onclick=()=>tgEquationMode(false);
-$('tgAdvanced').onclick=()=>tgEquationMode(true);
-function tgStepControl(plan,row,i,side){
- const opts=plan.groups.map((g,j)=>['g'+j,(j+1)+' · '+(g.title||'مجموعة')]);
- for(let j=0;j<i;j++)opts.push(['s'+j,'ناتج الخطوة '+(j+1)]);
- opts.push(['num','عدد ثابت']);
- const label=side==='left'?'الطرف الأول':'الطرف الثاني';
- const ref=row[side];
- if(!ref)opts.unshift(['','اختر من جديد']);
- return '<div class="tg-part"><label>'+label+'<select data-side="'+side+'" aria-label="'+label+' للخطوة '+(i+1)+'">'+builderOptionList(opts,ref)+'</select></label>'+
-  (ref==='num'?'<input class="tg-lit" aria-label="قيمة '+label+' للخطوة '+(i+1)+'" inputmode="decimal" type="text" data-number="'+side+'" value="'+esc(row[side+'Num']??'')+'" placeholder="العدد">':'')+'</div>'
-}
-function tgUsed(plan){
- const used=new Set();
- for(const row of plan.steps||[])for(const ref of [row.left,row.right])if(ref&&ref[0]==='g')used.add(Number(ref.slice(1)));
- return used
-}
-function tgDrawEquation(){
- const b=TG_EDIT.plan,active=!!b.equation;
- $('tgSimple').setAttribute('aria-pressed',String(!active));
- $('tgAdvanced').setAttribute('aria-pressed',String(active));
- $('tgRuleTitle').hidden=$('tgCombine').hidden=active;
- $('tgMath').hidden=!active;
- $('tgDesign').classList.toggle('tg-with-steps',active);
- $('tgDesign').querySelectorAll('[data-pick]').forEach(el=>el.closest('label').hidden=active);
- if(!active)return;
- $('tgMathHeading').textContent='معادلة '+PERIODS[TG_EDIT.period].label;
- $('tgSteps').innerHTML=b.steps.map((s,i)=>
-  '<section class="tg-step" data-step="'+i+'"><strong>الخطوة '+(i+1)+'</strong><div class="tg-operands">'+
-  tgStepControl(b,s,i,'left')+'<label>العملية<select data-side="op" aria-label="عملية الخطوة '+(i+1)+'">'+builderOptionList(tgOps,s.op)+'</select></label>'+
-  tgStepControl(b,s,i,'right')+'</div></section>').join('');
- $('tgUndo').hidden=b.steps.length<=1;
- $('tgOutOf').value=b.outOf??'';
- const used=tgUsed(b);
- $('tgTryInputs').innerHTML=b.groups.map((g,i)=>used.has(i)?'<label><span>'+esc(g.title)+' <small>من '+(tgJoin(g.mode,g.items.map(x=>tgNumber(x.max)))??'…')+'</small></span><input class="tg-max" type="text" inputmode="decimal" data-test-group="'+i+'" value="'+esc(g.trial??'')+'"></label>':'').join('');
- tgTryCalc()
-}
-function tgTryCalc(){
- if(!TG_EDIT?.plan?.equation)return;
- const b=TG_EDIT.plan,used=tgUsed(b),values=[];
- const out=$('tgTryOutput'),asNum=tgNumber(b.outOf);
- const target=subjectMax();
- $('tgScaleHint').textContent=asNum&&asNum!==target?'يُحوّل الناتج من '+asNum+' إلى '+target+' ثم يُقرّب مرة واحدة.':'إذا كان المجموع من '+(target*2)+'، اكتب '+(target*2)+' هنا أو اقسمه على ٢ ضمن المعادلة وأبقِ الدرجة من '+target+'.';
- const full=b.groups.map(g=>tgJoin(g.mode,g.items.map(x=>tgNumber(x.max))));
- const example=tgFormulaResult(b,full,target),note=$('tgFullNote');
- const raw=example.results[example.results.length-1];
- note.hidden=true;
- if(asNum&&example.error&&example.results.length===b.steps.length&&raw>asNum){
-  note.textContent='عند إدخال الدرجات الكاملة يصبح الناتج '+tgClean(raw)+'، وهو أكبر من '+asNum+'. راجع الدرجة الكاملة أو أضف خطوة للقسمة. لن تُعتمد أي درجة تتجاوز الحد.';
-  note.hidden=false
- }
- out.textContent='';
- for(let i=0;i<b.groups.length;i++){
-  if(!used.has(i))continue;
-  const g=b.groups[i],value=tgNumber(g.trial),max=tgJoin(g.mode,g.items.map(x=>tgNumber(x.max)));
-  if(value===null||max===null)return;
-  if(value>max){out.textContent='راجع درجة '+g.title;return}
-  values[i]=value
- }
- const run=tgFormulaResult(b,values,subjectMax());
- out.textContent=run.error||(run.value===null?'أكمل المعادلة':run.results.map((n,i)=>'الخطوة '+(i+1)+' = '+tgClean(n)).join('  •  ')+'  ←  '+PERIODS[TG_EDIT.period].label+' = '+run.value)
-}
-$('tgMore').onclick=()=>{
- if(!TG_EDIT||TG_EDIT.busy)return;
- tgStartStep(TG_EDIT.plan);tgDrawEquation();tgPreview();
- $('tgSteps').lastElementChild.scrollIntoView({block:'nearest'})
-};
-$('tgUndo').onclick=()=>{
- if(!TG_EDIT||TG_EDIT.busy||TG_EDIT.plan.steps.length<=1)return;
- TG_EDIT.plan.steps.pop();tgDrawEquation();tgPreview()
-};
-$('tgSteps').addEventListener('change',e=>{
- if(!TG_EDIT||TG_EDIT.busy||!e.target.dataset.side)return;
- const key=e.target.dataset.side;
- const step=TG_EDIT.plan.steps[Number(e.target.closest('[data-step]').dataset.step)];
- step[key]=e.target.value;
- if(e.target.value==='num'&&step[key+'Num']===undefined)step[key+'Num']='';
- tgDrawEquation();tgPreview()
-});
-$('tgMath').addEventListener('input',e=>{
- if(!TG_EDIT||TG_EDIT.busy)return;
- const el=e.target;
- if(el.hasAttribute('data-test-group')){
-  TG_EDIT.plan.groups[Number(el.dataset.testGroup)].trial=el.value;tgTryCalc();return
- }
- if(el.id==='tgOutOf')TG_EDIT.plan.outOf=el.value;
- else if(el.dataset.number)TG_EDIT.plan.steps[Number(el.closest('[data-step]').dataset.step)][el.dataset.number+'Num']=el.value;
- else return;
- tgPreview()
-});
-function tgSwitch(mode){
- const t=TG_EDIT;
- if(!t||t.busy)return;
- t.mode=mode;
- if(t.plans[mode])t.plan=t.plans[mode];
- tgRender();$('termEditor').querySelector('.tg-scroll').scrollTop=0
-}
-$('tgMode').addEventListener('click',e=>{if(e.target.dataset.mode)tgSwitch(e.target.dataset.mode)});
-function tgMoveButtons(i,n,title){
- const button=(op,arrow,text)=>'<button type="button" class="tg-move" data-tg="'+op+'" aria-label="'+text+' '+title+'">'+arrow+'</button>';
- return '<div class="tg-moves">'+(i>0?button('up','↑','تقديم'):'')+(i<n-1?button('down','↓','تأخير'):'')+'</div>'
-}
-function tgDrawMonths(){
- const groups=TG_EDIT.plan.groups;
- $('tgMonthCount').value=String(groups.length);
- $('tgMonthRows').innerHTML=groups.map((g,i)=>{
-  const item=g.items[0];
-  return '<div class="tg-month" data-group-index="'+i+'"><label class="tg-pick"><input type="checkbox" aria-label="احتساب '+esc(item.label)+'" data-pick="'+i+'" '+(g.selected===false?'':'checked')+'></label>'+
-   '<select data-month="'+i+'" aria-label="اختيار الشهر للعمود '+(i+1)+'">'+builderOptionList(tgMonthItems.map(m=>[m.key,m.label]),item.key)+'</select>'+
-   '<label class="tg-limit">من <input type="text" class="tg-max" data-limit="'+i+'" inputmode="decimal" autocomplete="off" aria-label="الدرجة العظمى في '+esc(item.label)+'" value="'+esc(item.max)+'"></label>'+
-   tgMoveButtons(i,groups.length,item.label)+'</div>'
- }).join('')
-}
-function tgMonthCount(n){
- const t=TG_EDIT,groups=t.plan.groups;
- if(t.mode!=='months'||!Number.isInteger(n)||n<1||n>tgMonthItems.length)return;
- const cache=t.monthCache||(t.monthCache={});
- groups.forEach(g=>cache[g.items[0].key]=g);
- const keep=groups.slice(0,n);
- for(const it of tgMonthItems){
-  if(keep.length>=n)break;
-  if(!keep.some(g=>g.items[0].key===it.key))keep.push(cache[it.key]||{title:it.label,mode:'sum',selected:true,items:[{...it,type:it.key,max:subjectMax()}]})
- }
- tgSlideRefs(t.plan,keep.map(g=>groups.indexOf(g)));
- t.plan.groups=keep
-}
-$('tgMonthRows').addEventListener('change',e=>{
- if(!TG_EDIT||TG_EDIT.busy||!e.target.hasAttribute('data-month'))return;
- const t=TG_EDIT,groups=t.plan.groups,i=Number(e.target.dataset.month),key=e.target.value,it=tgMonthItems.find(x=>x.key===key);
- if(!it)return;
- const j=groups.findIndex(g=>g.items[0].key===key);
- if(j>=0){
-  const order=groups.map((_,k)=>k);
-  order[i]=j;order[j]=i;tgSlideRefs(t.plan,order);
-  [groups[i],groups[j]]=[groups[j],groups[i]]
- }else{
-  const cache=t.monthCache||(t.monthCache={});
-  cache[groups[i].items[0].key]=groups[i];
-  groups[i]=cache[key]||{title:it.label,mode:'sum',selected:true,items:[{...it,type:key,max:subjectMax()}]}
- }
- tgRender()
-});
-$('tgMonthCount').onchange=e=>{
- if(!TG_EDIT||TG_EDIT.busy)return;
- tgMonthCount(Number(e.target.value));tgRender()
-};
-$('tgFirstThird').onclick=()=>{
- if(!TG_EDIT||TG_EDIT.busy)return;
- const b=TG_EDIT.plan;
- const n=Math.max(3,b.groups.length);
- b.equation=false;
- tgMonthCount(n);
- const order=b.groups.slice();
- for(const item of tgMonthItems.slice(0,3))if(!order.some(g=>g.items[0].key===item.key)){
-  const i=order.findIndex(g=>!['month1','month2','month3'].includes(g.items[0].key));
-  order[i]={title:item.label,mode:'sum',items:[{...item,type:item.key,max:subjectMax()}]}
- }
- b.groups=order;
- b.groups.forEach(g=>g.selected=['month1','month3'].includes(g.items[0].key));
- b.combine='highest';b.rest='ignore';tgRender()
-};
-$('tgPickAll').onclick=()=>{
- if(!TG_EDIT||TG_EDIT.busy)return;
- TG_EDIT.plan.groups.forEach(g=>g.selected=true);tgRender()
-};
-$('tgDesign').addEventListener('change',e=>{
- if(!TG_EDIT||TG_EDIT.busy)return;
- const el=e.target;
- if(el.hasAttribute('data-pick'))TG_EDIT.plan.groups[Number(el.dataset.pick)].selected=el.checked;
- else if(el.id==='tgRest')TG_EDIT.plan.rest=el.value;
- else if(el.id!=='tgBoth')return;
- tgPreview()
-});
-$('tgMonthRows').addEventListener('input',e=>{
- if(!TG_EDIT||TG_EDIT.busy||!e.target.hasAttribute('data-limit'))return;
- TG_EDIT.plan.groups[Number(e.target.dataset.limit)].items[0].max=e.target.value;tgPreview()
-});
-function tgRender(){
- const t=TG_EDIT,b=t.plan;
- $('tgMode').querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(t.mode===btn.dataset.mode)));
- $('tgGroupPanel').hidden=t.mode!=='groups';
- $('tgMonthPanel').hidden=t.mode!=='months';
- $('tgDirectPanel').hidden=t.mode!=='direct';
- $('tgFinal').hidden=t.mode==='direct';
- $('tgSave').textContent=t.mode==='direct'?'إلغاء التقسيم لهذا الصف':'اعتماد لهذا الصف';
- $('tgAll').textContent=t.mode==='direct'?'إلغاء التقسيم لجميع صفوفي':'اعتماد التقسيم على جميع صفوفي';
- $('tgApply').textContent=t.mode==='direct'?'تأكيد الإلغاء':'تأكيد التعميم';
- $('tgGroups').innerHTML='';
- $('tgMonthRows').innerHTML='';
- if(t.mode!=='groups'){
-  if(t.mode==='months'){tgDrawMonths();tgDrawEquation()}
-  return tgPreview()
- }
- const options=tgTypes.map(t=>'<option value="'+t.key+'">'+esc(t.label)+'</option>').join('');
- $('tgGroups').innerHTML=b.groups.map((g,i)=>{
-  const n=i+1;
-  return '<section class="tg-group" data-group-index="'+i+'"><div class="tg-ghead"><b>المجموعة '+n+'</b>'+
-   tgMoveButtons(i,b.groups.length,'المجموعة')+'<input data-edit="title" aria-label="اسم المجموعة '+n+'" maxlength="50" value="'+esc(g.title)+'">'+
-   '<button type="button" data-tg="duplicate">تكرار</button>'+
-   (b.groups.length>1?'<button type="button" data-tg="remove-group" class="tg-remove">حذف</button>':'')+'</div>'+
-   g.items.map((x,j)=>'<div class="tg-row" data-item-index="'+j+'"><input class="tg-name" data-edit="label" aria-label="اسم المفردة '+(j+1)+' في المجموعة '+n+'" maxlength="50" value="'+esc(x.label)+'" placeholder="اسم المفردة">'+
-    '<label>من <input type="text" class="tg-max" inputmode="decimal" autocomplete="off" data-edit="max" aria-label="الدرجة العظمى لمفردة '+esc(x.label)+' في المجموعة '+n+'" value="'+esc(x.max)+'"></label>'+
-    '<button type="button" class="tg-remove" data-tg="remove" aria-label="حذف '+esc(x.label)+'">×</button></div>').join('')+
-   '<div class="tg-add"><select data-type aria-label="مفردة جديدة للمجموعة '+n+'">'+options+'</select><button type="button" data-tg="add">＋ إضافة مفردة</button></div>'+
-   '<div class="tg-rules"><label>داخل المجموعة<select data-edit="mode">'+builderOptionList([['sum','جمع الدرجات'],['average','أخذ المتوسط'],['highest','أعلى درجة']],g.mode)+'</select></label>'+
-   '<span id="tgCapacity'+i+'"></span></div><label class="tg-pick"><input type="checkbox" data-pick="'+i+'" '+(g.selected!==false?'checked':'')+'>اختيار هذه المجموعة للحساب</label></section>'
- }).join('');
- tgDrawEquation();tgPreview()
-}
-function tgPreview(){
- if(!TG_EDIT)return;
- const t=TG_EDIT,b=t.plan;
- if(t.mode==='direct'){
-  const both=$('tgBoth').checked;
-  tgMessage((both?'الفصلان الأول والثاني':PERIODS[t.period].label)+' • درجة مباشرة من '+subjectMax());
-  $('tgSave').disabled=$('tgAll').disabled=t.busy;
-  return true
- }
- const months=t.mode==='months',rest=b.groups.filter(g=>g.selected===false);
- $('tgRuleTitle').textContent=months?'كيف تُحسب الأشهر المحددة؟':'كيف تُحسب المجموعات المحددة؟';
- $('tgRestWrap').hidden=!!b.equation||!rest.length;
- $('tgRestLabel').textContent='ماذا نفعل بالباقي؟ '+rest.map(g=>g.title).join('، ');
- if(!rest.length)b.rest='ignore';
- $('tgRest').value=b.rest||'ignore';
- $('tgCombine').querySelectorAll('[data-tg]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.tg===b.combine)));
- b.groups.forEach((g,i)=>{
-  const max=tgJoin(g.mode,g.items.map(x=>tgNumber(x.max)));
-  if(!months)$('tgCapacity'+i).textContent=max===null?'حدّد المفردات':'العظمى '+tgClean(max)
- });
- const outside=b.equation?b.groups.filter((g,i)=>!tgUsed(b).has(i)).map(g=>g.title):[];
- $('tgEquation').textContent=PERIODS[TG_EDIT.period].label+' = '+tgSummary(b)+(outside.length?' • خارج الحساب '+outside.join('، '):'');
- if(b.equation)tgTryCalc();
- let ok=false;
- try{
-  const s=tgSchema(b,activeAssignment());ok=tgFits(s);
-  const delta=tgClean(s.maxGrade-s.maxResult);
-  if(b.equation&&!$('tgFullNote').hidden)tgMessage('تنبيه • ناتج الدرجات الكاملة يتجاوز '+s.maxResult+'. راجع المعادلة.',true);
-  else if(b.equation)tgMessage('صافي '+PERIODS[t.period].label+' من '+s.maxGrade+(s.maxResult!==s.maxGrade?' • يُحوّل من '+s.maxResult:'')+' • المعادلة جاهزة');
-  else tgMessage('الدرجة الكاملة '+s.maxResult+' من '+s.maxGrade+(ok?' • التقسيم جاهز للاعتماد':delta>0?' • تبقّى '+delta+' للوصول إلى درجة المادة.':' • الزيادة '+(-delta)+'، راجع الدرجات أو اختر المتوسط.'),!ok)
- }catch(e){tgMessage(e.message,true)}
- $('tgSave').disabled=$('tgAll').disabled=!ok||TG_EDIT.busy;
- return ok
-}
-function tgEditValue(e){
- const el=e.target,field=el.dataset.edit;
- if(!TG_EDIT||TG_EDIT.busy||!field)return;
- const g=TG_EDIT.plan.groups[Number(el.closest('[data-group-index]').dataset.groupIndex)];
- if(field==='max')g.items[Number(el.closest('[data-item-index]').dataset.itemIndex)].max=el.value;
- if(field==='label')g.items[Number(el.closest('[data-item-index]').dataset.itemIndex)].label=el.value;
- if(field==='mode')g.mode=el.value;
- if(field==='title')g.title=el.value;
- if(TG_EDIT.plan.equation)tgDrawEquation();
- tgPreview()
-}
-$('tgGroups').addEventListener('input',tgEditValue);
-$('tgGroups').addEventListener('change',tgEditValue);
-$('tgDesign').addEventListener('click',e=>{
- const button=e.target.closest('[data-tg]');
- if(!TG_EDIT||TG_EDIT.busy||!button)return;
- const action=button.dataset.tg,card=button.closest('[data-group-index]'),i=Number(card?.dataset.groupIndex);
- const plan=TG_EDIT.plan,groups=plan.groups,g=groups[i];
- if(action==='up'||action==='down'){
-  const j=i+(action==='up'?-1:1);
-  if(!groups[j])return;
-  const order=groups.map((_,k)=>k);order[i]=j;order[j]=i;tgSlideRefs(plan,order);
-  [groups[i],groups[j]]=[groups[j],groups[i]];
-  tgRender();
-  const row=$(TG_EDIT.mode==='months'?'tgMonthRows':'tgGroups').children[j];
-  row.scrollIntoView({block:'nearest'});return
- }
- if(Object.prototype.hasOwnProperty.call(tgModes,action)){plan.combine=action;tgPreview();return}
- let focus=-1,focusMax=false;
- if(['blank','months','example'].includes(action)){
-  const mode=action==='months'?'months':'groups';
-  if(action==='months')TG_EDIT.monthCache={};
-  TG_EDIT.plans[mode]=tgPreset(action);
-  tgSwitch(mode);return
- }else if(action==='add-group'||action==='duplicate'){
-  const next={title:'المجموعة '+(groups.length+1),mode:g?.mode||'sum',items:[]};
-  groups.push(next);
-  if(action==='duplicate')for(const item of g.items)next.items.push({...item,key:tgNewKey(item.type)});
-  focus=groups.length-1
- }else if(action==='remove-group'&&groups.length>1){
-  tgSlideRefs(plan,groups.map((_,k)=>k).filter(k=>k!==i));
-  groups.splice(i,1)
- }else if(action==='remove'){
-  g.items.splice(Number(button.closest('[data-item-index]').dataset.itemIndex),1)
- }else if(action==='add'){
-  const type=card.querySelector('[data-type]').value,item=tgTypes.find(t=>t.key===type);
-  if(!item)return;
-  if(type!=='custom'&&g.items.some(it=>it.type===type))return tgMessage('هذه المفردة موجودة في المجموعة. يمكنك إضافتها إلى مجموعة أخرى.',true);
-  const remaining=tgClean(subjectMax()-g.items.reduce((s,x)=>s+(tgNumber(x.max)||0),0));
-  g.items.push({key:type==='custom'?'custom_'+Date.now().toString(36)+'_'+tgNewKey(type):tgNewKey(type),type,label:type==='custom'?'':item.label,max:g.mode==='sum'&&remaining>0?remaining:subjectMax()});
-  focus=i;focusMax=true
- }
- tgRender();
- if(focus>=0){
-  const row=$('tgGroups').children[focus];
-  const fields=row.querySelectorAll(g?.items?.length&&g.items[g.items.length-1].type==='custom'?'.tg-name':'.tg-max');
-  const input=focusMax?fields[fields.length-1]:row.querySelector('[data-edit="title"]');
-  input?.focus();input?.select()
- }
-});
-$('tgClose').onclick=tgClose;
-$('tgBack').onclick=()=>{if(TG_EDIT?.copyOnly)tgClose();else if(TG_EDIT&&!TG_EDIT.busy){tgStage(false);tgPreview()}};
-$('termEditor').addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!$('screenAlert').classList.contains('show'))tgClose()
-});
-
-// Schema updates are scoped to the signed-in teacher and the explicitly selected terms.
-function tgForTarget(a){
- const t=TG_EDIT,max=Number(a.maxGrade||100),ratio=max/subjectMax();
- if(t.mode==='direct')return {gradingMode:'direct',maxGrade:max,subjectId:a.subjectId,subjectName:a.subjectName};
- if(t.legacy){
-  const copy=deepCopy(t.legacy);
-  if(!copy.expression)copy.expression='('+Object.keys(copy.components).join('+')+')';
-  if(ratio!==1)copy.scaleMode='normalize';
-  return {...copy,maxGrade:max,subjectId:a.subjectId,subjectName:a.subjectName,rounding:1}
- }
- const data=tgAdapt(t.plan,subjectMax(),a);
- if(!tgFits(data))throw Error('الدرجة الكاملة لا تطابق درجة المادة.');
- return data
-}
-function tgRowKey(row){return JSON.stringify([row.a.classId,row.a.subjectId,row.period])}
-function tgSource(a){return a.classId===TG_EDIT.cid&&a.subjectId===TG_EDIT.sid}
-async function tgAccess(all){
- const t=TG_EDIT;
- if(!tgCurrent())throw Error('تغيّر الصف أو الحساب. أعد فتح التقسيم.');
- const [u,who,cc,locks]=await Promise.all([
-  dbGet('users/'+encodeURIComponent(t.user)),dbGet('teachers/'+encodeURIComponent(t.owner)),dbGet('classes'),dbGet('settings/gradeLocks')
- ]);
- if(!tgCurrent()||!u||!['teacher','th'].includes(norm(u.role))||u.active===false||u.hidden===true||String(u.teacherId||t.user)!==String(t.owner)||!who||who.accountActive===false||!cc)
-  throw Error('تعذر التحقق من حساب الأستاذ أو صلاحياته.');
- const available=resolveAssignments(who,cc),source=available.find(tgSource);
- if(!source||source.maxGrade!==subjectMax()||norm(source.subjectName)!==norm(activeAssignment().subjectName))throw Error('تغيّر إسناد المادة أو درجتها العظمى. حدّث صفوفك.');
- const requested=all?available:[source];
- const entries=requested.flatMap(a=>tgTerms().map(period=>({a,period})));
- const rows=await tahadiLimitedReads(entries,6,async ({a,period})=>{
-  const id=a.classId;
-  const sub=await dbGet('teacherGradeSubmissions/'+[t.owner,id,a.subjectId,period].map(encodeURIComponent).join('/'))||{};
-  const submitted=!!(sub.submittedAt||sub.firstSubmittedAt||Number(sub.revision)>0||sub.everSubmitted===true);
-  const reason=periodLockInfo(period,a,id,locks||{}).locked?'قفل الإدارة':sub.pendingApproval===true?'بانتظار الإدارة':sub.locked===true||(submitted&&sub.locked!==false)?'فصل مقفل':'';
-  return {a,name:cc[id]?.name||id,reason,period}
- });
- if(!tgCurrent()||!rows.some(r=>tgSource(r.a)&&r.period===t.period&&!r.reason))throw Error('الفصل الحالي مقفل أو بانتظار موافقة الإدارة. حدّث البيانات.');
- return rows
-}
-function tgCandidates(){
- return TG_EDIT.targets.filter(r=>$('tgScope').value==='all'||norm(r.a.subjectName)===norm(activeAssignment().subjectName))
-}
-function tgFilterTargets(){
- const rows=tgCandidates();
- $('tgTargets').innerHTML=rows.map(({a,name,reason,period})=>
-  '<div class="tg-target '+(reason?'tg-skip':'')+'"><strong>'+esc(name)+' • '+esc(a.subjectName)+(tgTerms().length>1?' • '+PERIODS[period].label:'')+'</strong><span>'+
-  (reason?'يُستثنى • '+esc(reason):'من '+Number(a.maxGrade)+(tgSource(a)?' • الصف الحالي':''))+'</span></div>'
- ).join('');
- const accepted=rows.filter(r=>!r.reason),skipped=rows.length-accepted.length;
- $('tgApply').disabled=TG_EDIT.busy||!accepted.length;
- tgMessage('عدد الصفوف '+new Set(accepted.map(r=>r.a.classId)).size+' • '+(tgTerms().length>1?'الفترات المفتوحة ':'المواد المسندة ')+accepted.length+(skipped?' • المستثنى '+skipped:''))
-}
-function tgFailure(err){
- console.warn('TEACHER_TERM_SCHEMA',err);
- const msg=String(err?.message||'');
- toast(/[\u0600-\u06ff]/.test(msg)?msg:'تعذّر تأكيد حفظ التقسيم. تحقّق من الاتصال والصلاحيات وحدّث البيانات.','error')
-}
-async function tgShowTargets(){
- if(!TG_EDIT||TG_EDIT.busy||(!TG_EDIT.legacy&&!tgPreview()))return;
- if(TG_EDIT.copyOnly)tgStage(true);
- tgBusy(true);tgMessage('جارٍ التحقق من الصفوف وأقفال الإدارة…');
- try{
-  const rows=await tgAccess(true);
-  TG_EDIT.targets=rows;
-  const different=rows.some(r=>!r.reason&&r.a.maxGrade!==subjectMax());
-  $('tgSpreadIntro').textContent=TG_EDIT.mode==='direct'?
-   'إلغاء التقسيم واعتماد درجة واحدة لكل طالب في '+tgTerms().map(p=>PERIODS[p].label).join(' و')+' للمواد المفتوحة أدناه. تبقى الدرجات الرسمية والمسودات المحفوظة كما هي.':
-   PERIODS[TG_EDIT.period].label+' فقط • '+(TG_EDIT.legacy?'التقسيم المحفوظ':tgSummary(TG_EDIT.plan))+
-   '. سيحل هذا التقسيم محل التقسيم السابق في المواد المفتوحة أدناه. لن تُنسخ درجات الطلبة أو تُحذف مسوداتهم.'+
-   (different?(TG_EDIT.plan.equation?' تبقى حدود المفردات ثابتة ويُحوّل صافي المعادلة إلى الدرجة العظمى لكل مادة.':TG_EDIT.legacy?' ستُحوّل النتيجة حسب الدرجة العظمى لكل مادة.':' ستتغيّر حدود المفردات بالتناسب مع الدرجة العظمى لكل مادة.'):'');
-  tgStage(true)
- }catch(err){
-  if(TG_EDIT.copyOnly){TG_EDIT.busy=false;tgClose();tgFailure(err);return}
-  tgFailure(err)
- }finally{if(TG_EDIT)tgBusy(false);else $('termEditor').querySelectorAll('input,select,button').forEach(el=>el.disabled=false)}
-}
-async function tgCommit(all){
- const t=TG_EDIT;if(!t||t.busy||(!all&&!tgPreview()))return;
- const p=t.period;
- const chosen=all?tgCandidates().filter(r=>!r.reason):[];
- const direct=t.mode==='direct',terms=tgTerms(),label=terms.map(k=>PERIODS[k].label).join(' و');
- if(all&&!chosen.length)return;
- if(direct&&!all&&!window.confirm('إلغاء تقسيم '+label+' لهذا الصف والعودة إلى إدخال درجة واحدة لكل طالب؟ لن تُحذف الدرجات الرسمية أو المسودات المحفوظة.'))return;
- if(!all&&!direct&&studentsOfClass(t.cid).some(st=>Object.keys(grades[st.code]?.components?.[p]||{}).length||rawText(grades[st.code]?.[p])!=='')){
-  if(!window.confirm('توجد درجات في هذا الفصل. سيُعاد حساب الصافي من المفردات المختارة. لن تتغيّر الدرجات الرسمية عند حفظ التقسيم. هل تريد الاعتماد؟'))return
- }
- tgBusy(true);tgMessage('جارٍ التحقق واعتماد التقسيم…');
- try{
-  const fresh=await tgAccess(all),byKey=new Map(fresh.map(r=>[tgRowKey(r),r]));
-  const destinations=all?chosen.map(row=>{
-   const r=byKey.get(tgRowKey(row));
-   if(!r||r.reason||r.a.maxGrade!==row.a.maxGrade||r.a.subjectName!==row.a.subjectName)throw Error('تغيّرت الإسنادات أو الأقفال. أعد فتح التعميم لمراجعة الصفوف.');
-   return r
-  }):fresh;
-  const blocked=destinations.find(r=>r.reason);
-  if(blocked)throw Error('تعذّر تعديل '+PERIODS[blocked.period].label+' بسبب '+blocked.reason+'. لم يتغيّر أي فصل.');
-  const updates={},now=Date.now(),saved={};
-  for(const {a,period} of destinations){
-   const data={...tgForTarget(a),updatedAt:now,updatedBy:t.owner};
-   updates[a.classId+'/'+a.subjectId+'/'+period]=data;
-   if(tgSource(a))saved[period]=data
-  }
-  if(!saved[p]||!tgCurrent())throw Error('تغيّر الصف الحالي. راجع التقسيم ثم أعد المحاولة.');
-  if(all||terms.length>1)await dbPatch('gradeSchemas/'+encodeURIComponent(t.owner),updates);
-  else await dbPut(formulaBasePath()+'/'+p,saved[p]);
-  const same=tgCurrent();
-  t.busy=false;tgBusy(false);tgClose();
-  if(same){
-   for(const [period,schema] of Object.entries(saved))tgInstall(period,schema);
-   renderPeriodButtons();renderFormulaInfo();renderGradeTable()
-  }
-  const result=direct?'تم اعتماد الإدخال المباشر':'تم اعتماد التقسيم';
-  toast(result+(all?' للمواد المفتوحة في '+new Set(destinations.map(x=>x.a.classId)).size+' صفوف. لم تُنسخ أي درجات.':' في '+label+' لهذا الصف.'),'success')
- }catch(err){if(TG_EDIT)tgBusy(false);tgFailure(err)}
-}
-$('tgScope').onchange=tgFilterTargets;
-$('tgAll').onclick=tgShowTargets;
-$('tgSave').onclick=()=>tgCommit(false);
-$('tgApply').onclick=()=>tgCommit(true);
-
 function validateScores(){
- for(const i of document.querySelectorAll(".score-input")){const raw=i.value.trim(),n=Number(raw),m=Number(i.dataset.max);if(raw!==""&&((tgPlan(selectedPeriod)&&tgNumber(raw)===null)||(Number.isFinite(n)&&(n<0||n>m)))){i.classList.add("invalid");i.scrollIntoView({behavior:"smooth",block:"center"});toast(`الدرجة يجب أن تكون بين 0 و ${m}`);return false}}
+ for(const i of document.querySelectorAll(".score-input")){const raw=i.value.trim(),n=Number(raw),m=Number(i.dataset.max);if(raw!==""&&Number.isFinite(n)&&(n<0||n>m)){i.classList.add("invalid");i.scrollIntoView({behavior:"smooth",block:"center"});toast(`الدرجة يجب أن تكون بين 0 و ${m}`);return false}}
  return true
 }
 function missingGradeEntry(){
  const configured=formulaConfigured(selectedPeriod),comps=activeComponents(selectedPeriod);
  for(const st of studentsOfClass(selectedClassId)){
-  if(tgPlan(selectedPeriod)){
-   for(const comp of comps){
-    const raw=componentValue(st.code,selectedPeriod,comp.key),n=tgNumber(raw);
-    if(comp.optional&&rawText(raw)==='')continue;
-    if(n===null||n>comp.max)return {student:st,field:comp.groupTitle+' • '+comp.label}
-   }
-  }
-  const error=tgRowError(st.code,selectedPeriod);
-  if(error)return {student:st,error};
-  if(configured){for(const comp of comps){if(!comp.optional&&rawText(componentValue(st.code,selectedPeriod,comp.key))==="")return{student:st,field:comp.label}}}
+  if(configured){for(const comp of comps){if(rawText(componentValue(st.code,selectedPeriod,comp.key))==="")return{student:st,field:comp.label}}}
   else if(rawText(directValue(st.code,selectedPeriod))==="")return{student:st,field:PERIODS[selectedPeriod].label}
  }
  return null
@@ -3239,11 +2056,6 @@ $("saveGradesBtn").onclick=async()=>{
   missingGradeEntry();
 
  if(missing){
-  if(missing.error){
-   const el=$('periodTotal_'+safeId(missing.student.code));
-   if(el)el.scrollIntoView({block:'center'});
-   toast('لا يمكن اعتماد درجة '+(missing.student.name||'الطالب')+' • '+missing.error+'. راجع الأرقام أو المعادلة.','error');return
-  }
   toast(
    `لا يمكن الحفظ والقفل: تركت ${missing.field} فارغة عند ${missing.student.name||"أحد الطلبة"}. أكمل جميع مفردات الفترة أولاً.`
   );
@@ -3719,7 +2531,6 @@ $("saveGradesBtn").onclick=async()=>{
 
  gradesDirty=false;
 
- if(tgTerm(selectedPeriod))delete TG_PRIOR[selectedPeriod];
  if(!resubmission){
   toast(
    `تم حفظ واعتماد درجات ${PERIODS[selectedPeriod].label} وقفلها. الدرجة النهائية للفترة أصبحت هي الدرجة الرسمية المعتمدة في البورد والمنصة.`,
@@ -3738,7 +2549,6 @@ $("saveGradesBtn").onclick=async()=>{
  }
 
  await loadClassGrades();
- await loadSavedColumnDrafts();
 
  await Promise.all([
   loadGradeLocks(),
@@ -3809,7 +2619,7 @@ function recordRandomToken(){try{const a=new Uint32Array(2);crypto.getRandomValu
 function recordRandomPublicKey(){try{const a=new Uint8Array(18);crypto.getRandomValues(a);return[...a].map(b=>b.toString(16).padStart(2,"0")).join("")}catch{return`${Date.now().toString(36)}${Math.random().toString(36).slice(2,18)}`.replace(/[^a-z0-9]/gi,"")}}
 async function recordSha256(value){try{if(!crypto?.subtle)return"";const bytes=new TextEncoder().encode(String(value||"")),hash=await crypto.subtle.digest("SHA-256",bytes);return[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("")}catch{return""}}
 function recordSafeKey(v){return String(v??"").replace(/[.#$\[\]\/]/g,"_")}
-
+function recordMakeId(c,room,subject){const d=new Date(),stamp=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}${String(d.getHours()).padStart(2,"0")}${String(d.getMinutes()).padStart(2,"0")}`;return`THD-${recordSafeKey(c.id).slice(-6)}-${recordSafeKey(room||"ALL")}-${recordSafeKey(subject.id).slice(-6)}-${stamp}-${recordRandomToken().slice(0,8)}`.toUpperCase()}
 function recordPageBaseURL(){
  try{
   if(/^https?:$/i.test(location.protocol)){const url=new URL(location.href);url.search="";url.hash="";return url.toString()}
@@ -3829,39 +2639,42 @@ function genderRank(g){const x=recordNormalizeGender(g);return x==="male"?0:x===
 function selectedRecordIndexes(){return[...RECORD_ASSIGNMENT_INDEXES].sort((a,b)=>a-b)}
 function renderRecordClassChoices(){
  $("recordClassChoices").innerHTML=assignments.map((a,i)=>({...a,_index:i})).filter(a=>norm(a.subjectName)===ACTIVE_SUBJECT_KEY).map(a=>{const i=a._index;
-  const c=bookClass(classes[a.classId]),list=recordClassStudents(a.classId),gender=recordGenderFromList(c,list),sel=RECORD_ASSIGNMENT_INDEXES.has(i),genderText=gender==="female"?"بنات":gender==="male"?"بنين":"بنين و بنات",genderClass=gender==="female"?"gender-female":gender==="male"?"gender-male":"gender-mixed";
+  const c=classes[a.classId]||{},list=recordClassStudents(a.classId),gender=recordGenderFromList(c,list),sel=RECORD_ASSIGNMENT_INDEXES.has(i),genderText=gender==="female"?"بنات":gender==="male"?"بنين":"بنين و بنات",genderClass=gender==="female"?"gender-female":gender==="male"?"gender-male":"gender-mixed";
   return`<button type="button" class="record-class-option ${genderClass} ${sel?"selected":""}" onclick="chooseRecordAssignment(${i})"><h4>${esc(c.name||a.classId)}</h4><p>${esc(a.subjectName)}<br>${list.length} اسم</p><span class="record-gender-badge">${genderText}</span></button>`
  }).join("");
  const n=RECORD_ASSIGNMENT_INDEXES.size;$("recordSelectionNote").textContent=n?`تم تحديد ${n} صف/مادة. سيتم ترتيب البنين أولاً ثم البنات.`:"لم يتم تحديد أي صف بعد."
 }
 function chooseRecordAssignment(i){i=Number(i);if(!assignments[i]||norm(assignments[i].subjectName)!==ACTIVE_SUBJECT_KEY)return;if(RECORD_ASSIGNMENT_INDEXES.has(i))RECORD_ASSIGNMENT_INDEXES.delete(i);else RECORD_ASSIGNMENT_INDEXES.add(i);renderRecordClassChoices()}
 function showRecordType(kind){
- const info={admin:'غلاف رسمي وجدول للدرجات أو للتعبئة اليدوية',oral:'غلاف بفترة الامتحان وستة أعمدة للشفهي',draft:'غلاف أفقي وثمانية أعمدة لمتابعة الدرجات'};
- $('recordsConfigView').dataset.recordKind=kind;
- $('bookDesc').textContent=info[kind];
- $('bookSummary').textContent=[teacher.name||teacherUser.name,assignments.find(a=>norm(a.subjectName)===ACTIVE_SUBJECT_KEY)?.subjectName,kind==='draft'?'A4 أفقي':'A4 عمودي'].filter(Boolean).join(' • ');
- $('recordsHubModal').querySelector('.records-hub-card').scrollTop=0;
  RECORD_KIND=kind;RECORD_ASSIGNMENT_INDEXES.clear();$("recordsTypesView").classList.add("hidden");$("recordsConfigView").classList.remove("hidden");
  $("adminRecordOptions").classList.toggle("hidden",kind!=="admin");$("oralRecordOptions").classList.toggle("hidden",kind!=="oral");$("draftRecordOptions").classList.toggle("hidden",kind!=="draft");
  $("recordsConfigTitle").textContent=kind==="admin"?"سحب سجل الإدارة":kind==="oral"?"سحب سجل الشفهي":"سحب مسودة الأستاذ";renderRecordClassChoices()
 }
-function openRecordsHub(){$("recordsHubModal").querySelector(".records-hub-card").scrollTop=0;RECORD_KIND="";RECORD_ASSIGNMENT_INDEXES.clear();$("recordsConfigView").classList.add("hidden");$("recordsTypesView").classList.remove("hidden");$("recordsHubModal").classList.add("show")}
+function openRecordsHub(){RECORD_KIND="";RECORD_ASSIGNMENT_INDEXES.clear();$("recordsConfigView").classList.add("hidden");$("recordsTypesView").classList.remove("hidden");$("recordsHubModal").classList.add("show")}
 function closeRecordsHub(){$("recordsHubModal").classList.remove("show")}
-function backRecordTypes(){$("recordsHubModal").querySelector(".records-hub-card").scrollTop=0;RECORD_KIND="";RECORD_ASSIGNMENT_INDEXES.clear();$("recordsConfigView").classList.add("hidden");$("recordsTypesView").classList.remove("hidden")}
+function backRecordTypes(){RECORD_KIND="";RECORD_ASSIGNMENT_INDEXES.clear();$("recordsConfigView").classList.add("hidden");$("recordsTypesView").classList.remove("hidden")}
 function selectedRecordGroups(){
  const idxs=selectedRecordIndexes().filter(i=>assignments[i]&&norm(assignments[i].subjectName)===ACTIVE_SUBJECT_KEY);if(!idxs.length)throw new Error("حدد صفاً واحداً على الأقل");
- const groups=idxs.map(i=>{const a=assignments[i],c=bookClass(classes[a.classId]),list=recordClassStudents(a.classId),gender=recordGenderFromList(c,list);return{index:i,a,c,list,gender}}).filter(x=>x.a&&x.list.length);
+ const groups=idxs.map(i=>{const a=assignments[i],c=classes[a.classId]||{},list=recordClassStudents(a.classId),gender=recordGenderFromList(c,list);return{index:i,a,c,list,gender,room:c.roomNumber??list[0]?.roomNumber??""}}).filter(x=>x.a&&x.list.length);
  if(!groups.length)throw new Error("لا توجد أسماء ضمن الصفوف المحددة");
  return groups.sort((x,y)=>genderRank(x.gender)-genderRank(y.gender)||String(x.c.name||"").localeCompare(String(y.c.name||""),"ar")||String(x.a.subjectName||"").localeCompare(String(y.a.subjectName||""),"ar"))
 }
 function uniqText(values){return[...new Set(values.map(v=>String(v??"").trim()).filter(Boolean))]}
+function roomSummary(groups){
+ const genders=uniqText(groups.map(g=>g.gender));
+ if(genders.includes("male")&&genders.includes("female")){
+  const males=uniqText(groups.filter(g=>g.gender==="male").map(g=>recordRoomLabel(g.room))),females=uniqText(groups.filter(g=>g.gender==="female").map(g=>recordRoomLabel(g.room)));
+  return`بنين: ${males.join("، ")||"—"} — بنات: ${females.join("، ")||"—"}`
+ }
+ const rooms=uniqText(groups.map(g=>recordRoomLabel(g.room)));return rooms.length>1?`القاعات: ${rooms.join("، ")}`:`القاعة: ${rooms[0]||"—"}`
+}
 function schoolAdminSummary(groups){
  const names=uniqText(groups.map(g=>recordSchoolAdmin(g.c)));return names.join(" — ")
 }
 function recordCommonInput(){
  const groups=selectedRecordGroups(),managerName=$("hubManagerName").value.trim();if(!managerName)throw new Error("اكتب اسم المدير / المديرة");
  const subjects=uniqText(groups.map(g=>g.a.subjectName)),classesText=uniqText(groups.map(g=>g.c.name||g.a.classId)),genders=uniqText(groups.map(g=>g.gender)),gender=genders.length===1?genders[0]:"mixed";
- return{groups,teacherName:teacher.name||teacherUser.name||"—",managerName,managerTitle:$("hubManagerTitle").value||"مدير",year:"2026-2027",subjectsText:subjects.join("، "),classesText:classesText.join("، "),gender,schoolAdminsText:schoolAdminSummary(groups)}
+ return{groups,teacherName:teacher.name||teacherUser.name||"—",managerName,managerTitle:$("hubManagerTitle").value||"مدير",year:"2026-2027",subjectsText:subjects.join("، "),classesText:classesText.join("، "),roomsText:roomSummary(groups),gender,schoolAdminsText:schoolAdminSummary(groups)}
 }
 function maskLockedRecordRow(row){
  const out={...row};
@@ -3880,143 +2693,37 @@ async function fetchGroupRows(group,mode){
 function recordRawValue(v){const t=rawText(v);if(!t)return"";const n=Number(t);return Number.isFinite(n)?n:t}
 function recordCalcValue(v){const t=rawText(v);if(!t)return null;const n=Number(t);return Number.isFinite(n)?n:0}
 function recordFindSubject(raw,a){return Object.entries(raw||{}).find(([k,x])=>String(x?.subjectId||"")===String(a.subjectId)||String(k)===String(a.subjectId)||norm(x?.subjectName||x?.subject||k)===norm(a.subjectName))?.[1]||{}}
-function recordRowFromRaw(raw,a){const rec=recordFindSubject(raw,a),t1=recordCalcValue(rec.term1),mid=recordCalcValue(rec.midyear),t2=recordCalcValue(rec.term2),annual=t1!==null&&mid!==null&&t2!==null?Math.round((t1+mid+t2)/3):(Number.isFinite(Number(rec.annual))?Number(rec.annual):""),exam=recordCalcValue(rec.finalExam),final=Number.isFinite(Number(rec.final))?Number(rec.final):(annual!==""&&exam!==null?Math.round((Number(annual)+exam)/2):"");return{subjectId:a.subjectId,subjectName:a.subjectName,maxGrade:a.maxGrade,passGrade:a.passGrade,term1:recordRawValue(rec.term1),midyear:recordRawValue(rec.midyear),term2:recordRawValue(rec.term2),annual,finalExam:recordRawValue(rec.finalExam),final,secondRound:recordRawValue(rec.secondRound),secondFinal:recordRawValue(rec.secondRoundFinal??rec.finalSecondRound??rec.secondFinal)}}
+function recordNumeric(v){const t=rawText(v);if(!t)return null;const n=Number(t);return Number.isFinite(n)?n:null}
+function recordFinalAverage(annual,exam){const a=recordNumeric(annual),e=recordNumeric(exam);return a===null||e===null?"":Math.round((a+e)/2)}
+function recordRowFromRaw(raw,a){
+ const rec=recordFindSubject(raw,a),t1=recordNumeric(rec.term1),mid=recordNumeric(rec.midyear),t2=recordNumeric(rec.term2);
+ const annual=t1!==null&&mid!==null&&t2!==null?Math.round((t1+mid+t2)/3):(recordNumeric(rec.annual)??"");
+ return {subjectId:a.subjectId,subjectName:a.subjectName,maxGrade:a.maxGrade,passGrade:a.passGrade,term1:recordRawValue(rec.term1),midyear:recordRawValue(rec.midyear),term2:recordRawValue(rec.term2),annual,finalExam:recordRawValue(rec.finalExam),final:recordFinalAverage(annual,rec.finalExam),secondRound:recordRawValue(rec.secondRound),secondFinal:recordFinalAverage(annual,rec.secondRound)};
+}
+function recordResultPeriod(rows){return ["secondFinal","secondRound","final","finalExam","annual","term2","midyear","term1"].find(k=>rows.some(x=>rawText(x.row[k])!==""))||""}
+function recordResultCell(row,ctx,pass){
+ if(ctx.mode==="blank"||!ctx.resultPeriod)return "<td></td>";
+ let v=recordNumeric(row[ctx.resultPeriod]);
+ if(ctx.resultPeriod==="secondFinal"||ctx.resultPeriod==="secondRound"){
+  const first=recordNumeric(row.final);if(first!==null&&first>=pass)v=first;
+ }
+ const ok=v!==null&&v>=pass;
+ return `<td style="color:${ok?"#087e46":"#c62828"}!important;font-weight:900">${ok?"ناجح":"مكمل"}</td>`;
+}
 function recordCellGrade(v,pass,mode){if(mode==="blank")return`<td class="grade"></td>`;const raw=rawText(v);if(!raw)return`<td class="grade"></td>`;const n=Number(raw),ok=Number.isFinite(n),fail=ok&&n<Number(pass??50);return`<td class="grade ${fail?"fail":""}">${esc(ok?(Number.isInteger(n)?n:Math.round(n*10)/10):raw)}</td>`}
 let RECORD_NAME_CANVAS=null;
 function recordStudentNameSize(value){const text=String(value||"").trim().replace(/\s+/g," ")||"—";if(text==="—")return 15;try{RECORD_NAME_CANVAS=RECORD_NAME_CANVAS||document.createElement("canvas");const ctx=RECORD_NAME_CANVAS.getContext("2d");for(const size of [15,14.5,14,13.5,13,12.5,12,11.5]){ctx.font=`700 ${size}px "Times New Roman"`;if(ctx.measureText(text).width<=232)return size}return 11}catch{return 13}}
 function recordAutoTitle(kind){return kind==="oral"?"سجل الشفهي":kind==="draft"?"مسودة الأستاذ":"سجل خاص بالإدارة"}
-function recordClassName(name){
- const clean=String(name||'').replace(/\s*(?:[-–—|•·،,\/]\s*)?[\[(]?\s*(?:(?:ال)?قاع[هة]|room|hall)\s*(?:رقم|no\.?)?\s*[:#\-–]?\s*[\[(]?\s*[0-9٠-٩۰-۹]+\s*[\])]{0,2}/gi,' ').replace(/^[\sـ|•،\/\-–—]+|[\sـ|•،\/\-–—]+$/g,'').replace(/\s+/g,' ');
- return clean||'الصف'
-}
-function bookClass(c){
- const {roomNumber,room,...data}=c||{};
- return {...data,name:recordClassName(data.name)}
-}
-function unifiedCoverHTML(ctx,title,orientation="portrait",admin=false){
- const landscape=orientation==="landscape",kind=admin?'admin':landscape?'draft':'oral';
- const warn=ctx.outdated?'<div class="old-record-warning">هذا الباركود قديم، يوجد سجل أحدث.</div>':'';
- const subtitle=kind==='admin'?(ctx.mode==='blank'?'سجل بدون درجات':'سجل الدرجات'):kind==='oral'?(ctx.periodLabel||'الامتحان الشفهي'):'متابعة درجات الطلبة';
- const classes=ctx.classesText||'الصف',subjects=ctx.subjectsText||'المادة';
- const year='<span class="book-year" dir="ltr">'+esc(ctx.year)+'</span>';
- const line=(name,text,key='')=>'<div class="book-line '+key+'"><span>'+esc(name)+'</span><b>'+esc(text||'—')+'</b></div>';
- const info=line(subjects.includes('،')?'المواد':'المادة',subjects,'subject')+
-  line('مدرّس المادة',ctx.teacherName)+line(classes.includes('،')?'الصفوف':'الصف',classes,'classes')+line('الجنس',recordGenderLabel(ctx.gender));
- const heading=`<header class="book-head"><div><img src="ministry-logo.PNG" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/ALtahdi-school/student-AhLtahadi/main/ministry-logo.PNG'" alt=""></div><div><p>وزارة التربية</p><b>${esc(ctx.schoolAdminsText||'إدارة مدرسة التحدي الأهلية المختلطة')}</b></div><div><img src="logo.png" onerror="this.style.visibility='hidden'" alt=""></div></header>`;
- return `<section class="record-cover-page book-${kind} ${recordThemeClass(ctx.gender)} ${landscape?'landscape':''}" dir="rtl">
-  ${warn}<div class="book-border"><div></div></div>
-  <div class="book-inner">
-   ${heading}
-   <div class="book-main">
-    <div class="book-hero">
-     <div class="book-rule"><i></i><b></b><i></i></div>
-     <h1>${esc(title)}</h1>
-     <p>${esc(subtitle)}</p>
-    </div>
-    <div class="book-data">${info}</div>
-   </div>
-   <footer class="book-foot"><div><span>${esc(ctx.managerTitle)} المدرسة</span><b>${esc(ctx.managerName)}</b></div><div><span>العام الدراسي</span>${year}</div></footer>
-  </div>
- </section>`
-}
-function fitRecordPages(host){
- // Fit type before the image is taken, keeping the A4 dimensions and the border fixed.
- const shrink=(el,min,over)=>{
-  if(!el)return;
-  let size=parseFloat(getComputedStyle(el).fontSize);
-  while(size>min&&over()){size=Math.max(min,size-.5);el.style.fontSize=size+'px'}
- };
- for(const inner of host.querySelectorAll('.book-main')){
-  const data=inner.querySelector('.book-data');
-  const crowded=()=>inner.scrollHeight>inner.clientHeight+1||data.scrollHeight>inner.clientHeight;
-  shrink(data.querySelector('.classes b'),13,crowded);
-  if(crowded()){inner.classList.add('compact');shrink(data.querySelector('.classes b'),11,crowded)}
- }
- for(const td of host.querySelectorAll('td.d-name,td.name,th.note,.draft-table thead th')){
-  if(!td.textContent)continue;
-  shrink(td,10,()=>td.scrollWidth>td.clientWidth+1)
- }
- for(const table of host.querySelectorAll('.draft-table,.record-table-pdf')){
-  const parent=table.parentElement,header=table.querySelector('thead');
-  const gap=table.classList.contains('draft-table')?17:29;
-  if(table.getBoundingClientRect().bottom-parent.getBoundingClientRect().top>parent.clientHeight-gap*96/25.4){
-   const capacity=parent.clientHeight-gap*96/25.4-(table.getBoundingClientRect().top-parent.getBoundingClientRect().top)-header.offsetHeight-3;
-   const height=Math.max(18,Math.floor(capacity/table.tBodies[0].rows.length));
-   for(const td of table.querySelectorAll('tbody td'))td.style.setProperty('height',height+'px','important')
-  }
- }
+function unifiedCoverHTML(ctx,title,orientation="portrait",monochrome=false){
+ const landscape=orientation==="landscape",warn=ctx.outdated?`<div class="old-record-warning">تنبيه: هذا الباركود قديم — يوجد سجل أحدث صادر بعد هذا السجل.</div>`:"";
+ return`<section class="record-cover-page ${recordThemeClass(ctx.gender)} ${monochrome?"admin-monochrome":""} ${landscape?"landscape":""}">${warn}<div class="record-cover-frame"></div><div class="record-cover-inner"><div class="record-cover-top"><div class="record-cover-ministry"><img src="ministry-logo.PNG" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/ALtahdi-school/student-AhLtahadi/main/ministry-logo.PNG'" alt="شعار وزارة التربية"></div><div class="record-cover-school">${esc(ctx.schoolAdminsText||"إدارة مدرسة التحدي الأهلية المختلطة")}</div></div><div class="record-cover-center"><img class="record-cover-logo" src="logo.png" alt="شعار المدرسة"><div class="record-cover-title">${esc(title)}</div><div class="record-cover-lines multi"><div class="record-cover-line">${ctx.subjectsText.includes("،")?"المواد":"المادة"}: ${esc(ctx.subjectsText||"—")}</div><div class="record-cover-line">أستاذ/ة المادة: ${esc(ctx.teacherName)}</div><div class="record-cover-line">${ctx.classesText.includes("،")?"الصفوف":"الصف"}: ${esc(ctx.classesText||"—")}</div><div class="record-cover-line">الجنس: ${esc(recordGenderLabel(ctx.gender))}</div></div></div><div class="record-cover-bottom"><span>${esc(ctx.managerTitle)} المدرسة: ${esc(ctx.managerName)}</span><span>العام الدراسي ${esc(ctx.year)}</span></div></div></section>`
 }
 function officialPageHTML(rows,pageIndex,totalPages,ctx,startIndex,recordId,publicKey=""){
- const blankCount=Math.max(0,25-rows.length),studentHead=personHead(ctx.c,ctx.gender),warn=ctx.outdated?`<div class="old-record-warning">هذا الباركود قديم — يوجد سجل أحدث</div>`:"",body=rows.map((x,i)=>{const row=x.row,p=Number(row.passGrade??ctx.a.passGrade??50);return`<tr><td class="seq">${startIndex+i+1}</td><td class="name" style="font-size:${recordStudentNameSize(x.student.name)}px">${esc(String(x.student.name||"—").trim())}</td>${recordCellGrade(row.term1,p,ctx.mode)}${recordCellGrade(row.midyear,p,ctx.mode)}${recordCellGrade(row.term2,p,ctx.mode)}${recordCellGrade(row.annual,p,ctx.mode)}${recordCellGrade(row.finalExam,p,ctx.mode)}${recordCellGrade(row.final,p,ctx.mode)}${recordCellGrade(row.secondRound,p,ctx.mode)}${recordCellGrade(row.secondFinal,p,ctx.mode)}<td></td></tr>`}).join(""),blanks=Array.from({length:blankCount},()=>`<tr class="blank-row"><td>—</td><td>—</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join(""),qr=ctx.mode==="grades"&&publicKey?`<div class="record-admin-qr-block"><div class="record-qr-code" data-code="${esc(recordQRURL(publicKey))}"></div><div class="record-record-id">${esc(recordId)}</div></div>`:"";
- return`<section class="record-print-page ${recordThemeClass(ctx.gender)}">${warn}<div class="record-page-frame"><div></div></div><div class="record-page-corner bl">◆</div><div class="record-page-corner tr">◆</div><img class="record-watermark-logo" src="logo.png" alt="">${startIndex>0?`<div class="record-continuation">تكملة ${esc(ctx.c.name||"الصف")}</div>`:""}<div class="record-page-inner"><header class="record-head"><div class="record-head-side"><div class="record-admin-title"><span class="admin-word">إدارة</span><span class="admin-school">${esc(recordClassStageValue(ctx.c)==="primary"?"ابتدائية التحدي الأهلية المختلطة":"ثانوية التحدي الأهلية المختلطة")}</span></div>${qr}</div><div class="record-head-center"><img class="record-ministry-logo" src="ministry-logo.PNG" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/ALtahdi-school/student-AhLtahadi/main/ministry-logo.PNG'" alt=""><h2>سجل خاص بالإدارة</h2><h3>${esc(ctx.c.name||"—")}</h3><div class="record-gender-line">${esc(recordGenderLabel(ctx.gender))}</div><p>للعام الدراسي <bdi dir="ltr">${esc(ctx.year)}</bdi></p><div class="record-meta"><span>المادة: ${esc(ctx.a.subjectName)}</span></div></div><div class="record-head-side"><img class="record-school-side-logo" src="logo.png" alt=""></div></header><table class="record-table-pdf"><thead><tr><th class="seq">ت</th><th class="name">${esc(studentHead)}</th><th class="vertical"><span class="vlabel">معدل الفصل الأول</span></th><th class="vertical"><span class="vlabel">نصف السنة</span></th><th class="vertical"><span class="vlabel">معدل الفصل الثاني</span></th><th class="vertical"><span class="vlabel">السعي السنوي</span></th><th class="vertical"><span class="vlabel">الامتحان النهائي</span></th><th class="vertical"><span class="vlabel">الدرجة النهائية</span></th><th class="vertical"><span class="vlabel">درجة الدور الثاني</span></th><th class="vertical"><span class="vlabel">الدرجة النهائية</span></th><th class="note">الملاحظات</th></tr></thead><tbody>${body}${blanks}</tbody></table><footer class="record-footer-pdf"><div class="record-signature">مدرس المادة<strong>${esc(ctx.teacherName)}</strong></div><div class="record-manager">${esc(ctx.managerTitle)} المدرسة<strong>${esc(ctx.managerName)}</strong></div></footer><div class="record-page-no">صفحة ${pageIndex+1} من ${totalPages}</div></div></section>`
+ const blankCount=Math.max(0,25-rows.length),studentHead=personHead(ctx.c,ctx.gender),warn=ctx.outdated?`<div class="old-record-warning">هذا الباركود قديم — يوجد سجل أحدث</div>`:"",body=rows.map((x,i)=>{const row=x.row,p=Number(row.passGrade??ctx.a.passGrade??50);return`<tr><td class="seq">${startIndex+i+1}</td><td class="name" style="font-size:${recordStudentNameSize(x.student.name)}px">${esc(String(x.student.name||"—").trim())}</td>${recordCellGrade(row.term1,p,ctx.mode)}${recordCellGrade(row.midyear,p,ctx.mode)}${recordCellGrade(row.term2,p,ctx.mode)}${recordCellGrade(row.annual,p,ctx.mode)}${recordCellGrade(row.finalExam,p,ctx.mode)}${recordCellGrade(row.final,p,ctx.mode)}${recordCellGrade(row.secondRound,p,ctx.mode)}${recordCellGrade(row.secondFinal,p,ctx.mode)}${recordResultCell(row,ctx,p)}</tr>`}).join(""),blanks=Array.from({length:blankCount},()=>`<tr class="blank-row"><td>—</td><td>—</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join(""),qr=ctx.mode==="grades"&&publicKey?`<div class="record-admin-qr-block"><div class="record-qr-code" data-code="${esc(recordQRURL(publicKey))}"></div><div class="record-record-id">${esc(recordId)}</div></div>`:"";
+ return`<section class="record-print-page ${recordThemeClass(ctx.gender)}">${warn}<div class="record-page-frame"></div><div class="record-page-corner bl">◆</div><div class="record-page-corner tr">◆</div><img class="record-watermark-logo" src="logo.png" alt="">${pageIndex>0?`<div class="record-continuation">تكملة ${esc(ctx.c.name||"الصف")}</div>`:""}<div class="record-page-inner"><header class="record-head"><div class="record-head-side"><div class="record-admin-title"><span class="admin-word">إدارة</span><span class="admin-school">${esc(recordClassStageValue(ctx.c)==="primary"?"ابتدائية التحدي الأهلية المختلطة":"ثانوية التحدي الأهلية المختلطة")}</span></div>${qr}</div><div class="record-head-center"><img class="record-ministry-logo" src="ministry-logo.PNG" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/ALtahdi-school/student-AhLtahadi/main/ministry-logo.PNG'" alt=""><h2>سجل خاص بالإدارة</h2><h3>${esc(ctx.c.name||"—")}</h3><div class="record-gender-line">${esc(recordGenderLabel(ctx.gender))}</div><p>للعام الدراسي ${esc(ctx.year)}</p><div class="record-meta"><span>المادة: ${esc(ctx.a.subjectName)}</span></div></div><div class="record-head-side"><img class="record-school-side-logo" src="logo.png" alt=""></div></header><table class="record-table-pdf"><thead><tr><th class="seq">ت</th><th class="name">${esc(studentHead)}</th><th class="vertical"><span class="vlabel">معدل الفصل الأول</span></th><th class="vertical"><span class="vlabel">نصف السنة</span></th><th class="vertical"><span class="vlabel">معدل الفصل الثاني</span></th><th class="vertical"><span class="vlabel">السعي السنوي</span></th><th class="vertical"><span class="vlabel">الامتحان النهائي</span></th><th class="vertical"><span class="vlabel">الدرجة النهائية</span></th><th class="vertical"><span class="vlabel">درجة الدور الثاني</span></th><th class="vertical"><span class="vlabel">الدرجة النهائية</span></th><th class="note">الملاحظات</th></tr></thead><tbody>${body}${blanks}</tbody></table><footer class="record-footer-pdf"><div class="record-signature">مدرس المادة<strong>${esc(ctx.teacherName)}</strong></div><div class="record-manager">${esc(ctx.managerTitle)} المدرسة<strong>${esc(ctx.managerName)}</strong></div></footer><div class="record-page-no">صفحة ${pageIndex+1} من ${totalPages}</div></div></section>`
 }
 function renderRecordQR(root){root.querySelectorAll(".record-qr-code").forEach(el=>{try{el.innerHTML="";const text=String(el.dataset.code||"").trim();if(!text)return;new QRCode(el,{text,width:320,height:320,colorDark:"#000",colorLight:"#fff",correctLevel:QRCode.CorrectLevel.M});requestAnimationFrame(()=>requestAnimationFrame(()=>{const canvas=el.querySelector("canvas"),img=el.querySelector("img");if(canvas){canvas.style.display="block";canvas.style.width="22mm";canvas.style.height="22mm";if(img)img.remove()}}))}catch(e){console.error(e)}})}
-// Keep connected Arabic letters and the same vertical alignment through html2canvas and PDF.
-function prepareAdminLabels(root){
- const labels=[...root.querySelectorAll('.record-print-page .record-table-pdf th.vertical .vlabel')];
- if(!labels.length)return;
- const canvas=document.createElement('canvas'),dpi=4;
- canvas.width=Math.round(9*96/25.4*dpi);
- canvas.height=Math.round(33*96/25.4*dpi);
- const ctx=canvas.getContext('2d');
- if(!ctx)return;
- ctx.direction='rtl';
- ctx.textAlign='center';
- ctx.textBaseline='alphabetic';
- const titles=new Set(labels.map(el=>el.textContent.trim()));
- // A common font size keeps all eight headings aligned, even with font substitution.
- let size=16;
- do{
-  ctx.font='700 '+(size*dpi)+'px "Times New Roman", Arial, serif';
-  let fits=true;
-  for(const title of titles){
-   const m=ctx.measureText(title);
-   const width=Math.max(m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0));
-   if(width>canvas.height-6*dpi){fits=false;break}
-  }
-  if(fits||size<=10)break;
-  size-=.25
- }while(true);
- const cache=new Map();
- for(const label of labels){
-  const cell=label.parentElement,text=label.textContent.trim();
-  if(!text||cell.querySelector('.label-art'))continue;
-  cell.setAttribute('scope','col');
-  cell.setAttribute('aria-label',text);
-  label.style.fontSize=size+'px';
-  const ink=getComputedStyle(cell).color,key=ink+'|'+text;
-  if(!cache.has(key)){
-   const m=ctx.measureText(text);
-   const x=((m.actualBoundingBoxLeft||0)-(m.actualBoundingBoxRight||0))/2;
-   const y=((m.actualBoundingBoxAscent??(size*dpi*.78))-(m.actualBoundingBoxDescent??(size*dpi*.22)))/2;
-   ctx.clearRect(0,0,canvas.width,canvas.height);
-   ctx.save();
-   ctx.translate(canvas.width/2,canvas.height/2);
-   ctx.rotate(-Math.PI/2);
-   ctx.fillStyle=ink;
-   ctx.fillText(text,x,y,canvas.height-6*dpi);
-   ctx.restore();
-   cache.set(key,canvas.toDataURL('image/png'))
-  }
-  const img=new Image();
-  img.className='label-art';img.alt='';img.hidden=true;
-  img.onload=()=>{label.hidden=true;img.hidden=false};
-  img.onerror=()=>{label.hidden=false;img.remove()};
-  cell.appendChild(img);
-  img.src=cache.get(key)
- }
-}
-async function waitRecordAssets(root){
- if(root.querySelector('.record-print-page')){
-  try{prepareAdminLabels(root)}catch(error){console.warn('ADMIN_LABEL_FALLBACK',error)}
- }
- const imgs=[...root.querySelectorAll("img[src]")];
- await Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{
-  const done=()=>{clearTimeout(timer);img.removeEventListener("load",done);img.removeEventListener("error",done);resolve()};
-  const timer=setTimeout(done,7000);
-  img.addEventListener("load",done);img.addEventListener("error",done)
- })));
- for(let i=0;i<30;i++){const need=root.querySelectorAll(".record-qr-code").length,got=root.querySelectorAll(".record-qr-code canvas,.record-qr-code img").length;if(!need||got>=need)break;await new Promise(res=>setTimeout(res,40))}await new Promise(res=>requestAnimationFrame(()=>requestAnimationFrame(res)))}
+async function waitRecordAssets(root){const imgs=[...root.querySelectorAll("img")];await Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(res=>{img.onload=res;img.onerror=res})));for(let i=0;i<30;i++){const need=root.querySelectorAll(".record-qr-code").length,got=root.querySelectorAll(".record-qr-code canvas,.record-qr-code img").length;if(!need||got>=need)break;await new Promise(res=>setTimeout(res,40))}await new Promise(res=>requestAnimationFrame(()=>requestAnimationFrame(res)))}
 function addSharpQRToPDF(pdf,page){const qr=page.querySelector(".record-qr-code canvas");if(!qr)return;try{const pr=page.getBoundingClientRect(),rr=qr.getBoundingClientRect();if(!pr.width||!rr.width)return;pdf.addImage(qr.toDataURL("image/png"),"PNG",(rr.left-pr.left)*210/pr.width,(rr.top-pr.top)*297/pr.height,rr.width*210/pr.width,rr.height*297/pr.height,undefined,"FAST")}catch(e){console.error(e)}}
 /* حافظ على PDF في الذاكرة للطبـاعة فقط، ولا تنزّله عند إنشاء السجل. */
 let ACTIVE_RECORD_PRINT=null;
@@ -4030,7 +2737,7 @@ function showRecordPreview(pdf,filename,orientation,pageImages){
   const label=document.createElement("div");label.className="record-preview-pagenum";label.textContent=`${i+1} / ${pageImages.length}`;
   page.append(img,label);fragment.append(page)
  });
- list.innerHTML="";list.appendChild(fragment);
+ list.replaceChildren(fragment);
  ACTIVE_RECORD_PRINT={pdf,filename,orientation,pageCount:pageImages.length};
  $("recordPreviewTitle").textContent=filename.replace(/\.pdf$/i,"").replace(/_/g," ");
  $("recordPreviewCount").textContent=`${pageImages.length} ${pageImages.length===1?"صفحة":"صفحات"} — ورق A4 ثابت — معاينة بدون تحميل`;
@@ -4044,7 +2751,7 @@ function showRecordPreview(pdf,filename,orientation,pageImages){
 function closeRecordPreview(){
  $("recordPreviewOverlay")?.classList.remove("show");
  document.body.classList.remove("record-preview-open");
- $("recordPreviewPages").innerHTML="";
+ $("recordPreviewPages")?.replaceChildren();
  ACTIVE_RECORD_PRINT=null;
 }
 function isAndroidWebView(){return /Android/i.test(navigator.userAgent||"")&&(/; wv[);]/i.test(navigator.userAgent||"")||/Version\/\d+.*Chrome\/\d+/i.test(navigator.userAgent||""))}
@@ -4114,7 +2821,7 @@ async function stableRecordGroupKey(groups){
 }
 async function publishOfficialSnapshot(ctx,groupRows,recordId,fingerprint){
  const publicKey=recordRandomPublicKey(),groupKey=await stableRecordGroupKey(ctx.groups),latest=await dbGet(`publicRecordLatest/${encodeURIComponent(groupKey)}`).catch(()=>null),now=Date.now();
- const snap={version:5,recordId,publicKey,groupKey,isLatest:true,fingerprint,createdAt:now,schoolYear:ctx.year,mode:ctx.mode,recordKind:"admin",recordTitleType:"admin",teacher:ctx.teacherName,teacherCode:TEACHER_CODE,manager:ctx.managerName,managerTitle:ctx.managerTitle,cover:{subjectsText:ctx.subjectsText,classesText:ctx.classesText,gender:ctx.gender,schoolAdminsText:ctx.schoolAdminsText},groups:groupRows.map(x=>({classData:{id:String(x.group.c.id||x.group.a.classId||""),name:String(x.group.c.name||""),stage:x.group.c.stage||x.group.c.classStage||"",gender:x.group.gender},gender:x.group.gender,subject:{id:String(x.group.a.subjectId||""),name:String(x.group.a.subjectName||""),passGrade:Number(x.group.a.passGrade??50),maxGrade:Number(x.group.a.maxGrade??100)},rows:x.rows.map(y=>({student:{code:String(y.student.code||""),name:String(y.student.name||"")},row:{term1:y.row.term1??"",midyear:y.row.midyear??"",term2:y.row.term2??"",annual:y.row.annual??"",finalExam:y.row.finalExam??"",final:y.row.final??"",secondRound:y.row.secondRound??"",secondFinal:y.row.secondFinal??"",passGrade:Number(y.row.passGrade??x.group.a.passGrade??50)}}))}))};
+ const snap={version:5,recordId,publicKey,groupKey,isLatest:true,fingerprint,createdAt:now,schoolYear:ctx.year,mode:ctx.mode,recordKind:"admin",recordTitleType:"admin",teacher:ctx.teacherName,teacherCode:TEACHER_CODE,manager:ctx.managerName,managerTitle:ctx.managerTitle,cover:{subjectsText:ctx.subjectsText,classesText:ctx.classesText,gender:ctx.gender,schoolAdminsText:ctx.schoolAdminsText},groups:groupRows.map(x=>({classData:{id:String(x.group.c.id||x.group.a.classId||""),name:String(x.group.c.name||""),stage:x.group.c.stage||x.group.c.classStage||"",gender:x.group.gender},room:x.group.room??"",gender:x.group.gender,subject:{id:String(x.group.a.subjectId||""),name:String(x.group.a.subjectName||""),passGrade:Number(x.group.a.passGrade??50),maxGrade:Number(x.group.a.maxGrade??100)},rows:x.rows.map(y=>({student:{code:String(y.student.code||""),name:String(y.student.name||""),roomNumber:y.student.roomNumber??x.group.room??""},row:{term1:y.row.term1??"",midyear:y.row.midyear??"",term2:y.row.term2??"",annual:y.row.annual??"",finalExam:y.row.finalExam??"",final:y.row.final??"",secondRound:y.row.secondRound??"",secondFinal:y.row.secondFinal??"",passGrade:Number(y.row.passGrade??x.group.a.passGrade??50)}}))}))};
  snap.integrity=await recordSha256(JSON.stringify({recordId:snap.recordId,publicKey:snap.publicKey,groupKey:snap.groupKey,schoolYear:snap.schoolYear,teacher:snap.teacher,manager:snap.manager,groups:snap.groups}));
  const updates={};updates[`publicRecords/${publicKey}`]=snap;updates[`publicRecordLatest/${groupKey}`]={publicKey,recordId,createdAt:now};
  const oldKey=String(latest?.publicKey||"");if(oldKey&&oldKey!==publicKey){updates[`publicRecords/${oldKey}/isLatest`]=false;updates[`publicRecords/${oldKey}/supersededBy`]=publicKey;updates[`publicRecords/${oldKey}/supersededAt`]=now}
@@ -4125,17 +2832,17 @@ function draftPageHTML(rows,pageIndex,totalPages,ctx,startIndex,headers,title,po
  const blankCount=Math.max(0,(portrait?25:20)-rows.length),
  body=rows.map((st,i)=>`<tr><td>${startIndex+i+1}</td><td class="d-name">${esc(st.name||"—")}</td>${headers.map(()=>"<td></td>").join("")}</tr>`).join(""),
  blanks=Array.from({length:blankCount},()=>`<tr><td></td><td class="d-name"></td>${headers.map(()=>"<td></td>").join("")}</tr>`).join("");
- return`<section class="${portrait?"oral-print-page":"draft-print-page"} ${recordThemeClass(ctx.gender)}"><div class="draft-frame"><div></div></div>${pageIndex>0?`<div class="draft-cont">تكملة ${esc(ctx.c.name||"الصف")}</div>`:""}<div class="draft-inner"><div class="draft-title">${esc(title)}</div><div class="draft-meta"><span>الصف: ${esc(ctx.c.name||"—")}</span><span>المادة: ${esc(ctx.a.subjectName)}</span><span>الجنس: ${esc(recordGenderLabel(ctx.gender))}</span>${portrait?`<span>الفترة: ${esc(ctx.periodLabel||"—")}</span>`:""}</div><table class="draft-table"><thead><tr><th class="d-seq">ت</th><th class="d-name">${esc(personHead(ctx.c,ctx.gender))}</th>${headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}${blanks}</tbody></table><div class="draft-note">${pageIndex+1===totalPages?"نهاية هذا الصف":"يتبع هذا الصف"}</div><div class="draft-page-no">صفحة ${pageIndex+1} من ${totalPages}</div></div></section>`
+ return`<section class="${portrait?"oral-print-page":"draft-print-page"} ${recordThemeClass(ctx.gender)}"><div class="draft-frame"></div>${pageIndex>0?`<div class="draft-cont">تكملة ${esc(ctx.c.name||"الصف")}</div>`:""}<div class="draft-inner"><div class="draft-title">${esc(title)}</div><div class="draft-meta"><span>الصف: ${esc(ctx.c.name||"—")}</span><span>المادة: ${esc(ctx.a.subjectName)}</span><span>الجنس: ${esc(recordGenderLabel(ctx.gender))}</span>${portrait?`<span>الفترة: ${esc(ctx.periodLabel||"—")}</span>`:""}</div><table class="draft-table"><thead><tr><th class="d-seq">ت</th><th class="d-name">${esc(personHead(ctx.c,ctx.gender))}</th>${headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}${blanks}</tbody></table><div class="draft-note">${pageIndex+1===totalPages?"نهاية هذا الصف":"يتبع هذا الصف"}</div><div class="draft-page-no">صفحة ${pageIndex+1} من ${totalPages}</div></div></section>`
 }
 async function generateAdminRecord(){
  const ctx=recordCommonInput(),mode=document.querySelector('input[name="hubRecordMode"]:checked')?.value||"grades";ctx.mode=mode;
  const groupRows=await Promise.all(ctx.groups.map(async group=>({group,rows:await fetchGroupRows(group,mode)}))),recordId=`THD-MULTI-${Date.now()}-${recordRandomToken().slice(0,8)}`,fingerprint=await recordSha256(JSON.stringify(groupRows.map(x=>({classId:x.group.a.classId,subjectId:x.group.a.subjectId,rows:x.rows})))),publicKey=mode==="grades"?await publishOfficialSnapshot(ctx,groupRows,recordId,fingerprint):"",host=$("recordPdfHost"),title=recordAutoTitle("admin");
  let pageCount=0,totalPages=groupRows.reduce((sum,x)=>sum+Math.max(1,Math.ceil(x.rows.length/25)),0);
- let html=unifiedCoverHTML(ctx,title,"portrait",true);
- for(const item of groupRows){const gp=item.group,gctx={...ctx,c:gp.c,a:gp.a,gender:gp.gender,mode,outdated:false};const pages=Math.max(1,Math.ceil(item.rows.length/25));for(let p=0;p<pages;p++){html+=officialPageHTML(item.rows.slice(p*25,(p+1)*25),pageCount++,totalPages,gctx,p*25,recordId,publicKey)}}
- host.innerHTML=html;renderRecordQR(host);await waitRecordAssets(host);fitRecordPages(host);
+ let html=unifiedCoverHTML(ctx,title,"portrait",false);
+ for(const item of groupRows){const gp=item.group,gctx={...ctx,c:gp.c,a:gp.a,room:gp.room,gender:gp.gender,mode,outdated:false,resultPeriod:recordResultPeriod(item.rows)};const pages=Math.max(1,Math.ceil(item.rows.length/25));for(let p=0;p<pages;p++){html+=officialPageHTML(item.rows.slice(p*25,(p+1)*25),pageCount++,totalPages,gctx,p*25,recordId,publicKey)}}
+ host.innerHTML=html;renderRecordQR(host);await waitRecordAssets(host);
  const JsPDFCtor=window.jspdf?.jsPDF||window.jsPDF,pdf=new JsPDFCtor({orientation:"portrait",unit:"mm",format:"a4",compress:true}),pages=[...host.querySelectorAll(".record-cover-page,.record-print-page")],previewImages=[];
- for(let i=0;i<pages.length;i++){if(i)pdf.addPage("a4","portrait");const canvas=await html2canvas(pages[i],{scale:isMobileRecordPDF()?2:2.5,backgroundColor:"#fff",useCORS:true,allowTaint:false,logging:false,width:pages[i].scrollWidth,height:pages[i].scrollHeight,windowWidth:pages[i].scrollWidth,windowHeight:pages[i].scrollHeight});const previewSrc=canvas.toDataURL("image/jpeg",.97);previewImages.push(previewSrc);pdf.addImage(previewSrc,"JPEG",0,0,210,297,undefined,"FAST");if(pages[i].classList.contains("record-print-page"))addSharpQRToPDF(pdf,pages[i]);canvas.width=1;canvas.height=1}
+ for(let i=0;i<pages.length;i++){if(i)pdf.addPage("a4","portrait");const canvas=await html2canvas(pages[i],{scale:isMobileRecordPDF()?1.45:1.8,backgroundColor:"#fff",useCORS:true,allowTaint:false,logging:false,width:pages[i].scrollWidth,height:pages[i].scrollHeight,windowWidth:pages[i].scrollWidth,windowHeight:pages[i].scrollHeight});const previewSrc=canvas.toDataURL("image/jpeg",.96);previewImages.push(previewSrc);pdf.addImage(previewSrc,"JPEG",0,0,210,297,undefined,"FAST");if(pages[i].classList.contains("record-print-page"))addSharpQRToPDF(pdf,pages[i]);canvas.width=1;canvas.height=1}
  showRecordPreview(pdf,`${recordFileName(title)} | ${recordFileName(ctx.classesText)} | ${recordFileName(ctx.teacherName)}.pdf`,"portrait",previewImages);host.innerHTML=""
 }
 async function generateDraftRecord(){
@@ -4144,29 +2851,28 @@ async function generateDraftRecord(){
  for(const g of ctx.groups){
   const pages=Math.max(1,Math.ceil(g.list.length/perPage));
   for(let p=0;p<pages;p++){
-   const students=g.list.slice(p*perPage,(p+1)*perPage),local={...ctx,c:g.c,a:g.a,gender:g.gender};
+   const students=g.list.slice(p*perPage,(p+1)*perPage),local={...ctx,c:g.c,a:g.a,room:g.room,gender:g.gender};
    html+=draftPageHTML(students,p,pages,local,p*perPage,headers,title,false)
   }
  }
- host.innerHTML=html;await waitRecordAssets(host);fitRecordPages(host);
+ host.innerHTML=html;await waitRecordAssets(host);
  const JsPDFCtor=window.jspdf?.jsPDF||window.jsPDF,pdf=new JsPDFCtor({orientation:"landscape",unit:"mm",format:"a4",compress:true}),pages=[...host.querySelectorAll(".record-cover-page,.draft-print-page")],previewImages=[];
- for(let i=0;i<pages.length;i++){if(i)pdf.addPage("a4","landscape");const canvas=await html2canvas(pages[i],{scale:isMobileRecordPDF()?2:2.5,backgroundColor:"#fff",useCORS:true,allowTaint:false,logging:false,width:pages[i].scrollWidth,height:pages[i].scrollHeight,windowWidth:pages[i].scrollWidth,windowHeight:pages[i].scrollHeight});const previewSrc=canvas.toDataURL("image/jpeg",.97);previewImages.push(previewSrc);pdf.addImage(previewSrc,"JPEG",0,0,297,210,undefined,"FAST");canvas.width=1;canvas.height=1}
+ for(let i=0;i<pages.length;i++){if(i)pdf.addPage("a4","landscape");const canvas=await html2canvas(pages[i],{scale:isMobileRecordPDF()?1.4:1.75,backgroundColor:"#fff",useCORS:true,allowTaint:false,logging:false,width:pages[i].scrollWidth,height:pages[i].scrollHeight,windowWidth:pages[i].scrollWidth,windowHeight:pages[i].scrollHeight});const previewSrc=canvas.toDataURL("image/jpeg",.96);previewImages.push(previewSrc);pdf.addImage(previewSrc,"JPEG",0,0,297,210,undefined,"FAST");canvas.width=1;canvas.height=1}
  showRecordPreview(pdf,`مسودة الأستاذ | ${recordFileName(ctx.classesText)} | ${recordFileName(ctx.teacherName)}.pdf`,"landscape",previewImages);host.innerHTML=""
 }
 async function generateOralRecord(){
  const ctx=recordCommonInput(),period=$("hubOralPeriod").value||"midyear",headers=customHubHeaders("[data-hub-oral-head]",6),title=recordAutoTitle("oral"),host=$("oralPdfHost"),perPage=25;
- ctx.periodLabel=PERIODS[period]?.label||period;
  let html=unifiedCoverHTML(ctx,title,"portrait");
  for(const g of ctx.groups){
   const pages=Math.max(1,Math.ceil(g.list.length/perPage));
   for(let p=0;p<pages;p++){
-   const students=g.list.slice(p*perPage,(p+1)*perPage),local={...ctx,c:g.c,a:g.a,gender:g.gender,periodLabel:PERIODS[period]?.label||period};
+   const students=g.list.slice(p*perPage,(p+1)*perPage),local={...ctx,c:g.c,a:g.a,room:g.room,gender:g.gender,periodLabel:PERIODS[period]?.label||period};
    html+=draftPageHTML(students,p,pages,local,p*perPage,headers,title,true)
   }
  }
- host.innerHTML=html;await waitRecordAssets(host);fitRecordPages(host);
+ host.innerHTML=html;await waitRecordAssets(host);
  const JsPDFCtor=window.jspdf?.jsPDF||window.jsPDF,pdf=new JsPDFCtor({orientation:"portrait",unit:"mm",format:"a4",compress:true}),pages=[...host.querySelectorAll(".record-cover-page,.oral-print-page")],previewImages=[];
- for(let i=0;i<pages.length;i++){if(i)pdf.addPage("a4","portrait");const canvas=await html2canvas(pages[i],{scale:isMobileRecordPDF()?2:2.5,backgroundColor:"#fff",useCORS:true,allowTaint:false,logging:false,width:pages[i].scrollWidth,height:pages[i].scrollHeight,windowWidth:pages[i].scrollWidth,windowHeight:pages[i].scrollHeight});const previewSrc=canvas.toDataURL("image/jpeg",.97);previewImages.push(previewSrc);pdf.addImage(previewSrc,"JPEG",0,0,210,297,undefined,"FAST");canvas.width=1;canvas.height=1}
+ for(let i=0;i<pages.length;i++){if(i)pdf.addPage("a4","portrait");const canvas=await html2canvas(pages[i],{scale:isMobileRecordPDF()?1.4:1.75,backgroundColor:"#fff",useCORS:true,allowTaint:false,logging:false,width:pages[i].scrollWidth,height:pages[i].scrollHeight,windowWidth:pages[i].scrollWidth,windowHeight:pages[i].scrollHeight});const previewSrc=canvas.toDataURL("image/jpeg",.96);previewImages.push(previewSrc);pdf.addImage(previewSrc,"JPEG",0,0,210,297,undefined,"FAST");canvas.width=1;canvas.height=1}
  showRecordPreview(pdf,`سجل الشفهي | ${recordFileName(ctx.classesText)} | ${recordFileName(ctx.teacherName)}.pdf`,"portrait",previewImages);host.innerHTML=""
 }
 async function previewHubRecord(){
@@ -4179,7 +2885,7 @@ async function previewHubRecord(){
 }
 function snapshotGroups(snap){
  if(Array.isArray(snap?.groups)&&snap.groups.length)return snap.groups;
- if(snap?.classData&&snap?.subject&&Array.isArray(snap?.rows))return[{classData:snap.classData,gender:snap.classData.gender||"male",subject:snap.subject,rows:snap.rows}];
+ if(snap?.classData&&snap?.subject&&Array.isArray(snap?.rows))return[{classData:snap.classData,room:snap.room||"",gender:snap.classData.gender||"male",subject:snap.subject,rows:snap.rows}];
  return[]
 }
 async function initPublicTeacherRecord(publicKey){
@@ -4189,18 +2895,18 @@ async function initPublicTeacherRecord(publicKey){
   const snap=await dbGet(`publicRecords/${encodeURIComponent(publicKey)}`);if(!snap)throw new Error("السجل غير موجود");
   let outdated=snap.isLatest===false;
   if(snap.groupKey){const latest=await dbGet(`publicRecordLatest/${encodeURIComponent(snap.groupKey)}`).catch(()=>null);if(latest?.publicKey&&String(latest.publicKey)!==String(publicKey))outdated=true}
-  const groups=snapshotGroups(snap).map(g=>({...g,classData:bookClass(g.classData)}));if(!groups.length)throw new Error("السجل لا يحتوي بيانات");
-  const cover=snap.cover||{},ctx={teacherName:snap.teacher||"—",managerName:snap.manager||"—",managerTitle:snap.managerTitle||"مدير",year:snap.schoolYear||"2026-2027",subjectsText:cover.subjectsText||uniqText(groups.map(g=>g.subject?.name)).join("، "),classesText:uniqText(groups.map(g=>g.classData?.name)).join("، ")||recordClassName(cover.classesText),gender:cover.gender||((()=>{const gs=uniqText(groups.map(g=>recordNormalizeGender(g.gender||g.classData?.gender)));return gs.length===1?gs[0]:"mixed"})()),schoolAdminsText:cover.schoolAdminsText||uniqText(groups.map(g=>recordSchoolAdmin(g.classData||{}))).join(" — "),mode:snap.mode||"grades",outdated};
-  let totalPages=groups.reduce((n,g)=>n+Math.max(1,Math.ceil((g.rows||[]).length/25)),0),pageNo=0,html=unifiedCoverHTML(ctx,recordAutoTitle("admin"),"portrait",true);
-  for(const g of groups){const rows=(g.rows||[]).map(x=>({student:x.student||{},row:{...(x.row||{}),subjectId:g.subject?.id,subjectName:g.subject?.name,passGrade:Number(x?.row?.passGrade??g.subject?.passGrade??50),maxGrade:Number(g.subject?.maxGrade??100)}})),gc={...ctx,c:g.classData||{},a:{subjectId:g.subject?.id||"",subjectName:g.subject?.name||"",passGrade:Number(g.subject?.passGrade??50),maxGrade:Number(g.subject?.maxGrade??100)},gender:recordNormalizeGender(g.gender||g.classData?.gender),mode:snap.mode||"grades",outdated};const pages=Math.max(1,Math.ceil(rows.length/25));for(let p=0;p<pages;p++)html+=officialPageHTML(rows.slice(p*25,(p+1)*25),pageNo++,totalPages,gc,p*25,snap.recordId||"—",publicKey)}
-  const host=$("recordPdfHost");host.innerHTML=html;renderRecordQR(host);await waitRecordAssets(host);fitRecordPages(host);
+  const groups=snapshotGroups(snap);if(!groups.length)throw new Error("السجل لا يحتوي بيانات");
+  const cover=snap.cover||{},ctx={teacherName:snap.teacher||"—",managerName:snap.manager||"—",managerTitle:snap.managerTitle||"مدير",year:snap.schoolYear||"2026-2027",subjectsText:cover.subjectsText||uniqText(groups.map(g=>g.subject?.name)).join("، "),classesText:cover.classesText||uniqText(groups.map(g=>g.classData?.name)).join("، "),roomsText:cover.roomsText||roomSummary(groups.map(g=>({room:g.room,gender:recordNormalizeGender(g.gender||g.classData?.gender)}))),gender:cover.gender||((()=>{const gs=uniqText(groups.map(g=>recordNormalizeGender(g.gender||g.classData?.gender)));return gs.length===1?gs[0]:"mixed"})()),schoolAdminsText:cover.schoolAdminsText||uniqText(groups.map(g=>recordSchoolAdmin(g.classData||{}))).join(" — "),mode:snap.mode||"grades",outdated};
+  let totalPages=groups.reduce((n,g)=>n+Math.max(1,Math.ceil((g.rows||[]).length/25)),0),pageNo=0,html=unifiedCoverHTML(ctx,recordAutoTitle("admin"),"portrait",false);
+  for(const g of groups){const rows=(g.rows||[]).map(x=>({student:x.student||{},row:{...(x.row||{}),subjectId:g.subject?.id,subjectName:g.subject?.name,passGrade:Number(x?.row?.passGrade??g.subject?.passGrade??50),maxGrade:Number(g.subject?.maxGrade??100)}})),gc={...ctx,c:g.classData||{},a:{subjectId:g.subject?.id||"",subjectName:g.subject?.name||"",passGrade:Number(g.subject?.passGrade??50),maxGrade:Number(g.subject?.maxGrade??100)},room:g.room||"",gender:recordNormalizeGender(g.gender||g.classData?.gender),mode:snap.mode||"grades",outdated,resultPeriod:recordResultPeriod(rows)};const pages=Math.max(1,Math.ceil(rows.length/25));for(let p=0;p<pages;p++)html+=officialPageHTML(rows.slice(p*25,(p+1)*25),pageNo++,totalPages,gc,p*25,snap.recordId||"—",publicKey)}
+  const host=$("recordPdfHost");host.innerHTML=html;renderRecordQR(host);await waitRecordAssets(host);
   const JsPDFCtor=window.jspdf?.jsPDF||window.jsPDF,pdf=new JsPDFCtor({orientation:"portrait",unit:"mm",format:"a4",compress:true}),pages=[...host.querySelectorAll(".record-cover-page,.record-print-page")],previewImages=[];
-  for(let i=0;i<pages.length;i++){if(i)pdf.addPage("a4","portrait");const canvas=await html2canvas(pages[i],{scale:isMobileRecordPDF()?2:2.5,backgroundColor:"#fff",useCORS:true,allowTaint:false,logging:false,width:pages[i].scrollWidth,height:pages[i].scrollHeight,windowWidth:pages[i].scrollWidth,windowHeight:pages[i].scrollHeight});const previewSrc=canvas.toDataURL("image/jpeg",.97);previewImages.push(previewSrc);pdf.addImage(previewSrc,"JPEG",0,0,210,297,undefined,"FAST");if(pages[i].classList.contains("record-print-page"))addSharpQRToPDF(pdf,pages[i]);canvas.width=1;canvas.height=1}
+  for(let i=0;i<pages.length;i++){if(i)pdf.addPage("a4","portrait");const canvas=await html2canvas(pages[i],{scale:isMobileRecordPDF()?1.45:1.8,backgroundColor:"#fff",useCORS:true,allowTaint:false,logging:false,width:pages[i].scrollWidth,height:pages[i].scrollHeight,windowWidth:pages[i].scrollWidth,windowHeight:pages[i].scrollHeight});const previewSrc=canvas.toDataURL("image/jpeg",.96);previewImages.push(previewSrc);pdf.addImage(previewSrc,"JPEG",0,0,210,297,undefined,"FAST");if(pages[i].classList.contains("record-print-page"))addSharpQRToPDF(pdf,pages[i]);canvas.width=1;canvas.height=1}
   showRecordPreview(pdf,`سجل الإدارة | ${recordFileName(ctx.classesText)} | ${recordFileName(ctx.teacherName)}.pdf`,"portrait",previewImages);$("loaderScreen").classList.add("record-ready");host.innerHTML=""
  }catch(e){console.error("PUBLIC_RECORD_ERROR",e);$("loaderScreen").querySelector("p").textContent=e.message||"تعذر فتح السجل"}
 }
 $("openRecordsHubBtn").onclick=openRecordsHub;
-$("openExamsPageBtn").onclick=()=>{location.href="examples.html"};$("closeRecordsHubBtn").onclick=closeRecordsHub;$("closeRecordsHubBtn2").onclick=closeRecordsHub;$("recordsHomeBtn").onclick=closeRecordsHub;$("recordsHomeBtn2").onclick=closeRecordsHub;$("recordsBackTypesBtn").onclick=backRecordTypes;$("recordsHubModal").addEventListener("click",e=>{if(e.target===$("recordsHubModal"))closeRecordsHub()});document.querySelectorAll("button[data-record-kind]").forEach(b=>b.addEventListener("click",()=>showRecordType(b.dataset.recordKind)));$("hubPreviewBtn").onclick=previewHubRecord;
+$("openExamsPageBtn").onclick=()=>{location.href="examples.html"};$("closeRecordsHubBtn").onclick=closeRecordsHub;$("closeRecordsHubBtn2").onclick=closeRecordsHub;$("recordsHomeBtn").onclick=closeRecordsHub;$("recordsHomeBtn2").onclick=closeRecordsHub;$("recordsBackTypesBtn").onclick=backRecordTypes;$("recordsHubModal").addEventListener("click",e=>{if(e.target===$("recordsHubModal"))closeRecordsHub()});document.querySelectorAll("[data-record-kind]").forEach(b=>b.addEventListener("click",()=>showRecordType(b.dataset.recordKind)));$("hubPreviewBtn").onclick=previewHubRecord;
 
 
 const OBJECTION_PERIOD_LABELS={term1:"الفصل الأول",midyear:"نصف السنة",term2:"الفصل الثاني",annual:"السعي السنوي",finalExam:"نهاية السنة / الامتحان النهائي",secondRound:"الدور الثاني"};
