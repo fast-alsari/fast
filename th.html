@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#075fcf"><title>منصة الأستاذ | مدرسة التحدي الأهلية المختلطة</title>
@@ -732,6 +731,15 @@ body.tg-open{overflow:hidden}
 #recordsConfigView .record-common-grid{grid-template-columns:1fr 2fr}
 #recordsConfigView .record-mode-option input:checked+label{border-color:var(--ink);background:var(--pale);color:var(--ink)}
 @media(max-width:360px){#recordsHubModal .records-type,#bookIntro{grid-template-columns:64px 1fr;gap:9px;padding-inline:8px}.book-arrow{display:none}[data-record-kind=draft] .book-mini{width:62px}}
+#draftRecordOptions .record-mode-box{grid-template-columns:repeat(3,minmax(0,1fr))}
+#draftRecordOptions .record-mode-option label{padding:5px 4px;text-align:center;cursor:pointer;height:auto;min-height:50px}
+#draftRecordOptions .record-mode-option input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+#draftRecordOptions #draftPeriodField,#draftRecordOptions #draftManualField{margin-top:10px}
+@media(max-width:480px){
+ #draftRecordOptions .record-mode-box{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #draftRecordOptions .record-mode-option:last-child{grid-column:1/-1}
+ #draftRecordOptions .record-mode-option:last-child label{min-height:38px}
+}
 /* أغلفة A4 */
 .record-cover-page,.record-print-page,.draft-print-page,.oral-print-page{box-sizing:border-box;direction:rtl;-webkit-print-color-adjust:exact;print-color-adjust:exact;border:none;box-shadow:none;line-height:1.35;text-align:right}
 .book-oral,.oral-print-page{--rule:#095e59;--wash:#e7f4ef}
@@ -943,7 +951,7 @@ body.tg-open{overflow:hidden}
      <span class="book-mini" aria-hidden="true"><i></i></span><span><b>سجل الشفهي</b>اختيار الفترة وكتابة ٦ عناوين<small>عمودي · ٢٥ اسمًا في الصفحة</small></span><span class="book-arrow">‹</span>
     </button>
     <button type="button" class="records-type draft" data-record-kind="draft">
-     <span class="book-mini" aria-hidden="true"><i></i></span><span><b>مسودة الأستاذ</b>٨ أعمدة بعناوين من اختيارك<small>أفقي · ٢٠ اسمًا في الصفحة</small></span><span class="book-arrow">‹</span>
+     <span class="book-mini" aria-hidden="true"><i></i></span><span><b>مسودة الأستاذ</b>٨ أعمدة بتقسيم المادة أو للتعبئة اليدوية<small>أفقي · ٢٠ اسمًا في الصفحة</small></span><span class="book-arrow">‹</span>
     </button>
    </div>
    <button id="recordsHomeBtn" class="records-home-btn" type="button" style="margin-top:12px">رجوع إلى الصفحة الرئيسية</button>
@@ -979,7 +987,19 @@ body.tg-open{overflow:hidden}
    </div>
 
    <div id="draftRecordOptions" class="records-config hidden">
-    <div class="record-field"><label>عناوين مسودة الأستاذ</label><div class="custom-heads-grid">
+    <div class="record-field">
+     <label id="draftContentLabel">محتوى المسودة</label>
+     <div class="record-mode-box" role="radiogroup" aria-labelledby="draftContentLabel">
+      <div class="record-mode-option"><input id="draftWithScores" name="draftContent" type="radio" value="scores" aria-controls="draftPeriodField"><label for="draftWithScores">إضافة الدرجات والعناوين</label></div>
+      <div class="record-mode-option"><input id="draftWithoutScores" name="draftContent" type="radio" value="blank" checked><label for="draftWithoutScores">بدون درجات وعناوين</label></div>
+      <div class="record-mode-option"><input id="draftCustom" name="draftContent" type="radio" value="manual" aria-controls="draftManualField"><label for="draftCustom">عناوين يدوية فقط</label></div>
+     </div>
+    </div>
+    <div class="record-field hidden" id="draftPeriodField">
+     <label for="draftPeriod">فترة الدرجات</label>
+     <select id="draftPeriod"></select>
+    </div>
+    <div class="record-field hidden" id="draftManualField"><label>عناوين مسودة الأستاذ</label><div class="custom-heads-grid">
      <input data-hub-draft-head="0" placeholder="العنوان 1"><input data-hub-draft-head="1" placeholder="العنوان 2">
      <input data-hub-draft-head="2" placeholder="العنوان 3"><input data-hub-draft-head="3" placeholder="العنوان 4">
      <input data-hub-draft-head="4" placeholder="العنوان 5"><input data-hub-draft-head="5" placeholder="العنوان 6">
@@ -1063,7 +1083,7 @@ body.tg-open{overflow:hidden}
      <button type="button" data-tg="example">مثال امتحان وحضور وإنشاء</button>
      <button type="button" data-tg="blank">تقسيم جديد</button>
     </div>
-    <div class="tg-caption">سمِّ كل مجموعة وأضف مفرداتها ودرجاتها الكاملة. يمكنك تعديل اسم أي مفردة. اختر طريقة حساب الفصل أسفل المجموعات.</div>
+    <div class="tg-caption">سمِّ كل مجموعة وأضف مفرداتها ودرجاتها الكاملة. يمكنك تعديل اسم أي مفردة. اختر طريقة حساب الفصل أسفل المجموعات.</div>
     <button type="button" id="tgToMath">إعداد المعادلة بين المجموعات ↓</button>
     <div id="tgGroups"></div>
     <button class="tg-add-group" type="button" data-tg="add-group">＋ إضافة مجموعة</button>
@@ -3887,6 +3907,7 @@ function renderRecordClassChoices(){
 }
 function chooseRecordAssignment(i){i=Number(i);if(!assignments[i]||norm(assignments[i].subjectName)!==ACTIVE_SUBJECT_KEY)return;if(RECORD_ASSIGNMENT_INDEXES.has(i))RECORD_ASSIGNMENT_INDEXES.delete(i);else RECORD_ASSIGNMENT_INDEXES.add(i);renderRecordClassChoices()}
 function showRecordType(kind){
+ if(kind==='draft')draftOpenOptions();
  const info={admin:'غلاف رسمي وجدول للدرجات أو للتعبئة اليدوية',oral:'غلاف بفترة الامتحان وستة أعمدة للشفهي',draft:'غلاف أفقي وثمانية أعمدة لمتابعة الدرجات'};
  $('recordsConfigView').dataset.recordKind=kind;
  $('bookDesc').textContent=info[kind];
@@ -4312,9 +4333,120 @@ async function publishOfficialSnapshot(ctx,groupRows,recordId,fingerprint){
  await dbPatch("",updates);return publicKey
 }
 function customHubHeaders(selector,count){const els=[...document.querySelectorAll(selector)];return Array.from({length:count},(_,i)=>String(els[i]?.value||"").trim())}
+// Teacher's draft book only. Each class supplies its own subject schema and raw input columns.
+function draftContentMode(){
+ return document.querySelector('#draftRecordOptions input[name="draftContent"]:checked')?.value||'blank'
+}
+function draftUpdateOptions(){
+ const mode=draftContentMode();
+ $('draftPeriodField').classList.toggle('hidden',mode!=='scores');
+ $('draftManualField').classList.toggle('hidden',mode!=='manual')
+}
+function draftOpenOptions(){
+ $('draftPeriod').innerHTML=Object.entries(PERIODS).map(([k,p])=>'<option value="'+esc(k)+'">'+esc(p.label)+'</option>').join('');
+ $('draftPeriod').value=PERIODS[selectedPeriod]?selectedPeriod:'term1';
+ draftUpdateOptions()
+}
+$('draftRecordOptions').addEventListener('change',draftUpdateOptions);
+
+function draftInputColumns(a,period,schema){
+ const direct=[{key:'direct',direct:true,heading:PERIODS[period].label,max:a.maxGrade}];
+ if(!schema||schema.gradingMode==='direct')return direct;
+ const plan=schema.builder;
+ if(tgTerm(period)&&plan?.kind===TG_KIND){
+  // Group names disambiguate repeated fields (e.g. the same exam in two months).
+  return tgColumns(plan).map(c=>({
+   key:c.key,max:c.max,heading:c.groupTitle&&c.groupTitle!==c.label?c.groupTitle+' • '+c.label:c.label
+  }))
+ }
+ const parts=COMPONENTS.filter(c=>Number(schema.components?.[c.key])>0)
+  .map(c=>({key:c.key,label:c.label,heading:c.label,max:Number(schema.components[c.key])}));
+ if(!parts.length)return direct;
+ // Same validity check and order as the editor for older, ungrouped divisions.
+ try{
+  if(schema.expression){
+   const upper=plan?builderUpperBound(parts,plan,schema.expression):validateGradeExpression(schema.expression,parts);
+   if(!(upper>0))return direct
+  }else if(Math.abs(parts.reduce((sum,c)=>sum+c.max,0)-Number(a.maxGrade))>=.001)return direct
+ }catch{return direct}
+ return parts
+}
+function draftScoreSnapshot(period){
+ // A draft can include the teacher's current edits without saving or locking them.
+ if(!gradesDirty||!selectedClassId||period!==selectedPeriod||editLocked(period))return null;
+ if(document.querySelector('#tableArea .score-input.invalid'))throw Error('صحّح الدرجة غير الصالحة قبل سحب المسودة.');
+ return {classId:selectedClassId,subjectId:selectedSubjectId,records:deepCopy(grades),schema:deepCopy(formulas[period]||null)}
+}
+async function draftGroupSheet(group,period,snapshot){
+ const {a,list}=group, path=[TEACHER_CODE,a.classId,a.subjectId].map(encodeURIComponent).join('/');
+ const current=snapshot&&snapshot.classId===a.classId&&snapshot.subjectId===a.subjectId?snapshot:null;
+ let schema,columns,records,stored,live;
+ try{
+  const submission=await dbGet('teacherGradeSubmissions/'+path+'/'+period)||{};
+  const submitted=submission.everSubmitted||submission.submittedAt||submission.firstSubmittedAt||Number(submission.revision)>0;
+  const editable=!submission.pendingApproval&&!submission.locked&&(!submitted||submission.locked===false);
+  live=editable&&current;
+  schema=live?live.schema:(await recordReadSchemas(a))[period];
+  columns=draftInputColumns(a,period,schema);
+  // A submitted period keeps its official component values, never outdated column drafts.
+  [records,stored]=await Promise.all([
+   live?null:tahadiLimitedReads(list,8,st=>dbGet('grades/'+encodeURIComponent(st.code))),
+   editable&&!live?dbGet('teacherGradeDrafts/'+path+'/'+period):null
+  ])
+ }catch(e){
+  console.error('DRAFT_BOOK_READ_FAILED',e);
+  throw Error('تعذر تحميل تقسيم ودرجات '+(group.c.name||a.classId)+' لمادة '+a.subjectName+'. تحقّق من الاتصال وأعد المحاولة.')
+ }
+ const marks=new Map();
+ list.forEach((st,i)=>{
+  const rec=live?(live.records[st.code]||{}):recordFindSubject(records[i],a);
+  marks.set(st.code,columns.map(col=>{
+   const draft=col.direct?stored?.direct:stored?.components?.[col.key];
+   // A saved column replaces the whole column. An absent student means an empty cell.
+   const value=recordDraftColumnSaved(draft)?draft.scores?.[st.code]:
+    col.direct?rec[period]:rec.components?.[period]?.[col.key];
+   const mark=recordRawValue(value);
+   if(live&&mark!==''&&((typeof mark==='number'&&mark>col.max)||
+    (schema?.builder?.kind===TG_KIND&&tgNumber(mark)===null)))throw Error('راجع درجة '+st.name+' في '+col.heading+' قبل سحب المسودة.');
+   return mark
+  }))
+ });
+ return {headers:columns.map(c=>c.heading),marks}
+}
+async function draftBookSheets(groups,mode,period){
+ if(mode!=='scores'){
+  const headers=mode==='manual'?customHubHeaders('[data-hub-draft-head]',8):Array(8).fill('');
+  return groups.map(()=>({headers,marks:null}))
+ }
+ if(!Object.prototype.hasOwnProperty.call(PERIODS,period))throw Error('اختر فترة الدرجات.');
+ const touchesCurrent=groups.some(g=>g.a.classId===selectedClassId&&g.a.subjectId===selectedSubjectId);
+ const snapshot=touchesCurrent?draftScoreSnapshot(period):null;
+ let locks;
+ try{locks=await dbGet('settings/gradeLocks')||{}}
+ catch{throw Error('تعذر التحقق من إتاحة الدرجات. تحقّق من الاتصال وأعد المحاولة.')}
+ const blocked=groups.find(g=>periodLockInfo(period,g.a,g.a.classId,locks).locked);
+ if(blocked)throw Error('منعت الإدارة عرض درجات '+PERIODS[period].label+' لصف '+(blocked.c.name||blocked.a.classId)+'. يمكنك سحب المسودة بدون درجات وعناوين.');
+ return tahadiLimitedReads(groups,2,g=>draftGroupSheet(g,period,snapshot))
+}
+function draftBookPages(group,sheet,ctx,title){
+ const rowLimit=20,colLimit=8,rowPages=Math.ceil(group.list.length/rowLimit);
+ const bands=Math.max(1,Math.ceil(sheet.headers.length/colLimit)),pageCount=rowPages*bands;
+ let html='';
+ for(let band=0;band<bands;band++){
+  const offset=band*colLimit;
+  const headers=Array.from({length:colLimit},(_,i)=>sheet.headers[offset+i]||'');
+  const local={...ctx,c:group.c,a:group.a,gender:group.gender,draftMarks:sheet.marks,draftOffset:offset};
+  const pageTitle=bands>1?title+' • الجزء '+(band+1)+' من '+bands:title;
+  for(let p=0;p<rowPages;p++){
+   const start=p*rowLimit;
+   html+=draftPageHTML(group.list.slice(start,start+rowLimit),band*rowPages+p,pageCount,local,start,headers,pageTitle,false)
+  }
+ }
+ return html
+}
 function draftPageHTML(rows,pageIndex,totalPages,ctx,startIndex,headers,title,portrait=false){
  const blankCount=Math.max(0,(portrait?25:20)-rows.length),
- body=rows.map((st,i)=>`<tr><td>${startIndex+i+1}</td><td class="d-name">${esc(st.name||"—")}</td>${headers.map(()=>"<td></td>").join("")}</tr>`).join(""),
+ body=rows.map((st,i)=>`<tr><td>${startIndex+i+1}</td><td class="d-name">${esc(st.name||"—")}</td>${headers.map((_,j)=>"<td>"+esc(!portrait&&ctx.draftMarks?(ctx.draftMarks.get(st.code)?.[ctx.draftOffset+j]??""):"")+"</td>").join("")}</tr>`).join(""),
  blanks=Array.from({length:blankCount},()=>`<tr><td></td><td class="d-name"></td>${headers.map(()=>"<td></td>").join("")}</tr>`).join("");
  return`<section class="${portrait?"oral-print-page":"draft-print-page"} ${recordThemeClass(ctx.gender)}"><div class="draft-frame"><div></div></div>${pageIndex>0?`<div class="draft-cont">تكملة ${esc(ctx.c.name||"الصف")}</div>`:""}<div class="draft-inner"><div class="draft-title">${esc(title)}</div><div class="draft-meta"><span>الصف: ${esc(ctx.c.name||"—")}</span><span>المادة: ${esc(ctx.a.subjectName)}</span><span>الجنس: ${esc(recordGenderLabel(ctx.gender))}</span>${portrait?`<span>الفترة: ${esc(ctx.periodLabel||"—")}</span>`:""}</div><table class="draft-table"><thead><tr><th class="d-seq">ت</th><th class="d-name">${esc(personHead(ctx.c,ctx.gender))}</th>${headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}${blanks}</tbody></table><div class="draft-note">${pageIndex+1===totalPages?"نهاية هذا الصف":"يتبع هذا الصف"}</div><div class="draft-page-no">صفحة ${pageIndex+1} من ${totalPages}</div></div></section>`
 }
@@ -4339,15 +4471,12 @@ async function generateAdminRecord(){
  showRecordPreview(pdf,`${recordFileName(title)} | ${recordFileName(ctx.classesText)} | ${recordFileName(ctx.teacherName)}.pdf`,"portrait",previewImages);host.innerHTML=""
 }
 async function generateDraftRecord(){
- const ctx=recordCommonInput(),headers=customHubHeaders("[data-hub-draft-head]",8),title=recordAutoTitle("draft"),host=$("draftPdfHost"),perPage=20;
- let html=unifiedCoverHTML(ctx,title,"landscape");
- for(const g of ctx.groups){
-  const pages=Math.max(1,Math.ceil(g.list.length/perPage));
-  for(let p=0;p<pages;p++){
-   const students=g.list.slice(p*perPage,(p+1)*perPage),local={...ctx,c:g.c,a:g.a,gender:g.gender};
-   html+=draftPageHTML(students,p,pages,local,p*perPage,headers,title,false)
-  }
- }
+ const ctx=recordCommonInput(),mode=draftContentMode(),period=$("draftPeriod").value;
+ const title=recordAutoTitle("draft"),host=$("draftPdfHost");
+ const sheets=await draftBookSheets(ctx.groups,mode,period);
+ const caption=mode==="scores"?title+" — "+PERIODS[period].label:title;
+ let html=unifiedCoverHTML(ctx,caption,"landscape");
+ ctx.groups.forEach((group,i)=>{html+=draftBookPages(group,sheets[i],ctx,caption)});
  host.innerHTML=html;await waitRecordAssets(host);fitRecordPages(host);
  const JsPDFCtor=window.jspdf?.jsPDF||window.jsPDF,pdf=new JsPDFCtor({orientation:"landscape",unit:"mm",format:"a4",compress:true}),pages=[...host.querySelectorAll(".record-cover-page,.draft-print-page")],previewImages=[];
  for(let i=0;i<pages.length;i++){if(i)pdf.addPage("a4","landscape");const canvas=await html2canvas(pages[i],{scale:isMobileRecordPDF()?2:2.5,backgroundColor:"#fff",useCORS:true,allowTaint:false,logging:false,width:pages[i].scrollWidth,height:pages[i].scrollHeight,windowWidth:pages[i].scrollWidth,windowHeight:pages[i].scrollHeight});const previewSrc=canvas.toDataURL("image/jpeg",.97);previewImages.push(previewSrc);pdf.addImage(previewSrc,"JPEG",0,0,297,210,undefined,"FAST");canvas.width=1;canvas.height=1}
