@@ -152,82 +152,54 @@
 .guardian-phone{direction:ltr;unicode-bidi:plaintext;white-space:nowrap}
 
 .grade-breakdown-section{
- margin-bottom:12px;
- padding:13px;
- border:1px solid #dbe7f3;
- border-radius:18px;
- background:linear-gradient(145deg,#fff,#f7fbff);
- box-shadow:0 7px 22px rgba(20,40,70,.045);
+ --division-accent:#075fcf;--division-tint:#edf5ff;--division-border:#d6e5f7;
+ margin-bottom:12px;padding:13px;border:1px solid #dbe7f3;border-radius:18px;
+ background:linear-gradient(145deg,#fff,#f7fbff);box-shadow:0 7px 22px rgba(20,40,70,.045);
+ color:#172a44;line-height:1.65;overflow-wrap:anywhere;
 }
-.grade-breakdown-head{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:8px;
- margin-bottom:10px;
+.grade-girls .grade-breakdown-section{--division-accent:#a1286a;--division-tint:#fff2f8;--division-border:#f1d7e6}
+.grade-breakdown-head,.grade-period-head,.division-item,.division-total,.division-group-title{
+ display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;
 }
-.grade-breakdown-head h3{font-size:13px;font-weight:900}
-.grade-breakdown-head span{color:#667085;font-size:7.5px;font-weight:800}
-.grade-breakdown-list{display:grid;gap:7px}
-.grade-breakdown-subject{
- overflow:hidden;
- border:1px solid #e0e7ef;
- border-radius:14px;
- background:#fff;
-}
+.grade-breakdown-head{margin-bottom:10px}
+.grade-breakdown-head h3{font-size:15px;font-weight:900}
+.grade-breakdown-head span{color:#586a80;font-size:11px;font-weight:700}
+.grade-breakdown-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.grade-breakdown-subject{border:1px solid #e0e7ef;border-radius:14px;background:#fff;overflow:hidden}
+.grade-breakdown-subject[open]{border-color:var(--division-border)}
 .grade-breakdown-subject summary{
- list-style:none;
- min-height:49px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:8px;
- padding:10px 11px;
- cursor:pointer;
+ list-style:none;min-height:48px;display:flex;align-items:center;gap:9px;
+ padding:10px 13px;cursor:pointer;outline-offset:-3px;
 }
 .grade-breakdown-subject summary::-webkit-details-marker{display:none}
-.grade-breakdown-subject summary strong{font-size:9.5px;font-weight:900}
-.grade-breakdown-subject summary span{color:#075fcf;font-size:7px;font-weight:900}
-.grade-breakdown-body{
- padding:0 10px 10px;
- border-top:1px solid #edf1f5;
+.grade-breakdown-subject summary strong{font-size:14px;font-weight:900;flex:1}
+.grade-breakdown-subject summary span{color:var(--division-accent);font-size:11.5px;font-weight:800;max-width:50%}
+.grade-breakdown-subject summary::after{
+ content:"";flex:0 0 7px;height:7px;border:solid var(--division-accent);border-width:0 2px 2px 0;
+ transform:translateY(-2px) rotate(45deg);margin-inline-start:3px;
 }
-.grade-period-box{
- margin-top:8px;
- padding:9px;
- border-radius:11px;
- background:#f8fafc;
- border:1px solid #edf1f5;
-}
-.grade-period-head{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:6px;
-}
-.grade-period-head strong{font-size:8px;font-weight:900}
-.grade-period-head span{font-size:7px;font-weight:900;color:#075fcf}
-.grade-component-row{
- display:flex;
- gap:5px;
- flex-wrap:wrap;
- margin-top:7px;
-}
-.grade-component-chip{
- min-height:26px;
- display:inline-flex;
- align-items:center;
- gap:4px;
- padding:0 8px;
- border-radius:999px;
- background:#fff;
- border:1px solid #dfe6ee;
- color:#475467;
- font-size:7px;
- font-weight:900;
-}
-.grade-component-chip b{color:#172033}
-.grade-no-components{margin-top:7px;color:#98a2b3;font-size:7px;font-weight:800}
+.grade-breakdown-subject[open] summary{background:var(--division-tint);color:var(--division-accent)}
+.grade-breakdown-subject[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.grade-breakdown-body{padding:0 12px 11px;font-size:13px;font-weight:700}
+.grade-period-box{padding-top:11px}
+.grade-period-box+.grade-period-box{margin-top:12px;border-top:1px solid #dfe6ee}
+.grade-period-head{margin-bottom:6px}
+.grade-period-head strong{font-size:13px;font-weight:900}
+.grade-period-head>span,.division-optional,.division-missing,.division-group-title>span{font-size:11.5px;color:#596c81}
+.division-group{padding:3px 0}
+.division-group+.division-group{border-top:1px dashed #e0e8f2}
+.division-group-title{border-inline-start:3px solid var(--division-accent);padding-inline-start:8px;margin:5px 0;color:var(--division-accent)}
+.division-item{min-height:32px;padding:4px 0;font-size:12.5px}
+.division-item>span:first-child{flex:1;min-width:5em}
+.division-item+.division-item{border-top:1px dashed #e0e8f2}
+.division-score{font-size:15px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.division-group-title .division-score{font-size:12px;color:var(--division-accent);margin-inline-start:4px}
+.division-score>span{color:#52657d;font-size:12px;font-weight:700}
+.division-rule{background:#f5f7fa;color:#40536a;border-radius:9px;padding:7px 10px;margin-top:6px;font-size:12px}
+.division-rule strong{display:block;font-size:11px;color:#5a697c}
+.division-rule div+div{margin-top:3px}
+.division-total{border-radius:9px;margin-top:8px;padding:7px 10px;background:var(--division-tint);color:var(--division-accent);font-weight:900;font-size:12px}
+.grade-no-components{padding-top:9px;color:#586a80;font-size:12px;font-weight:700}
 
 .grade-table-wrap{
  width:100%!important;
@@ -852,7 +824,7 @@
  </div>
 </section><section id="pageGrades" class="page"><div id="gradesLocked"></div><div id="gradeSearchScreen" class="grade-search hidden"><div class="grade-search-card"><div class="grade-orbit"><div class="grade-orbit-core">%</div></div><h3 id="gradeSearchTitle">جاري البحث عن درجاتك</h3><p id="gradeSearchText">يرجى الانتظار ريثما يتم جلب الدرجات وترتيبها.</p><div class="grade-progress"><span></span></div></div></div><div id="gradesContent" class="hidden"><div class="section-head"><h3>الدرجات والنتيجة</h3><span>2026-2027</span></div>
 <div id="gradeBreakdownSection" class="grade-breakdown-section">
- <div class="grade-breakdown-head"><h3>الدرجات</h3><span>اضغط على أي مادة لمشاهدة تقسيمها</span></div>
+ <div class="grade-breakdown-head"><h3>تقسيم الدرجات</h3><span>اضغط على المادة لعرض التفاصيل</span></div>
  <div id="gradeBreakdownList" class="grade-breakdown-list"></div>
 </div>
 <div id="gradeStageStatus" class="grade-stage-status"></div>
@@ -1048,7 +1020,7 @@ let bgRemovalModulePromise=null,faceDetectorPromise=null,identityDocuments={};
 let activeMessageActionId = null;
 let replyingTo = null;
 let gradeModel = null;
-let gradeSchemasBySubject={};
+const gradeSchemasBySubject=new WeakMap();
 let gradeSearchToken = 0;
 let currentResultField = "";
 let animatedMessageIds = new Set();
@@ -3502,30 +3474,8 @@ function safeGradeSchemaKey(value){
   .replace(/^_+|_+$/g,"")
 }
 
-let tahadiStudentSchemaTeachersPromise=null;
-async function tahadiStudentSchemaTeacherCandidates(classId,subjectId,subjectName){
- if(!tahadiStudentSchemaTeachersPromise){
-  tahadiStudentSchemaTeachersPromise=dbGet("teachers").catch(error=>{
-   console.warn("TEACHER_SCHEMA_FALLBACK_UNAVAILABLE",error);
-   return{};
-  });
- }
- const all=await tahadiStudentSchemaTeachersPromise;
- const result=[];
- for(const [code,teacher] of Object.entries(all||{})){
-  if(!teacher||teacher.hidden===true||teacher.active===false)continue;
-  const assignments=Array.isArray(teacher.assignments)?teacher.assignments:Object.values(teacher.assignments||{});
-  const match=assignments.some(a=>a&&String(a.classId||"")===String(classId)&&(
-    (subjectId&&String(a.subjectId||"")===String(subjectId))||
-    (subjectName&&norm(a.subjectName||a.subject||"")===norm(subjectName))
-  ));
-  const ids=Array.isArray(teacher.classIds)?teacher.classIds:Object.entries(teacher.classIds||{}).filter(([,v])=>v).map(([k])=>k);
-  const legacy=!assignments.length&&ids.map(String).includes(String(classId))&&subjectName&&norm(teacher.subject||"")===norm(subjectName);
-  if(match||legacy)result.push(code);
- }
- // Avoid choosing an arbitrary teacher where several teach the same subject.
- return result.length===1?result:[];
-}
+
+
 function gradeRecordTeacherCode(record){
  const candidates=[
   record?.teacherCode,
@@ -3542,163 +3492,117 @@ function gradeRecordTeacherCode(record){
  ).trim()
 }
 
-function schemaCacheKey(subjectId,subjectName=""){
- return String(
-  subjectId||
-  safeGradeSchemaKey(subjectName)
- )
+const BREAKDOWN_FIELDS=["term1","midyear","term2","finalExam","secondRound"];
+const schemaList=value=>value&&typeof value==="object"?Object.values(value).filter(x=>x!=null):[];
+
+function assignedSchemaTeacher(teachers,classId,row){
+ const exact=[],named=[];
+ for(const [code,t] of Object.entries(teachers||{})){
+  if(!t||t.hidden===true||t.active===false||t.accountActive===false||t.deleted===true)continue;
+  const assignments=schemaList(t.assignments);
+  const current=assignments.filter(a=>String(a?.classId)===classId);
+  if(current.some(a=>a.subjectId&&String(a.subjectId)===String(row.id))){
+   exact.push(code);
+  }else if(current.some(a=>norm(a.subjectName||a.subject)===norm(row.name))){
+   named.push(code);
+  }else if(!assignments.length){
+   const ids=Array.isArray(t.classIds)?t.classIds:Object.keys(t.classIds||{}).filter(k=>t.classIds[k]);
+   if(ids.map(String).includes(classId)&&norm(t.subject||t.subjectKey)===norm(row.name))named.push(code);
+  }
+ }
+ const matches=exact.length?exact:named;
+ return matches.length===1?matches[0]:"";
 }
 
-async function loadGradeSchemasForStudent(rawGrades){
- gradeSchemasBySubject={};
-
- const entries=
-  Object.entries(
-   rawGrades||{}
-  );
-
- await Promise.all(
-  entries.map(
-   async([gradeKey,record])=>{
-    try{
-     const teacherCode=
-            gradeRecordTeacherCode(
-             record
-            ),
-           classId=
-            record?.classId||
-            student.classId||
-            "",
-           subjectId=
-            String(
-             record?.subjectId||
-             gradeKey||
-             ""
-            ),
-           subjectName=
-            String(
-             record?.subjectName||
-             ""
-            );
-
-     if(!classId)return;
-
-     let schemas=teacherCode?
-      await dbGet(
-       `gradeSchemas/${encodeURIComponent(teacherCode)}/${encodeURIComponent(classId)}/${encodeURIComponent(subjectId)}`
-      ):null;
-
-     if(
-      teacherCode&&
-      (!schemas||!Object.keys(schemas).length)
-     ){
-      const legacy=
-       safeGradeSchemaKey(
-        subjectName
-       );
-
-      if(legacy){
-       schemas=
-        await dbGet(
-         `gradeSchemas/${encodeURIComponent(teacherCode)}/${encodeURIComponent(classId)}/${encodeURIComponent(legacy)}`
-        )
-      }
-     }
-
-     // Read-only fallback for grades that administrators updated later.
-     if(!schemas||!Object.keys(schemas).length){
-       const candidates=await tahadiStudentSchemaTeacherCandidates(classId,subjectId,subjectName);
-       for(const candidate of candidates){
-         if(candidate===teacherCode)continue;
-         let value=await dbGet(`gradeSchemas/${encodeURIComponent(candidate)}/${encodeURIComponent(classId)}/${encodeURIComponent(subjectId)}`);
-         if((!value||!Object.keys(value).length)&&subjectName)
-           value=await dbGet(`gradeSchemas/${encodeURIComponent(candidate)}/${encodeURIComponent(classId)}/${encodeURIComponent(safeGradeSchemaKey(subjectName))}`);
-         if(value&&Object.keys(value).length){schemas=value;break;}
-       }
-     }
-     if(
-      schemas&&
-      typeof schemas==="object"
-     ){
-      gradeSchemasBySubject[
-       schemaCacheKey(
-        subjectId,
-        subjectName
-       )
-      ]=schemas;
-
-      if(subjectName){
-       gradeSchemasBySubject[
-        safeGradeSchemaKey(
-         subjectName
-        )
-       ]=schemas
-      }
-     }
+// Read only published marks in the student's own record. Resolve plans separately,
+// including assigned subjects for which no grades/$student/$subject node exists yet.
+async function loadGradeSchemasForStudent(model){
+ const requests=new Map();
+ function read(path){
+  if(!requests.has(path))requests.set(path,dbGet(path).catch(()=>undefined));
+  return requests.get(path);
+ }
+ await tahadiLimitedReads(model.academic,5,async row=>{
+  const rec=row.record||{},classId=String(model.student?.classId||rec.classId||"");
+  if(!classId)return;
+  const plans=Object.create(null),locked=rec.officialPeriods||{};
+  const keys=[...new Set([row.id,rec.subjectId,safeGradeSchemaKey(row.name),
+   safeGradeSchemaKey(rec.subjectName)].filter(Boolean).map(String))];
+  const loaded=new Map();
+  async function resolve(code){
+   if(!code||loaded.has(code))return;
+   const path="gradeSchemas/"+encodeURIComponent(code)+"/"+encodeURIComponent(classId)+"/";
+   const data=Object.create(null);
+   let complete=true;
+   for(const key of keys){
+    const part=await read(path+encodeURIComponent(key));
+    if(part===undefined)complete=false;
+    for(const field of BREAKDOWN_FIELDS){
+     const schema=part?.[field];
+     if(!data[field]&&schema&&typeof schema==="object")data[field]=schema;
     }
-    catch(error){
-     console.warn(
-      "GRADE_SCHEMA_LOAD_WARNING",
-      gradeKey,
-      error
-     )
+    if(data.term1&&data.term2)break;
+   }
+   loaded.set(code,{data,complete});
+  }
+  try{
+   const owner=field=>{
+    const code=String(locked[field]?.lockedBy||"").trim();
+    return /^admin/i.test(code)?"":code;
+   };
+   const common=String(rec.teacherCode||"").trim();
+   const prior=[rec.updatedBy,rec.createdBy].map(v=>String(v||"").trim()).find(v=>/^th/i.test(v));
+   const codes=new Set([common,...BREAKDOWN_FIELDS.map(owner)].filter(Boolean));
+   if(!codes.size&&prior)codes.add(prior);
+   await Promise.all([...codes].map(resolve));
+   // Prefer the teacher who locked this specific term. Use a unique class assignment
+   // for ungraded subjects or when the record was later edited by administration.
+   let assigned="";
+   const missing=["term1","term2"].some(f=>!loaded.get(owner(f)||common)?.data[f]);
+   if(missing){
+    assigned=assignedSchemaTeacher(await read("teachers"),classId,row);
+    await resolve(assigned);
+   }
+   for(const field of BREAKDOWN_FIELDS){
+    const periodOwner=owner(field);
+    const submitted=isGrade(rec[field])||rec.components?.[field];
+    const candidates=[periodOwner,submitted?common:assigned,submitted?assigned:common,
+     ...(codes.size===1?[...codes]:[])].filter(Boolean);
+    for(const code of candidates){
+     const entry=loaded.get(code);
+     if(entry?.data[field]){plans[field]=entry.data[field];break}
+     // Do not attribute another teacher's division to a locked grade.
+     if(code===periodOwner&&entry?.complete)break;
+    }
+    if(plans[field]||!["term1","term2"].includes(field))continue;
+    const stored=Object.keys(rec.components?.[field]||{});
+    const monthOnly=stored.length>0&&stored.every(k=>k==="month1"||k==="month2");
+    const found=loaded.get(candidates[0]);
+    // A teacher's default two-month plan is generated locally, without a database write.
+    if(monthOnly||(found?.complete&&!stored.length&&!isGrade(rec[field]))){
+     plans[field]={defaultMonths:true,components:{month1:row.maxGrade,month2:row.maxGrade}};
     }
    }
-  )
- )
+   gradeSchemasBySubject.set(row,plans);
+  }catch(error){
+   console.warn("GRADE_SCHEMA_LOAD_WARNING",row.id,error);
+  }
+ });
 }
 
 function schemaForGradeRow(row,field){
- const record=
-        row?.record||{},
-       idKey=
-        schemaCacheKey(
-         record.subjectId||
-         row?.id,
-         record.subjectName||
-         row?.name
-        ),
-       nameKey=
-        safeGradeSchemaKey(
-         record.subjectName||
-         row?.name
-        ),
-       all=
-        gradeSchemasBySubject[
-         idKey
-        ]||
-        gradeSchemasBySubject[
-         nameKey
-        ]||
-        {};
+ return gradeSchemasBySubject.get(row)?.[field]||{};
+}
 
- return all?.[
-  field
- ]||{}
+function gradeIsDirect(row,field){
+ return schemaForGradeRow(row,field).gradingMode==="direct"||
+  !!(row.record?.gradeOverrides?.[field]&&isGrade(row.record?.[field]));
 }
 
 function expectedComponentKeys(row,field){
- // A gradeboard override replaces the period with an official direct grade;
- // do not display an older component formula as if it still determined that grade.
- if(row?.record?.gradeOverrides?.[field]&&isGrade(row?.record?.[field]))return [];
- const schema=
-        schemaForGradeRow(
-         row,
-         field
-        ),
-       components=
-        schema?.components||{};
-
- return Object.entries(
-  components
- )
- .filter(
-  ([,max])=>
-   Number(max)>0
- )
- .map(
-  ([key])=>key
- )
+ if(gradeIsDirect(row,field))return [];
+ return Object.entries(schemaForGradeRow(row,field).components||{})
+  .filter(([,value])=>Number(value?.max??value)>0).map(([key])=>key);
 }
 
 function componentWasEntered(value){
@@ -4266,19 +4170,10 @@ async function loadGrades(renderNow=true){
    result[1]
  }
 
- /*
-    نقرأ تقسيمات الأستاذ قبل بناء النتيجة.
-    مثال: إذا الفصل الأول مقسم شهر أول + شهر ثاني،
-    لا نعتبر الفصل مكتملاً حتى تُحفظ المفردتان معاً.
- */
- await loadGradeSchemasForStudent(
-  grades
- );
-
- gradeModel=
-  buildGradeModel(
-   grades
-  );
+ // Include class subjects before the teacher posts the first official grade.
+ const model=buildGradeModel(grades);
+ await loadGradeSchemasForStudent(model);
+ gradeModel=model;
 
  if(renderNow){
   renderGrades()
@@ -4343,42 +4238,129 @@ function componentValue(value){
  return value
 }
 
-function gradeComponentsForPeriod(row,field){
- const root=
-        row?.record?.components?.[
-         field
-        ]||{},
-       expected=
-        expectedComponentKeys(
-         row,
-         field
-        ),
-       keys=
-        isGrade(row?.record?.[field])&&Object.keys(root).length
-         ?Object.keys(root)
-         :expected.length
-          ?expected
-          :Object.keys(root);
+// Build a read-only view. Do not evaluate an expression or derive a student's
+// official mark from the breakdown. Only publishedStageValue supplies that mark.
+function divisionRule(schema,groups,max){
+ const b=schema.builder||{};
+ const lines=[];
+ function join(mode,items){
+  if(items.length<2)return items[0]||"";
+  if(mode==="highest")return "الأعلى بين ("+items.join("، ")+")";
+  const sum=items.join(" + ");
+  return mode==="average"?"("+sum+") ÷ "+items.length:sum;
+ }
+ if(schema.defaultMonths){
+  lines.push("(الشهر الأول + الشهر الثاني) ÷ 2");
+ }else if(b.kind==="term_groups_v1"){
+  if(b.equation){
+   const steps=schemaList(b.steps);
+   steps.forEach((step,i)=>{
+    const ref=side=>{
+     const key=String(step[side]||"");
+     if(key==="num")return String(step[side+"Num"]??"");
+     const n=Number(key.slice(1));
+     return key.startsWith("s")?"ناتج الخطوة "+(n+1):groups[n]?.title||"";
+    };
+    const left=ref("left"),right=ref("right");
+    const symbol={add:" + ",sub:" ناقص ",mul:" × ",div:" ÷ "}[step.op];
+    const rule=symbol?left+symbol+right:join(step.op==="high"?"highest":"average",[left,right]);
+    lines.push((steps.length>1?(i+1)+". ":"")+rule);
+   });
+  }else{
+   const picked=groups.filter(g=>g.selected).map(g=>g.title);
+   const rest=groups.filter(g=>!g.selected).map(g=>g.title);
+   let first=join(b.combine,picked);
+   if(rest.length&&b.rest&&b.rest!=="ignore"){
+    if(picked.length>1)first="("+first+")";
+    first=join(b.rest,[first,...rest]);
+   }
+   if(groups.length>1&&first)lines.push(first);
+  }
+ }else if(b.kind==="visual_groups_v5"){
+  lines.push(groups.map((g,i)=>(i?(g.action==="subtract"?" ناقص ":" + "):"")+
+    (g.divisor>1?"("+g.title+" ÷ "+g.divisor+")":g.title)).join(""));
+ }else{
+  const parts=groups.flatMap(g=>g.parts);
+  const labels=new Map(parts.map(p=>[p.key,p.label]));
+  const functions={AVG:"متوسط",MAX:"الأعلى بين",MIN:"الأقل بين",SUM:"مجموع",ROUND:"تقريب"};
+  const ops={"+":" + ","-":" ناقص ","*":" × ","/":" ÷ ",",":"، "};
+  const expr=String(schema.expression||"").trim();
+  if(expr)lines.push(expr.replace(/[a-zA-Z_][a-zA-Z_0-9]*|[+*/,-]/g,
+   token=>labels.get(token)||functions[token.toUpperCase()]||ops[token]||token));
+  else if(parts.length>1&&schema.components)lines.push(join("sum",parts.map(p=>p.label)));
+ }
+ const outOf=Number(b.outOf||schema.maxResult);
+ if(schema.scaleMode==="normalize"&&outOf>0&&outOf!==max)lines.push("تحويل الناتج إلى درجة من "+max+" بضربه في "+max+" ثم قسمته على "+outOf);
+ if(b.kind!=="term_groups_v1"&&!["visual_chain_v3","visual_chain_v4","visual_groups_v5"].includes(b.kind)){
+  if(Number(b.deduction))lines.push("خصم "+b.deduction);
+  if(Number(b.bonus))lines.push("إضافة "+b.bonus);
+ }
+ return lines.filter(Boolean);
+}
 
- return keys.map(
-  key=>({
-   key,
-   label:
-    componentLabel(key),
-   value:
-    componentValue(
-     root?.[
-      key
-     ]
-    ),
-   entered:
-    componentWasEntered(
-     root?.[
-      key
-     ]
-    )
-  })
- )
+function gradeDivision(row,field){
+ const schema=schemaForGradeRow(row,field);
+ if(gradeIsDirect(row,field))return {groups:[],rules:[],direct:true};
+ const builder=schema.builder||{},stored=row.record?.components?.[field]||{};
+ const groups=[],used=new Set();
+ const max=Number(row.maxGrade||schema.maxGrade||100);
+ const factor=builder.kind==="term_groups_v1"&&!builder.equation&&Number(schema.maxGrade)>0?max/Number(schema.maxGrade):1;
+ function part(item){
+  const key=String(item?.key??item??"");
+  if(!key||used.has(key))return null;
+  used.add(key);
+  const desc=schema.components?.[key],raw=stored[key];
+  const label=item?.label||desc?.label||raw?.label||componentLabel(item?.type||key);
+  const limit=Number(item?.max??desc?.max??desc??raw?.max)*factor;
+  const value=componentValue(raw);
+  const entered=String(value??"").trim()!==""&&componentWasEntered(raw);
+  return {key,label,max:limit>0&&Number.isFinite(limit)?limit:null,entered,value};
+ }
+ for(const [i,g] of schemaList(builder.groups).entries()){
+  const parts=schemaList(g.items||g.keys).map(part).filter(Boolean);
+  if(!parts.length)continue;
+  const selected=g.selected!==false;
+  groups.push({title:g.title||"المجموعة "+(i+1),mode:g.mode||"sum",selected,
+   optional:!selected&&(!builder.rest||builder.rest==="ignore"),parts,
+   action:g.action,divisor:Number(g.divisor)||1});
+ }
+ // Older templates have only an ordered list or a flat dictionary.
+ const expected=expectedComponentKeys(row,field);
+ const order=schemaList(builder.order).filter(k=>expected.includes(k));
+ const keys=groups.length||expected.length?[...order,...expected]:Object.keys(stored);
+ const remaining=keys.map(part).filter(Boolean);
+ if(remaining.length)groups.push({title:"",parts:remaining,selected:true});
+ return {groups,rules:groups.length?divisionRule(schema,groups,max):[],defaultMonths:schema.defaultMonths===true};
+}
+
+function divisionScore(value,max){
+ return '<span class="division-score"><bdi>'+esc(isGrade(value)?gradeBlank(value):value)+'</bdi>'+
+  (max?' <span>من <bdi>'+esc(gradeBlank(max))+'</bdi></span>':'')+'</span>';
+}
+
+// A subtotal is informational. Leave it blank until every item in the group is numeric.
+function divisionSubtotal(g){
+ if(!g.parts.every(p=>p.entered&&isGrade(p.value)&&Number(p.value)>=0&&p.max&&Number(p.value)<=p.max))return "";
+ const reduce=values=>{
+  if(g.mode==="highest")return Math.max(...values);
+  const sum=values.reduce((total,n)=>total+n,0);
+  return g.mode==="average"?sum/values.length:sum;
+ };
+ return divisionScore(reduce(g.parts.map(p=>Number(p.value))),reduce(g.parts.map(p=>p.max)));
+}
+
+function divisionGroupHTML(g){
+ const short=g.parts.length===1&&g.title===g.parts[0].label;
+ const mode={sum:"المجموع",average:"المتوسط",highest:"أعلى درجة"}[g.mode];
+ const title=g.title&&!short?'<div class="division-group-title"><strong>'+esc(g.title)+'</strong>'+
+  (g.parts.length>1&&mode?'<span>'+mode+' '+divisionSubtotal(g)+'</span>':'')+'</div>':"";
+ const note=g.optional?'<small class="division-optional">خارج الحساب</small>':"";
+ const entries=g.parts.map(p=>{
+  const score=p.entered?divisionScore(p.value,p.max):
+   '<span class="division-missing">لم تُنشر'+(p.max?' · من <bdi>'+esc(gradeBlank(p.max))+'</bdi>':'')+'</span>';
+  return '<div class="division-item"><span>'+esc(p.label)+'</span>'+score+'</div>';
+ }).join("");
+ return '<div class="division-group">'+title+entries+note+'</div>';
 }
 
 function publishedStageReady(model,field){
@@ -4632,124 +4614,43 @@ function subjectPublishedStatus(model,row){
 }
 
 function renderGradeBreakdown(model){
- const host=
-  $("gradeBreakdownList");
-
+ const host=$("gradeBreakdownList");
  if(!host)return;
-
- host.innerHTML=
-  model.rows.map(
-   (row,index)=>{
-    const periods=
-     [
-      "term1",
-      "midyear",
-      "term2",
-      "finalExam",
-      "secondRound"
-     ].map(
-      field=>{
-       const components=
-              gradeComponentsForPeriod(
-               row,
-               field
-              ),
-             published=
-              publishedStageValue(
-               model,
-               row,
-               field
-              ),
-             expected=
-              expectedComponentKeys(
-               row,
-               field
-              );
-
-       if(
-        !components.length&&
-        !isGrade(published)&&
-        !expected.length
-       ){
-        return""
-       }
-
-       const complete=
-        row.autoType
-         ?publishedStageReady(
-           model,
-           field
-          )
-         :rowStageActuallyComplete(
-           row,
-           field
-          );
-
-       return`
-        <div class="grade-period-box">
-         <div class="grade-period-head">
-          <strong>${esc(GRADE_LABELS[field])}</strong>
-          <span>${
-           isGrade(published)
-            ?`الدرجة المكتملة: ${gradeBlank(published)}`
-            :complete
-             ?"بانتظار اكتمال بقية المواد"
-             :"لم تكتمل جميع التقسيمات"
-          }</span>
-         </div>
-         ${
-          components.length
-           ?`<div class="grade-component-row">${
-             components.map(
-              c=>
-               `<span class="grade-component-chip">${
-                esc(c.label)
-               }: <b>${
-                c.entered
-                 ?esc(display(c.value))
-                 :"—"
-               }</b></span>`
-             ).join("")
-            }</div>`
-           :'<div class="grade-no-components">هذه المرحلة تُدخل بدرجة مباشرة وليست مقسمة.</div>'
-         }
-        </div>`
-      }
-     ).filter(Boolean)
-     .join("");
-
-    const latest=
-     latestPublishedField(
-      model
-     ),
-    latestValue=
-     latest
-      ?publishedStageValue(
-        model,
-        row,
-        latest
-       )
-      :"";
-
-    return`
-     <details class="grade-breakdown-subject" ${index===0?"open":""}>
-      <summary>
-       <strong>${esc(row.name)}</strong>
-       <span>${
-        isGrade(latestValue)
-         ?`${esc(GRADE_LABELS[latest])}: ${gradeBlank(latestValue)}`
-         :"عرض التقسيم"
-       }</span>
-      </summary>
-      <div class="grade-breakdown-body">
-       ${
-        periods||
-        '<div class="grade-no-components" style="padding-top:9px">لم تُنشر تقسيمات لهذه المادة بعد.</div>'
-       }
-      </div>
-     </details>`
+ const subjects=[];
+ const seen=new Set();
+ for(const row of model.rows){
+  if(seen.has(row.id))continue;
+  seen.add(row.id);
+  let priority=0,summary="";
+  const periods=BREAKDOWN_FIELDS.map(field=>{
+   const value=publishedStageValue(model,row,field);
+   const published=isGrade(value);
+   const plan=gradeDivision(row,field);
+   const divided=plan.groups.length>0;
+   if(!divided&&!published&&!plan.direct)return "";
+   if(published)summary=GRADE_LABELS[field]+" · "+gradeBlank(value);
+   if(divided){
+    const hasScores=plan.groups.some(g=>g.parts.some(p=>p.entered));
+    priority=Math.max(priority,hasScores?3:plan.defaultMonths?1:2);
    }
-  ).join("")
+   const score=published?'<div class="division-total">الدرجة المعتمدة '+divisionScore(value,row.maxGrade)+'</div>':"";
+   const rule=plan.rules.length?'<div class="division-rule"><strong>طريقة الحساب</strong>'+
+    plan.rules.map(text=>'<div>'+esc(text)+'</div>').join("")+'</div>':"";
+   const tag=plan.defaultMonths?"تقسيم افتراضي":!divided?(row.autoType?"":plan.direct?"درجة مباشرة":""):"";
+   return '<section class="grade-period-box" data-period="'+field+'">'+
+    '<div class="grade-period-head"><strong>'+esc(GRADE_LABELS[field])+'</strong>'+(tag?'<span>'+tag+'</span>':'')+'</div>'+
+    plan.groups.map(divisionGroupHTML).join("")+rule+score+
+    (!divided&&!published?'<div class="grade-no-components">لم تُنشر الدرجة بعد.</div>':'')+'</section>';
+  }).join("");
+  subjects.push({name:row.name,summary:summary||(priority?"عرض التقسيم":"لم تُنشر درجات"),priority,periods});
+ }
+ const best=Math.max(0,...subjects.map(s=>s.priority));
+ const openIndex=subjects.findIndex(s=>s.priority===best);
+ host.innerHTML=subjects.map((s,i)=>
+  '<details class="grade-breakdown-subject"'+(i===openIndex?" open":"")+'>'+
+   '<summary><strong>'+esc(s.name)+'</strong><span>'+esc(s.summary)+'</span></summary>'+
+   '<div class="grade-breakdown-body">'+(s.periods||'<div class="grade-no-components">لا توجد درجات أو تقسيمات منشورة لهذه المادة بعد.</div>')+'</div>'+
+  '</details>').join("");
 }
 
 function gradeGenderClass(){
