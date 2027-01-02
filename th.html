@@ -922,6 +922,10 @@ body.tg-open{overflow:hidden}
 #tgFullNote{padding:10px 12px;color:#81460a;background:#fff8eb;border:1px solid #f2d6a7;font-weight:bold;font-size:12px;line-height:1.8;border-radius:10px;margin:8px 0}
 #tgGroupPanel>.tg-presets{margin-top:8px}
 @supports not (inset:0){.tg-operands>*+*{margin-top:5px}}
+.topbar .teacher-return{width:auto;min-width:96px;height:auto;min-height:38px;flex-shrink:0;max-width:132px;padding:6px 9px;border-radius:12px;font-size:11px;white-space:normal;background:#fff1f0;color:#9e271f}
+.column-help{font-size:11px;font-weight:700;color:#415670;padding:6px 2px 10px;line-height:1.85}
+.column-help b{color:#075fcf}
+@media(max-width:430px){.topbar:has(.teacher-return) .brand h1{font-size:11px}.topbar:has(.teacher-return) .logo{width:35px;height:35px}.topbar:has(.teacher-return){gap:6px}}
 </style></head>
 <body>
 <div id="loaderScreen" class="loader-screen"><div class="loader-box"><img src="logo.png" class="loader-logo" alt=""><div class="spinner"></div><p>جاري تحميل منصة الأستاذ</p></div></div>
@@ -935,7 +939,7 @@ body.tg-open{overflow:hidden}
 </section>
 <section class="objection-launch"><button id="openTeacherObjectionsBtn" class="objection-launch-btn" type="button">اعتراضات الدرجات <span id="teacherObjectionCount" class="objection-count">0</span></button></section>
 <section id="evaluationLaunch" class="eval-launch hidden"><button id="openEvaluationBtn" class="eval-launch-btn" type="button">تقييم الطلبة</button><p class="eval-launch-note" id="evaluationLaunchNote">طلب صادر من إدارة المدرسة</p></section>
-<section id="gradesSection" class="hidden"><div class="section-head"><h3 id="selectedClassTitle">درجات الصف</h3><span id="studentCount">0 طالب</span></div><div id="periodTools" class="period-tools"></div><div id="formulaInfo" class="grade-info"></div><input id="searchInput" class="search" type="search" placeholder="بحث باسم الطالب أو الكود..." autocomplete="off"><div id="tableArea"></div><div class="save-bar"><button id="saveGradesBtn" class="save-btn" type="button">حفظ وقفل درجات الفترة</button><button id="reloadBtn" class="reload-btn" type="button" title="إعادة تحميل">↻</button></div></section></main>
+<section id="gradesSection" class="hidden"><div class="section-head"><h3 id="selectedClassTitle">درجات الصف</h3><span id="studentCount">0 طالب</span></div><div id="periodTools" class="period-tools"></div><div id="formulaInfo" class="grade-info"></div><input id="searchInput" class="search" type="search" placeholder="بحث باسم الطالب أو الكود..." autocomplete="off"><div class="column-help" id="publishHint"><b>حفظ العمود</b> ينشر درجات هذا العمود فقط ويمكنك تعديلها وإعادة حفظها. <b>حفظ وقفل درجات الفترة</b> يعتمد الدرجات ويقفل التعديل.</div><div id="tableArea"></div><div class="save-bar"><button id="saveGradesBtn" class="save-btn" type="button">حفظ وقفل درجات الفترة</button><button id="reloadBtn" class="reload-btn" type="button" title="إعادة تحميل">↻</button></div></section></main>
 
 
 <div id="recordsHubModal" class="modal">
@@ -1348,7 +1352,7 @@ function teacherHasCurrentAssignment(t){
 async function verifyTeacherWritePermission(){
  try{
   const [u,t]=await Promise.all([dbGet(`users/${encodeURIComponent(session.code)}`),dbGet(`teachers/${encodeURIComponent(TEACHER_CODE)}`)]);
-  return!!u&&["teacher","th"].includes(norm(u.role))&&u.active!==false&&u.hidden!==true&&!!t&&teacherHasCurrentAssignment(t)
+  return canManageTeacherGrades(u,TEACHER_CODE)&&!!t&&t.hidden!==true&&t.deleted!==true&&teacherHasCurrentAssignment(t)
  }catch{return false}
 }
 
@@ -1370,7 +1374,51 @@ function resolveAssignments(owner=teacher,sourceClasses=classes){
   if(seen.has(key))return false;seen.add(key);return true;
  });
 }
-async function verifyTeacher(){if(!loadSession())return false;teacherUser=await dbGet(`users/${encodeURIComponent(session.code)}`);if(!teacherUser||!["teacher","th"].includes(norm(teacherUser.role))||teacherUser.active===false||teacherUser.hidden===true){logout();return false}TEACHER_CODE=teacherUser.teacherId||session.code;teacher=await dbGet(`teachers/${encodeURIComponent(TEACHER_CODE)}`);if(!teacher||teacher.accountActive===false)throw new Error("TEACHER_NOT_FOUND_OR_INACTIVE");return true}
+const ADMIN_TEACHER_VIEW=location.hash==="#admin-view"&&!new URLSearchParams(location.search).has("record");
+function adminTeacherTarget(){
+ try{
+  const choice=JSON.parse(sessionStorage.getItem("tahadi_admin_teacher")||"{}");
+  const own=JSON.parse(sessionStorage.getItem("tahadi_session")||"{}");
+  if(!own.code||choice.admin!==own.code||own.code!==session.code)return "";
+  return String(choice.teacher||"");
+ }catch{return ""}
+}
+function canManageTeacherGrades(user,code){
+ if(!user||user.active===false||user.hidden===true||!code)return false;
+ if(ADMIN_TEACHER_VIEW){
+  return ["admin","administrator","add"].includes(norm(user.role))&&adminTeacherTarget()===String(code);
+ }
+ return ["teacher","th"].includes(norm(user.role))&&String(user.teacherId||session.code)===String(code);
+}
+function returnToAdministration(){
+ if(COLUMN_SAVE_IN_PROGRESS||PERIOD_SAVE_IN_PROGRESS||LEGACY_SUBMISSION_BUSY||TG_EDIT?.busy)return toast("انتظر اكتمال الحفظ.","warn");
+ if(gradesDirty&&!confirm("ستفقد أي تغييرات لم تحفظها. هل تريد الرجوع إلى الإدارة؟"))return;
+ sessionStorage.removeItem("tahadi_admin_teacher");
+ location.replace("add.html#teachers");
+}
+if(ADMIN_TEACHER_VIEW){
+ $("logoutBtn").textContent="الخروج من الأستاذ";
+ $("logoutBtn").classList.add("teacher-return");
+ document.querySelector(".topbar .brand p").textContent="الإدارة · منصة الأستاذ";
+ window.addEventListener("pageshow",e=>{
+  if(e.persisted&&(!adminTeacherTarget()||adminTeacherTarget()!==TEACHER_CODE))location.replace("add.html#teachers");
+ });
+}
+async function verifyTeacher(){
+ if(!loadSession())return false;
+ const actor=await dbGet("users/"+encodeURIComponent(session.code));
+ const target=ADMIN_TEACHER_VIEW?adminTeacherTarget():String(actor?.teacherId||session.code);
+ if(!canManageTeacherGrades(actor,target)){
+  if(ADMIN_TEACHER_VIEW){toast("تعذّر التحقق من صلاحية الإدارة. ارجع إلى الإدارة وأعد المحاولة.","error");return false}
+  logout();return false
+ }
+ const profile=await dbGet("teachers/"+encodeURIComponent(target));
+ if(!profile||profile.accountActive===false||profile.hidden===true||profile.deleted===true)throw Error("TEACHER_NOT_FOUND_OR_INACTIVE");
+ TEACHER_CODE=target;
+ teacher=profile;
+ teacherUser=ADMIN_TEACHER_VIEW?{name:profile.name||"",teacherId:target}:actor;
+ return true;
+}
 async function loadBaseData(){const[a,b]=await Promise.all([dbGet("classes"),dbGet("students")]);classes=a||{};students=b||{};assignments=resolveAssignments()}
 function assignmentFor(classId,subjectId=""){
  const rows=assignments.filter(a=>String(a.classId)===String(classId));
@@ -1430,6 +1478,7 @@ async function selectClass(classId,subjectId="",scrollTo=true){
 }
 function gradePath(code){const a=activeAssignment();return`grades/${encodeURIComponent(code)}/${encodeURIComponent(a.subjectId)}`}async function loadClassGrades(){
  gradesDirty=false;
+ changedColumns.clear();publishedButtons.clear();
  grades={};
  gradeKeys={};
  GRADE_BASELINE={};
@@ -1932,18 +1981,23 @@ function classGenderForUI(c,list){
 }
 function personHead(c,gender){const primary=recordClassStageValue(c)==="primary";return primary?(gender==="female"?"اسم التلميذة":gender==="male"?"اسم التلميذ":"اسم التلاميذ"):(gender==="female"?"اسم الطالبة":gender==="male"?"اسم الطالب":"اسم الطلبة")}
 
-/* ================= حفظ مستقل لكل عمود دون قفل الفترة ================= */
+/* ================= نشر مستقل لكل عمود دون قفل الفترة ================= */
 function teacherDraftPeriodPath(period=selectedPeriod){
  const a=activeAssignment();
  if(!a||!selectedClassId)return '';
- return `teacherGradeDrafts/${encodeURIComponent(TEACHER_CODE)}/${encodeURIComponent(selectedClassId)}/${encodeURIComponent(a.subjectId)}/${encodeURIComponent(period)}`;
+ return ["teacherGradeDrafts",TEACHER_CODE,selectedClassId,a.subjectId,period].join("/");
+
 }
 async function loadSavedColumnDrafts(){
  const a=activeAssignment();if(!a||!selectedClassId)return;
  let drafts={};try{drafts=await dbGet(`teacherGradeDrafts/${encodeURIComponent(TEACHER_CODE)}/${encodeURIComponent(selectedClassId)}/${encodeURIComponent(a.subjectId)}`)||{}}
  catch(error){console.warn('DRAFT_LOAD_FAILED',error);toast('لم يمكن تحميل مسودات الدرجات، تحقق من الاتصال قبل إدخال درجات جديدة.','warn');return}
  for(const [period,record] of Object.entries(drafts)){
-  if(!PERIODS[period]||!record||typeof record!=='object')continue;
+  if(!PERIODS[period]||!record||typeof record!=='object'||submissionLocked(period))continue;
+  const version=Number(formulas[period]?.updatedAt||0);
+  for(const [key,col] of Object.entries({...record.components,direct:record.direct})){
+   if(col?.publishedAt&&Number(col.schemaVersion||0)===version)publishedButtons.add(columnId(key,period));
+  }
   for(const [key,row] of Object.entries(record.components||{})){
    if(!COMPONENTS.some(c=>c.key===key)&&!activeComponents(period).some(c=>c.key===key)&&
       !(tgTerm(period)&&tgTypes.some(c=>key===c.key||key.startsWith(c.key+'_'))&&/^[a-zA-Z][a-zA-Z0-9_]*$/.test(key)))continue;
@@ -1974,46 +2028,100 @@ async function loadSavedColumnDrafts(){
   }
  }
 }
-let COLUMN_SAVE_IN_PROGRESS=false;
-async function saveGradeColumn(key){
- if(COLUMN_SAVE_IN_PROGRESS||!selectedClassId||!activeAssignment())return;
- const period=selectedPeriod,configured=formulaConfigured(period),comp=activeComponents(period).find(x=>x.key===key);
- if(key!=='direct'&&!comp)return toast('هذا العمود غير موجود في التقسيم الحالي.','warn');
- if(key==='direct'&&configured)return toast('اختر عمودًا من مفردات التقسيم.','warn');
- // A red invalid cell must not be silently replaced with an older in-memory score.
- const cells=[...document.querySelectorAll('.score-input')].filter(el=>
-  key==='direct'?el.dataset.direct==='1':el.dataset.component===key);
- if(cells.some(el=>el.classList.contains('invalid'))){
-  toast('يوجد رقم غير صالح داخل هذا العمود، صححه أولًا ثم احفظ.','warn');return;
+let COLUMN_SAVE_IN_PROGRESS=false,PERIOD_SAVE_IN_PROGRESS=false;
+let publishedButtons=new Set();
+const changedColumns=new Set();
+function columnId(key,period=selectedPeriod){return JSON.stringify([TEACHER_CODE,selectedClassId,selectedSubjectId,period,key])}
+function publicationPath(code,classId,subjectId,period){
+ return ["studentGradeColumns",code,classId,subjectId,period].join("/");
+}
+function clearPeriodPublications(updates,cid,sid,period){
+ for(const st of studentsOfClass(cid))updates[publicationPath(st.code,cid,sid,period)]=null;
+}
+function drawPublishedButtons(){
+ for(const button of document.querySelectorAll("[data-column-save]")){
+  const saved=publishedButtons.has(columnId(button.dataset.columnSave));
+  button.classList.toggle("saved",saved);
+  button.textContent=saved?"✓ تم النشر":"حفظ العمود";
+  button.title="حفظ ونشر هذا العمود للطالب دون قفل الفترة";
  }
- if(await refreshEditLock(period)){toast(editLockText(period),'warn');renderPeriodButtons();renderFormulaInfo();renderGradeTable();return}
- const button=[...document.querySelectorAll('[data-column-save]')].find(x=>x.dataset.columnSave===key);
- const selected=studentsOfClass(selectedClassId);
- // Only save column data; other columns may be blank or unfinished.
- const scores={};let filled=0;
- for(const st of selected){
-  const raw=key==='direct'?directValue(st.code,period):componentValue(st.code,period,key);
-  if(rawText(raw)==='')continue;
-  const n=Number(raw),max=key==='direct'?subjectMax():comp.max;
-  if((tgPlan(period)&&tgNumber(raw)===null)||(Number.isFinite(n)&&(n<0||n>max))){toast(`درجة ${st.name||st.code} في هذا العمود يجب أن تكون بين 0 و ${max}.`,'warn');return}
-  // A few existing school workflows use textual grade indicators; keep their original value.
-  scores[st.code]=Number.isFinite(n)?n:String(raw);filled++;
- }
- if(!await verifyTeacherWritePermission()){toast('تعذر التحقق من صلاحية الأستاذ؛ لم يتم حفظ العمود.','error');return}
- COLUMN_SAVE_IN_PROGRESS=true;
- if(button){button.disabled=true;button.textContent='جارٍ الحفظ...'}
- try{
-  // One PUT of one distinct column: never replaces a neighboring column.
-  const columnPath=`${teacherDraftPeriodPath(period)}/${key==='direct'?'direct':'components/'+encodeURIComponent(key)}`;
-  await dbPut(columnPath,{scores,updatedAt:Date.now(),updatedBy:TEACHER_CODE,classId:selectedClassId,subjectId:activeAssignment().subjectId,period});
-  if(button){button.classList.add('saved');button.textContent='✓ محفوظ'}
-  toast(`تم حفظ عمود ${key==='direct'?PERIODS[period].label:comp.label} (${filled} درجة). بقية الأعمدة لم تتأثر والفترة غير مقفلة.`,'success');
- }catch(error){console.error('COLUMN_DRAFT_SAVE_FAILED',error);toast('فشل حفظ العمود. لا تغلق الصفحة قبل التأكد من الإنترنت والصلاحيات. '+error.message,'error')}
- finally{COLUMN_SAVE_IN_PROGRESS=false;if(button){button.disabled=false;if(!button.classList.contains('saved'))button.textContent='حفظ العمود'}}
 }
 function markGradeColumnUnsaved(key){
- const b=[...document.querySelectorAll('[data-column-save]')].find(x=>x.dataset.columnSave===key);
- if(b){b.classList.remove('saved');b.textContent='حفظ العمود'}
+ const id=columnId(key);
+ publishedButtons.delete(id);
+ changedColumns.add(id);
+ drawPublishedButtons();
+}
+function setGradeWriteBusy(on){
+ for(const el of document.querySelectorAll("#gradesSection, #classesGrid, #refreshAssignedBtn, #subjectSwitcher")){
+  el.inert=on;
+ }
+}
+async function saveGradeColumn(key){
+ if(COLUMN_SAVE_IN_PROGRESS||PERIOD_SAVE_IN_PROGRESS||LEGACY_SUBMISSION_BUSY||!selectedClassId||!activeAssignment())return;
+ const period=selectedPeriod,a=activeAssignment(),cid=selectedClassId,owner=TEACHER_CODE;
+ const configured=formulaConfigured(period),parts=configured?activeComponents(period):[];
+ const index=parts.findIndex(c=>c.key===key),comp=parts[index],direct=key==="direct";
+ if((direct&&configured)||(!direct&&!comp))return toast("راجع العمود المحدد في التقسيم الحالي.","warn");
+ if(editLocked(period))return toast(editLockText(period),"warn");
+ const sameScope=()=>selectedPeriod===period&&TEACHER_CODE===owner&&selectedClassId===cid&&activeAssignment()?.subjectId===a.subjectId;
+ const cells=[...document.querySelectorAll(".score-input")].filter(el=>direct?el.dataset.direct==="1":el.dataset.component===key);
+ if(cells.some(el=>el.classList.contains("invalid")))return toast("صحّح الدرجة غير الصالحة قبل الحفظ.","warn");
+ const list=studentsOfClass(cid),scores={},max=direct?subjectMax():comp.max;
+ const title=direct?PERIODS[period].label:comp.label;
+ if(!list.length)return;
+ for(const st of list){
+  const raw=direct?directValue(st.code,period):componentValue(st.code,period,key);
+  if(!rawText(raw))continue;
+  const normalized=tgDigits(raw),n=Number(normalized);
+  if((tgPlan(period)&&tgNumber(raw)===null)||(Number.isFinite(n)&&(n<0||n>max))){
+   return toast("راجع درجة "+(st.name||st.code)+" في "+title+"، الحد الأعلى "+max+".","warn");
+  }
+  scores[st.code]=Number.isFinite(n)?n:rawText(raw);
+ }
+ const id=columnId(key),button=[...document.querySelectorAll("[data-column-save]")].find(b=>b.dataset.columnSave===key);
+ if(!Object.keys(scores).length&&!confirm("هذا العمود فارغ. هل تريد إخفاء درجاته المحفوظة سابقاً عن الطلاب؟"))return;
+ const draftPath=teacherDraftPeriodPath(period)+"/"+(direct?"direct":"components/"+key);
+ const lockPath=submissionBasePath()+"/"+period;
+ const version=Number(formulas[period]?.updatedAt||0);
+ const group=direct?null:tgPlan(period)?.groups?.[comp.group];
+ COLUMN_SAVE_IN_PROGRESS=true;setGradeWriteBusy(true);
+ if(button){button.disabled=true;button.textContent="جارٍ النشر…"}
+ try{
+  const [locks,sub,allowed,plan]=await Promise.all([
+   dbGet("settings/gradeLocks"),dbGet(lockPath),verifyTeacherWritePermission(),dbGet(formulaBasePath()+"/"+period)
+  ]);
+  if(!sameScope()||!allowed)return toast("تعذّر التحقق من الحساب أو تغيّر الصف. لم يُنشر العمود.","error");
+  GRADE_LOCKS=locks||{};SUBMISSIONS[period]=sub||{};
+  if(editLocked(period)||(submissionPreviouslySubmitted(period)&&!submissionAdminReopened(period))){
+   renderPeriodButtons();renderFormulaInfo();renderGradeTable();
+   return toast(editLockText(period)||"الفترة مقفلة.","warn");
+  }
+  if(plan&&Number(plan.updatedAt||0)!==version)return toast("تغيّر تقسيم الدرجات. حدّث البيانات قبل الحفظ.","warn");
+  // The class draft and every student-specific value commit together. No period lock here.
+  const now=Date.now(),updates={};
+  updates[draftPath]={scores,updatedAt:now,updatedBy:owner,classId:cid,subjectId:a.subjectId,period,
+   publishedAt:now,schemaVersion:version,...(ADMIN_TEACHER_VIEW?{publishedByAdmin:true}:{})};
+  const header={label:title,max:Number(max),order:direct?0:index,kind:direct?"direct":"component",
+   groupTitle:comp?.groupTitle||"",groupIndex:comp?.group??0,groupSize:group?.items?.length||1,
+   mode:group?.mode||"sum",optional:!!comp?.optional,updatedAt:now,schemaVersion:version};
+  for(const st of list){
+   const path=publicationPath(st.code,cid,a.subjectId,period)+"/"+key;
+   updates[path]=Object.prototype.hasOwnProperty.call(scores,st.code)?{...header,value:scores[st.code]}:null;
+  }
+  await dbPatch("",updates);
+  if(!sameScope())return;
+  publishedButtons.add(id);changedColumns.delete(id);
+  gradesDirty=changedColumns.size>0;
+  toast("تم نشر "+title+" للطلبة. يبقى العمود مفتوحاً للتعديل.","success");
+ }catch(error){
+  console.error("COLUMN_PUBLICATION_FAILED",error);
+  toast("تعذّر تأكيد نشر العمود. تحقق من الاتصال ثم أعد الحفظ.","error");
+ }finally{
+  COLUMN_SAVE_IN_PROGRESS=false;setGradeWriteBusy(false);
+  if(button)button.disabled=false;
+  drawPublishedButtons();
+ }
 }
 async function deleteGradeDivision(period=selectedPeriod){
  if(tgTerm(period)&&period===selectedPeriod)return tgOpen(period,false,true)
@@ -2035,6 +2143,8 @@ function renderGradeTable(){
     })());
   return`<tr><td class="seq-col">${esc(st.serial||i+1)}</td><td class="name-col"><div class="student-name">${esc(st.name||"—")}</div><div class="student-code">${esc(st.code)}</div></td>${inputs}<td id="periodTotal_${safeId(st.code)}" class="total-col period-total-col">${tgNetCell(st.code,selectedPeriod)}${tgHasPrevious(st.code,selectedPeriod)&&!locked?`<small class="tg-old">درجة سابقة</small>`:""}</td><td id="annual_${safeId(st.code)}" class="total-col ${annualLocked?"admin-locked-annual":annualFail?"fail":""}">${annualLocked?"مقفل":(annual===null?"—":annual)}</td></tr>`
  }).join("")}</tbody></table></div>`;
+ drawPublishedButtons();
+ $("publishHint").hidden=locked;
  const legacyCanSave=canFinishLegacySubmission();
  $("saveGradesBtn").disabled=(locked&&!legacyCanSave)||LEGACY_SUBMISSION_BUSY;
  $("saveGradesBtn").classList.remove("pending");
@@ -2043,6 +2153,7 @@ function renderGradeTable(){
 function ensureRecord(code){if(!grades[code])grades[code]={};return grades[code]}
 function scoreFocus(input){if(editLocked(selectedPeriod)){input.blur();toast(editLockText(selectedPeriod),"warn")}}
 function scoreChanged(input){
+ if(COLUMN_SAVE_IN_PROGRESS||PERIOD_SAVE_IN_PROGRESS)return;
  if(editLocked(selectedPeriod)){input.value=input.dataset.original||"";toast(editLockText(selectedPeriod),"warn");return}
  if(tgPlan(selectedPeriod)||tgDirect(selectedPeriod)){
   const v=tgDigits(input.value);
@@ -2145,9 +2256,8 @@ function baselineRecord(code){
 }
 
 function proposedComponents(code,period){
- return deepCopy(
-  grades?.[code]?.components?.[period]||{}
- )
+ const parts=grades?.[code]?.components?.[period]||{};
+ return Object.fromEntries(activeComponents(period).filter(c=>rawText(parts[c.key])!=="").map(c=>[c.key,parts[c.key]]))
 }
 
 function makeGradeChangeId(studentCode,period){
@@ -2353,6 +2463,7 @@ function officialPeriodMeta(period,grade,now,revision){
    teacherUser.name||
    "",
   revision,
+  ...(ADMIN_TEACHER_VIEW?{lockedByAdmin:true}:{}),
   source:"teacher_locked_submission"
  }
 }
@@ -2653,7 +2764,10 @@ $("saveFormulaBtn").onclick=async()=>{
  const data={components,expression,builder:builderRead(),maxResult:builderUpperBound(list,builderRead(),expression),scaleMode:$("formulaScaleMode").value,rounding:Number($("formulaRounding").value),maxGrade:subjectMax(),subjectId:activeAssignment().subjectId,subjectName:activeAssignment().subjectName,updatedAt:Date.now(),updatedBy:TEACHER_CODE};
  const button=$("saveFormulaBtn");button.disabled=true;
  try{
-  await dbPut(`${formulaBasePath()}/${editingPeriod}`,data);formulas[editingPeriod]=data;
+  const patch={};
+  patch[["gradeSchemas",TEACHER_CODE,selectedClassId,activeAssignment().subjectId,editingPeriod].join("/")]=data;
+  clearPeriodPublications(patch,selectedClassId,activeAssignment().subjectId,editingPeriod);
+  await dbPatch("",patch);formulas[editingPeriod]=data;publishedButtons.clear();
   // Keep already-entered component scores; recalculate the displayed totals in memory.
   for(const st of studentsOfClass(selectedClassId)){
    const rec=grades[st.code];if(!rec)continue;
@@ -3111,7 +3225,7 @@ async function tgAccess(all){
  const [u,who,cc,locks]=await Promise.all([
   dbGet('users/'+encodeURIComponent(t.user)),dbGet('teachers/'+encodeURIComponent(t.owner)),dbGet('classes'),dbGet('settings/gradeLocks')
  ]);
- if(!tgCurrent()||!u||!['teacher','th'].includes(norm(u.role))||u.active===false||u.hidden===true||String(u.teacherId||t.user)!==String(t.owner)||!who||who.accountActive===false||!cc)
+ if(!tgCurrent()||!canManageTeacherGrades(u,t.owner)||!who||who.accountActive===false||who.hidden===true||who.deleted===true||!cc)
   throw Error('تعذر التحقق من حساب الأستاذ أو صلاحياته.');
  const available=resolveAssignments(who,cc),source=available.find(tgSource);
  if(!source||source.maxGrade!==subjectMax()||norm(source.subjectName)!==norm(activeAssignment().subjectName))throw Error('تغيّر إسناد المادة أو درجتها العظمى. حدّث صفوفك.');
@@ -3170,9 +3284,9 @@ async function tgCommit(all){
  const chosen=all?tgCandidates().filter(r=>!r.reason):[];
  const direct=t.mode==='direct',terms=tgTerms(),label=terms.map(k=>PERIODS[k].label).join(' و');
  if(all&&!chosen.length)return;
- if(direct&&!all&&!window.confirm('إلغاء تقسيم '+label+' لهذا الصف والعودة إلى إدخال درجة واحدة لكل طالب؟ لن تُحذف الدرجات الرسمية أو المسودات المحفوظة.'))return;
+ if(direct&&!all&&!window.confirm('إلغاء تقسيم '+label+' لهذا الصف والعودة إلى إدخال درجة واحدة لكل طالب؟ تبقى الدرجات الرسمية والمسودات محفوظة. تختفي الأعمدة المنشورة من صفحة الطالب حتى تحفظ الدرجة المباشرة.'))return;
  if(!all&&!direct&&studentsOfClass(t.cid).some(st=>Object.keys(grades[st.code]?.components?.[p]||{}).length||rawText(grades[st.code]?.[p])!=='')){
-  if(!window.confirm('توجد درجات في هذا الفصل. سيُعاد حساب الصافي من المفردات المختارة. لن تتغيّر الدرجات الرسمية عند حفظ التقسيم. هل تريد الاعتماد؟'))return
+  if(!window.confirm('توجد درجات في هذا الفصل. سيُعاد حساب الصافي من المفردات المختارة. تبقى الدرجات الرسمية كما هي. تختفي الأعمدة المنشورة لهذه الفترة من صفحة الطالب حتى تعيد حفظها. هل تريد الاعتماد؟'))return
  }
  tgBusy(true);tgMessage('جارٍ التحقق واعتماد التقسيم…');
  try{
@@ -3187,12 +3301,13 @@ async function tgCommit(all){
   const updates={},now=Date.now(),saved={};
   for(const {a,period} of destinations){
    const data={...tgForTarget(a),updatedAt:now,updatedBy:t.owner};
-   updates[a.classId+'/'+a.subjectId+'/'+period]=data;
+   updates[['gradeSchemas',t.owner,a.classId,a.subjectId,period].join('/')]=data;
+   clearPeriodPublications(updates,a.classId,a.subjectId,period);
    if(tgSource(a))saved[period]=data
   }
   if(!saved[p]||!tgCurrent())throw Error('تغيّر الصف الحالي. راجع التقسيم ثم أعد المحاولة.');
-  if(all||terms.length>1)await dbPatch('gradeSchemas/'+encodeURIComponent(t.owner),updates);
-  else await dbPut(formulaBasePath()+'/'+p,saved[p]);
+  await dbPatch('',updates);
+  for(const key of publishedButtons)if(terms.includes(JSON.parse(key)[3]))publishedButtons.delete(key);
   const same=tgCurrent();
   t.busy=false;tgBusy(false);tgClose();
   if(same){
@@ -3302,6 +3417,8 @@ async function finishLegacySubmission(){
   if(!stillSelected()||!finalAllowed||periodLockInfo(period,a,cid,finalLocks||{}).locked||!fresh?.pendingApproval||Number(fresh.revision||0)!==Number(sub.revision||0)||JSON.stringify(legacySubmissionIds(fresh).sort())!==JSON.stringify(ids.slice().sort()))throw Error('تغيّرت حالة الفترة. حدّث الصفحة قبل الحفظ.');
   for(const [k,v] of Object.entries({locked:true,pendingApproval:false,pendingChangeCount:0,pendingChangeIds:null,submittedAt:now,lastLockedAt:now,lastLockedBy:teacherCode,lastResubmittedAt:now,adminUnlocked:false}))updates[base+'/'+k]=v;
   updates['teacherGradeDrafts/'+path+'/'+period]=null;
+  clearPeriodPublications(updates,cid,a.subjectId,period);
+  updates[base+'/lastLockedByAdmin']=ADMIN_TEACHER_VIEW?true:null;
   await dbPatch('',updates);
   gradesDirty=false;
   if(stillSelected()){
@@ -3319,6 +3436,12 @@ async function finishLegacySubmission(){
 }
 
 $("saveGradesBtn").onclick=async()=>{
+ if(COLUMN_SAVE_IN_PROGRESS||PERIOD_SAVE_IN_PROGRESS||LEGACY_SUBMISSION_BUSY)return;
+ PERIOD_SAVE_IN_PROGRESS=true;setGradeWriteBusy(true);
+ try{await saveAndLockGradePeriod()}
+ finally{PERIOD_SAVE_IN_PROGRESS=false;setGradeWriteBusy(false)}
+};
+async function saveAndLockGradePeriod(){
  if(canFinishLegacySubmission())return finishLegacySubmission();
  if(
   !selectedClassId||
@@ -3533,11 +3656,7 @@ $("saveGradesBtn").onclick=async()=>{
     `${base}/${selectedPeriod}`
    ]=newGrade;
 
-   if(configured){
-    updates[
-     `${base}/components/${selectedPeriod}`
-    ]=newComponents
-   }
+   updates[base+"/components/"+selectedPeriod]=configured?newComponents:null;
 
    if(
     newAnnual!==null&&
@@ -3793,10 +3912,12 @@ $("saveGradesBtn").onclick=async()=>{
 
  // الإرسال النهائي يمسح مسودات الأعمدة في نفس التحديث الذري؛ تبقى الدرجات الرسمية فقط.
  updates[teacherDraftPeriodPath(selectedPeriod)]=null;
- const [freshLocks,freshSub,freshPermission]=await Promise.all([
-  dbGet("settings/gradeLocks"),dbGet(submissionBase),verifyTeacherWritePermission()
+ clearPeriodPublications(updates,savedClass,a.subjectId,savedPeriod);
+ updates[submissionBase+"/lastLockedByAdmin"]=ADMIN_TEACHER_VIEW?true:null;
+ const [freshLocks,freshSub,freshPermission,freshPlan]=await Promise.all([
+  dbGet("settings/gradeLocks"),dbGet(submissionBase),verifyTeacherWritePermission(),dbGet(formulaBasePath()+"/"+savedPeriod)
  ]);
- if(!sameScope()||!freshPermission||periodLockInfo(savedPeriod,a,savedClass,freshLocks||{}).locked||freshSub?.locked===true||freshSub?.pendingApproval===true||Number(freshSub?.revision||0)!==Number(subBefore.revision||0)||(resubmission&&freshSub?.locked!==false))throw new Error("GRADE_PERIOD_CHANGED");
+ if((freshPlan&&Number(freshPlan.updatedAt||0)!==Number(formulas[savedPeriod]?.updatedAt||0))||!sameScope()||!freshPermission||periodLockInfo(savedPeriod,a,savedClass,freshLocks||{}).locked||freshSub?.locked===true||freshSub?.pendingApproval===true||Number(freshSub?.revision||0)!==Number(subBefore.revision||0)||(resubmission&&freshSub?.locked!==false))throw new Error("GRADE_PERIOD_CHANGED");
  await dbPatch(
   "",
   updates
@@ -4679,7 +4800,7 @@ $("openTeacherObjectionsBtn").onclick=openTeacherObjections;
 $("closeTeacherObjectionsBtn").onclick=closeTeacherObjections;
 $("teacherObjectionsModal").addEventListener("click",e=>{if(e.target===$("teacherObjectionsModal"))closeTeacherObjections()});
 
-$("searchInput").addEventListener("input",renderGradeTable);$("reloadBtn").onclick=async()=>{if(!selectedClassId)return;try{$("reloadBtn").disabled=true;await Promise.all([loadClassGrades(),loadFormulas(),loadGradeLocks(),loadSubmissionState()]);await loadSavedColumnDrafts();renderPeriodButtons();renderFormulaInfo();renderGradeTable();toast("تم تحديث البيانات.")}catch(e){console.error(e);toast("تعذر تحديث البيانات")}finally{$("reloadBtn").disabled=false}};$("logoutBtn").onclick=logout;
+$("searchInput").addEventListener("input",renderGradeTable);$("reloadBtn").onclick=async()=>{if(!selectedClassId)return;try{$("reloadBtn").disabled=true;await Promise.all([loadClassGrades(),loadFormulas(),loadGradeLocks(),loadSubmissionState()]);await loadSavedColumnDrafts();renderPeriodButtons();renderFormulaInfo();renderGradeTable();toast("تم تحديث البيانات.")}catch(e){console.error(e);toast("تعذر تحديث البيانات")}finally{$("reloadBtn").disabled=false}};$("logoutBtn").onclick=ADMIN_TEACHER_VIEW?returnToAdministration:logout;
 
 const EVAL_CHOICES=[{key:"excellent",label:"ممتاز"},{key:"very_good",label:"جيد جدًا"},{key:"good",label:"جيد"},{key:"average",label:"متوسط"},{key:"acceptable",label:"مقبول"},{key:"weak",label:"ضعيف"}];
 function evalRequestEnabled(r){const targets=Array.isArray(r?.targetTeacherCodes)?r.targetTeacherCodes:[];return!!(r&&typeof r==="object"&&r.active===true&&/^[a-zA-Z0-9_-]{4,80}$/.test(String(r.requestId||""))&&(!targets.length||targets.some(c=>String(c).toUpperCase()===String(TEACHER_CODE).toUpperCase())))}
