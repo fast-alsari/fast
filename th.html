@@ -872,6 +872,47 @@ body.tg-open{overflow:hidden}
 .draft-print-page.gender-female .draft-table th,.draft-print-page.gender-female .draft-table td{
  border-color:var(--rule)!important;
 }
+/* Draft only: period, separately framed classes and page credits. */
+.book-draft .book-hero h1{margin:0 auto 4mm}
+.book-draft .book-hero p{font-size:26px;line-height:1.5;color:#fff}
+.book-draft .draft-class-list{display:grid;gap:1.7mm;grid-template-columns:repeat(var(--boxes),minmax(0,1fr));padding-right:4mm}
+.book-draft .book-line.classes .draft-class-box{
+ display:flex;justify-content:center;align-items:center;gap:2mm;text-align:center;
+ border:1.4px solid var(--rule);border-radius:1.4mm;background:#fff;
+ font-size:var(--box-type);line-height:1.4;min-width:0;padding:1.35mm 1.6mm;overflow-wrap:anywhere;
+}
+.book-draft .draft-class-box small{font-size:.82em;font-weight:700;flex-shrink:0;color:var(--rule)}
+.book-draft .draft-class-box small.gender-male{color:#075fcf}
+.book-draft .draft-class-box small.gender-female{color:#b93d7a}
+.book-draft .book-main.compact .draft-class-list{gap:1mm}
+.book-draft .book-main.compact .draft-class-box{padding:.65mm 1mm}
+.book-draft .book-foot,.draft-print-page .draft-footer{
+ display:grid;direction:rtl;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ align-items:center;column-gap:6mm;line-height:1.3;
+}
+.book-draft .book-foot>div:nth-child(2),.draft-footer .draft-page-info{text-align:center}
+.book-draft .book-foot>div:first-child,.draft-footer>div:first-child{text-align:right}
+.book-draft .book-foot>div:last-child,.draft-footer>div:last-child{text-align:left}
+.book-draft .book-foot b,.draft-footer b{display:block;white-space:nowrap;color:#172531}
+.book-draft .book-foot .book-year{margin:0;color:#172531}
+.draft-print-page .draft-inner .draft-meta{grid-template-columns:1.35fr 1fr .65fr!important}
+.draft-print-page .draft-footer{
+ position:absolute;bottom:9.3mm;right:11mm;left:11mm;
+ color:var(--rule);font-size:13.5px;line-height:1.25;font-weight:700;
+}
+.draft-footer b{font-size:16px;margin-top:.55mm}
+.draft-footer .draft-page-info{color:#344953;font-size:11px;line-height:1.55;white-space:nowrap}
+.book-draft .book-main.many-classes .book-hero{width:27%;margin:0;align-self:stretch}
+.book-draft .book-main.many-classes .book-hero h1{font-size:29px}
+.book-draft .many-classes .book-data{
+ width:70%;display:grid;grid-template-columns:1.25fr 1fr;column-gap:4mm;row-gap:1mm;
+}
+.book-draft .many-classes .book-line{grid-template-columns:23mm minmax(0,1fr);min-height:0}
+.book-draft .many-classes .book-line span{font-size:15px;padding:.6mm}
+.book-draft .many-classes .book-line b{font-size:17px;padding-right:2mm}
+.book-draft .many-classes .book-line.classes{grid-column:1/-1;order:3;grid-template-columns:1fr;gap:1mm;border:0}
+.book-draft .many-classes .draft-class-list{padding:0;gap:.85mm}
+.book-draft .many-classes .book-line.classes .draft-class-box{font-size:var(--box-type);line-height:1.25;padding:.4mm .75mm;gap:1mm}
 @media screen{
  #recordPreviewScroll{min-height:0;padding:15px 9px 25px}
  #recordPreviewPages .record-preview-sheet{max-width:794px!important;min-width:0!important;width:100%!important;height:auto!important;margin:0 auto 38px!important;overflow:visible}
@@ -1003,13 +1044,13 @@ body.tg-open{overflow:hidden}
     <div class="record-field">
      <label id="draftContentLabel">محتوى المسودة</label>
      <div class="record-mode-box" role="radiogroup" aria-labelledby="draftContentLabel">
-      <div class="record-mode-option"><input id="draftWithScores" name="draftContent" type="radio" value="scores" aria-controls="draftPeriodField"><label for="draftWithScores">إضافة الدرجات والعناوين</label></div>
+      <div class="record-mode-option"><input id="draftWithScores" name="draftContent" type="radio" value="scores"><label for="draftWithScores">إضافة الدرجات والعناوين</label></div>
       <div class="record-mode-option"><input id="draftWithoutScores" name="draftContent" type="radio" value="blank" checked><label for="draftWithoutScores">بدون درجات وعناوين</label></div>
       <div class="record-mode-option"><input id="draftCustom" name="draftContent" type="radio" value="manual" aria-controls="draftManualField"><label for="draftCustom">عناوين يدوية فقط</label></div>
      </div>
     </div>
-    <div class="record-field hidden" id="draftPeriodField">
-     <label for="draftPeriod">فترة الدرجات</label>
+    <div class="record-field" id="draftPeriodField">
+     <label for="draftPeriod">فترة المسودة</label>
      <select id="draftPeriod"></select>
     </div>
     <div class="record-field hidden" id="draftManualField"><label>عناوين مسودة الأستاذ</label><div class="custom-heads-grid">
@@ -4286,15 +4327,63 @@ function bookClass(c){
  const {roomNumber,room,...data}=c||{};
  return {...data,name:recordClassName(data.name)}
 }
+function draftCoverClasses(ctx){
+ const groups=ctx.groups||[],n=groups.length;
+ const cols=n<=5?1:n<=14?2:3;
+ const size=n<=5?21:n<=12?18:n<=18?16:14;
+ const boxes=groups.map(g=>{
+  const caption=g.c?.name||"الصف";
+  const type=ctx.gender==="mixed"&&g.gender!=="mixed"
+   ?'<small class="'+recordThemeClass(g.gender)+'">'+esc(recordGenderLabel(g.gender))+'</small>':"";
+  return '<b class="draft-class-box">'+esc(caption)+type+'</b>';
+ }).join("");
+ return '<div class="book-line classes"><span>'+(n===1?"الصف":"الصفوف")+'</span>'+
+  '<div class="draft-class-list" style="--boxes:'+cols+';--box-type:'+size+'px">'+boxes+'</div></div>';
+}
+function draftFooterHTML(ctx,middle,cover=false){
+ const side=(title,name)=>'<div><span>'+esc(title)+'</span><b>'+esc(name||"—")+'</b></div>';
+ return '<footer class="'+(cover?"book-foot":"draft-footer")+'">'+
+  side("مدرّس المادة",ctx.teacherName)+middle+side((ctx.managerTitle||"مدير")+" المدرسة",ctx.managerName)+'</footer>';
+}
+function fitDraftCover(main){
+ const list=main.querySelector(".draft-class-list"),data=main.querySelector(".book-data");
+ const crowded=()=>data.offsetHeight>main.clientHeight-48||data.scrollWidth>data.clientWidth+1;
+ if(!list)return;
+ const count=list.children.length;
+ if(count>24||crowded()){
+  main.classList.add("compact");
+  if(count>24||crowded()){
+   main.classList.add("many-classes");
+   list.style.setProperty("--boxes",count<=4?1:count<=12?2:3);
+   list.style.setProperty("--box-type","15px");
+   for(let size=15;size>12&&crowded();size--)list.style.setProperty("--box-type",(size-1)+"px");
+   if(crowded()&&count>3)list.style.setProperty("--boxes","4");
+  }
+ }
+ if(!crowded()||count<2)return;
+ // Keep unusually large sets readable by continuing the class list on another cover.
+ const page=main.closest(".book-draft"),next=page.cloneNode(true),other=next.querySelector(".draft-class-list");
+ const half=Math.ceil(count/2);
+ while(list.children.length>half)list.lastElementChild.remove();
+ for(let i=0;i<half;i++)other.firstElementChild.remove();
+ page.after(next);
+ for(const cover of [page,next]){
+  const section=cover.querySelector(".book-main"),boxes=cover.querySelector(".draft-class-list");
+  section.classList.remove("compact","many-classes");
+  boxes.style.setProperty("--boxes",boxes.children.length<=5?1:boxes.children.length<=14?2:3);
+  boxes.style.setProperty("--box-type","16px");
+  fitDraftCover(section);
+ }
+}
 function unifiedCoverHTML(ctx,title,orientation="portrait",admin=false){
  const landscape=orientation==="landscape",kind=admin?'admin':landscape?'draft':'oral';
  const warn=ctx.outdated?'<div class="old-record-warning">هذا الباركود قديم، يوجد سجل أحدث.</div>':'';
- const subtitle=kind==='admin'?(ctx.mode==='blank'?'سجل بدون درجات':ctx.hasDraft?'سجل درجات • يتضمن مسودات غير معتمدة':'سجل الدرجات'):kind==='oral'?(ctx.periodLabel||'الامتحان الشفهي'):'متابعة درجات الطلبة';
+ const subtitle=kind==='admin'?(ctx.mode==='blank'?'سجل بدون درجات':ctx.hasDraft?'سجل درجات • يتضمن مسودات غير معتمدة':'سجل الدرجات'):kind==='oral'?(ctx.periodLabel||'الامتحان الشفهي'):(ctx.periodLabel||'متابعة درجات الطلبة');
  const classes=ctx.classesText||'الصف',subjects=ctx.subjectsText||'المادة';
  const year='<span class="book-year" dir="ltr">'+esc(ctx.year)+'</span>';
  const line=(name,text,key='')=>'<div class="book-line '+key+'"><span>'+esc(name)+'</span><b>'+esc(text||'—')+'</b></div>';
  const info=line(subjects.includes('،')?'المواد':'المادة',subjects,'subject')+
-  line('مدرّس المادة',ctx.teacherName)+line(classes.includes('،')?'الصفوف':'الصف',classes,'classes')+line('الجنس',recordGenderLabel(ctx.gender));
+  (kind==='draft'?draftCoverClasses(ctx):line('مدرّس المادة',ctx.teacherName)+line(classes.includes('،')?'الصفوف':'الصف',classes,'classes'))+line('الجنس',recordGenderLabel(ctx.gender));
  const heading=`<header class="book-head"><div><img src="ministry-logo.PNG" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/ALtahdi-school/student-AhLtahadi/main/ministry-logo.PNG'" alt=""></div><div><p>وزارة التربية</p><b>${esc(ctx.schoolAdminsText||'إدارة مدرسة التحدي الأهلية المختلطة')}</b></div><div><img src="logo.png" onerror="this.style.visibility='hidden'" alt=""></div></header>`;
  return `<section class="record-cover-page book-${kind} ${recordThemeClass(ctx.gender)} ${landscape?'landscape':''}" dir="rtl">
   ${warn}<div class="book-border"><div></div></div>
@@ -4308,7 +4397,7 @@ function unifiedCoverHTML(ctx,title,orientation="portrait",admin=false){
     </div>
     <div class="book-data">${info}</div>
    </div>
-   <footer class="book-foot"><div><span>${esc(ctx.managerTitle)} المدرسة</span><b>${esc(ctx.managerName)}</b></div><div><span>العام الدراسي</span>${year}</div></footer>
+   ${kind==='draft'?draftFooterHTML(ctx,'<div><span>العام الدراسي</span>'+year+'</div>',true):`<footer class="book-foot"><div><span>${esc(ctx.managerTitle)} المدرسة</span><b>${esc(ctx.managerName)}</b></div><div><span>العام الدراسي</span>${year}</div></footer>`}
   </div>
  </section>`
 }
@@ -4319,7 +4408,11 @@ function fitRecordPages(host){
   let size=parseFloat(getComputedStyle(el).fontSize);
   while(size>min&&over()){size=Math.max(min,size-.5);el.style.fontSize=size+'px'}
  };
+ for(const name of host.querySelectorAll('.book-draft .book-foot b,.draft-print-page .draft-footer b')){
+  shrink(name,10,()=>name.scrollWidth>name.clientWidth+1)
+ }
  for(const inner of host.querySelectorAll('.book-main')){
+  if(inner.closest('.book-draft')){fitDraftCover(inner);continue}
   const data=inner.querySelector('.book-data');
   const crowded=()=>inner.scrollHeight>inner.clientHeight+1||data.scrollHeight>inner.clientHeight;
   shrink(data.querySelector('.classes b'),13,crowded);
@@ -4331,7 +4424,8 @@ function fitRecordPages(host){
  }
  for(const table of host.querySelectorAll('.draft-table,.record-table-pdf')){
   const parent=table.parentElement,header=table.querySelector('thead');
-  const gap=table.classList.contains('draft-table')?17:29;
+  const footer=parent.querySelector('.draft-footer');
+  const gap=footer?Math.max(23,(parent.getBoundingClientRect().bottom-footer.getBoundingClientRect().top)*25.4/96+1.4):table.classList.contains('draft-table')?17:29;
   if(table.getBoundingClientRect().bottom-parent.getBoundingClientRect().top>parent.clientHeight-gap*96/25.4){
    const capacity=parent.clientHeight-gap*96/25.4-(table.getBoundingClientRect().top-parent.getBoundingClientRect().top)-header.offsetHeight-3;
    const height=Math.max(18,Math.floor(capacity/table.tBodies[0].rows.length));
@@ -4520,7 +4614,6 @@ function draftContentMode(){
 }
 function draftUpdateOptions(){
  const mode=draftContentMode();
- $('draftPeriodField').classList.toggle('hidden',mode!=='scores');
  $('draftManualField').classList.toggle('hidden',mode!=='manual')
 }
 function draftOpenOptions(){
@@ -4629,7 +4722,7 @@ function draftPageHTML(rows,pageIndex,totalPages,ctx,startIndex,headers,title,po
  const blankCount=Math.max(0,(portrait?25:20)-rows.length),
  body=rows.map((st,i)=>`<tr><td>${startIndex+i+1}</td><td class="d-name">${esc(st.name||"—")}</td>${headers.map((_,j)=>"<td>"+esc(!portrait&&ctx.draftMarks?(ctx.draftMarks.get(st.code)?.[ctx.draftOffset+j]??""):"")+"</td>").join("")}</tr>`).join(""),
  blanks=Array.from({length:blankCount},()=>`<tr><td></td><td class="d-name"></td>${headers.map(()=>"<td></td>").join("")}</tr>`).join("");
- return`<section class="${portrait?"oral-print-page":"draft-print-page"} ${recordThemeClass(ctx.gender)}"><div class="draft-frame"><div></div></div>${pageIndex>0?`<div class="draft-cont">تكملة ${esc(ctx.c.name||"الصف")}</div>`:""}<div class="draft-inner"><div class="draft-title">${esc(title)}</div><div class="draft-meta"><span>الصف: ${esc(ctx.c.name||"—")}</span><span>المادة: ${esc(ctx.a.subjectName)}</span><span>الجنس: ${esc(recordGenderLabel(ctx.gender))}</span>${portrait?`<span>الفترة: ${esc(ctx.periodLabel||"—")}</span>`:""}</div><table class="draft-table"><thead><tr><th class="d-seq">ت</th><th class="d-name">${esc(personHead(ctx.c,ctx.gender))}</th>${headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}${blanks}</tbody></table><div class="draft-note">${pageIndex+1===totalPages?"نهاية هذا الصف":"يتبع هذا الصف"}</div><div class="draft-page-no">صفحة ${pageIndex+1} من ${totalPages}</div></div></section>`
+ return`<section class="${portrait?"oral-print-page":"draft-print-page"} ${recordThemeClass(ctx.gender)}"><div class="draft-frame"><div></div></div>${pageIndex>0?`<div class="draft-cont">تكملة ${esc(ctx.c.name||"الصف")}</div>`:""}<div class="draft-inner"><div class="draft-title">${esc(title)}</div><div class="draft-meta"><span>الصف: ${esc(ctx.c.name||"—")}</span><span>المادة: ${esc(ctx.a.subjectName)}</span><span>الجنس: ${esc(recordGenderLabel(ctx.gender))}</span>${portrait?`<span>الفترة: ${esc(ctx.periodLabel||"—")}</span>`:""}</div><table class="draft-table"><thead><tr><th class="d-seq">ت</th><th class="d-name">${esc(personHead(ctx.c,ctx.gender))}</th>${headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}${blanks}</tbody></table>${portrait?`<div class="draft-note">${pageIndex+1===totalPages?"نهاية هذا الصف":"يتبع هذا الصف"}</div><div class="draft-page-no">صفحة ${pageIndex+1} من ${totalPages}</div>`:draftFooterHTML(ctx,'<div class="draft-page-info"><div>صفحة '+(pageIndex+1)+' من '+totalPages+'</div><div>'+(pageIndex+1===totalPages?'نهاية هذا الصف':'يتبع هذا الصف')+'</div></div>')}</div></section>`
 }
 async function generateAdminRecord(){
  const ctx=recordCommonInput(),mode=document.querySelector('input[name="hubRecordMode"]:checked')?.value||"grades";ctx.mode=mode;
@@ -4655,8 +4748,9 @@ async function generateDraftRecord(){
  const ctx=recordCommonInput(),mode=draftContentMode(),period=$("draftPeriod").value;
  const title=recordAutoTitle("draft"),host=$("draftPdfHost");
  const sheets=await draftBookSheets(ctx.groups,mode,period);
- const caption=mode==="scores"?title+" — "+PERIODS[period].label:title;
- let html=unifiedCoverHTML(ctx,caption,"landscape");
+ ctx.periodLabel=PERIODS[period]?.label||"";
+ const caption=ctx.periodLabel?title+" — "+ctx.periodLabel:title;
+ let html=unifiedCoverHTML(ctx,title,"landscape");
  ctx.groups.forEach((group,i)=>{html+=draftBookPages(group,sheets[i],ctx,caption)});
  host.innerHTML=html;await waitRecordAssets(host);fitRecordPages(host);
  const JsPDFCtor=window.jspdf?.jsPDF||window.jsPDF,pdf=new JsPDFCtor({orientation:"landscape",unit:"mm",format:"a4",compress:true}),pages=[...host.querySelectorAll(".record-cover-page,.draft-print-page")],previewImages=[];
