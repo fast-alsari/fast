@@ -640,7 +640,13 @@
  #captureStudio .capture-tip{display:none}
 }
 </style>
-</head><body><div
+<style>#gradesContent .grade-unpublished,#gradesContent #gradeStageStatus.grade-unpublished,#gradesContent .grade-breakdown-head [hidden]{display:none!important}
+#gradesContent .grade-table.grade-short th{height:43px!important;writing-mode:horizontal-tb!important;font-size:11px!important;white-space:normal!important;line-height:1.4!important}
+#gradesContent .grade-table.grade-short th:first-child{width:34%!important}
+#gradesContent .grade-table.grade-short th:last-child{width:18%!important}
+#gradesContent .grade-table.grade-short td{font-size:11px!important;line-height:1.4}
+#gradesContent .grade-table.grade-short td.main-result-merged{writing-mode:horizontal-tb!important}
+</style></head><body><div
     id="loaderScreen"
     class="loader-screen"
 ><div class="loader-box"><img
@@ -3524,6 +3530,9 @@ async function loadGradeSchemasForStudent(model){
  }
  await tahadiLimitedReads(model.academic,5,async row=>{
   const rec=row.record||{},classId=String(model.student?.classId||rec.classId||"");
+  // No plan or teacher lookup for a draft or unsent period.
+  const ready=BREAKDOWN_FIELDS.filter(f=>isGrade(rec[f])&&Object.keys(rec.components?.[f]||{}).length);
+  if(!ready.length)return;
   if(!classId)return;
   const plans=Object.create(null),locked=rec.officialPeriods||{};
   const keys=[...new Set([row.id,rec.subjectId,safeGradeSchemaKey(row.name),
@@ -3541,7 +3550,7 @@ async function loadGradeSchemasForStudent(model){
      const schema=part?.[field];
      if(!data[field]&&schema&&typeof schema==="object")data[field]=schema;
     }
-    if(data.term1&&data.term2)break;
+    if(ready.every(f=>data[f]))break;
    }
    loaded.set(code,{data,complete});
   }
@@ -3558,7 +3567,7 @@ async function loadGradeSchemasForStudent(model){
    // Prefer the teacher who locked this specific term. Use a unique class assignment
    // for ungraded subjects or when the record was later edited by administration.
    let assigned="";
-   const missing=["term1","term2"].some(f=>!loaded.get(owner(f)||common)?.data[f]);
+   const missing=ready.some(f=>!loaded.get(owner(f)||common)?.data[f]);
    if(missing){
     assigned=assignedSchemaTeacher(await read("teachers"),classId,row);
     await resolve(assigned);
@@ -4157,11 +4166,8 @@ async function loadGrades(renderNow=true){
   )
  }
 
- const result=
-  await Promise.all(
-   tasks
-  );
-
+ if(student.classId)tasks.push(dbGet(studentColumnPath()).catch(()=>undefined));
+ const result=await Promise.all(tasks);
  grades=
   result[0]||{};
 
@@ -4172,6 +4178,8 @@ async function loadGrades(renderNow=true){
 
  // Include class subjects before the teacher posts the first official grade.
  const model=buildGradeModel(grades);
+ model.publishedColumns=result[2]||{};
+ model.publicationUnavailable=!!student.classId&&result[2]===undefined;
  await loadGradeSchemasForStudent(model);
  gradeModel=model;
 
@@ -4613,46 +4621,148 @@ function subjectPublishedStatus(model,row){
    ]
 }
 
+// Column publications are snapshots for this student only. A published column
+// never contributes to the official grade model, averages, or report card.
+function publishedGradeCells(model,row,field){
+ const raw=model.publishedColumns?.[row.id]?.[field]||{};
+ const values=Object.entries(raw).filter(([,c])=>c?.published!==false&&c?.updatedAt&&
+  ["component","direct"].includes(c.kind)&&typeof c.label==="string"&&
+  ["number","string"].includes(typeof c.value)&&String(c.value).trim()!==""&&Number(c.max)>0);
+ return values.sort(([,a],[,b])=>Number(a.order||0)-Number(b.order||0));
+}
+function releasedGradeValue(model,row,field){
+ if(row.autoType&&!row._storedAuto&&!publishedStageReady(model,field))return "";
+ return publishedStageValue(model,row,field);
+}
+function publishedGroupsHTML(columns){
+ const groups=new Map();
+ for(const [key,c] of columns){
+  const id=JSON.stringify([c.groupIndex,c.groupTitle]);
+  if(!groups.has(id))groups.set(id,{title:c.groupTitle||"",mode:c.mode||"sum",parts:[],optional:c.optional,size:c.groupSize});
+  groups.get(id).parts.push({key,label:c.label,value:c.value,max:c.max,entered:true});
+ }
+ return [...groups.values()].map(g=>divisionGroupHTML({...g,mode:g.parts.length===g.size?g.mode:""})).join("");
+}
 function renderGradeBreakdown(model){
  const host=$("gradeBreakdownList");
  if(!host)return;
- const subjects=[];
- const seen=new Set();
+ const previouslyOpen=new Set([...host.querySelectorAll("details[open]")].map(d=>d.dataset.subject));
+ const subjects=[],seen=new Set();
  for(const row of model.rows){
   if(seen.has(row.id))continue;
   seen.add(row.id);
-  let priority=0,summary="";
+  let summary="",priority=0;
   const periods=BREAKDOWN_FIELDS.map(field=>{
-   const value=publishedStageValue(model,row,field);
-   const published=isGrade(value);
-   const plan=gradeDivision(row,field);
-   const divided=plan.groups.length>0;
-   if(!divided&&!published&&!plan.direct)return "";
-   if(published)summary=GRADE_LABELS[field]+" · "+gradeBlank(value);
-   if(divided){
-    const hasScores=plan.groups.some(g=>g.parts.some(p=>p.entered));
-    priority=Math.max(priority,hasScores?3:plan.defaultMonths?1:2);
+   const number=releasedGradeValue(model,row,field);
+   const directText=row.record?.officialPeriods?.[field]?.locked===true&&typeof row.record[field]==="string"?row.record[field].trim():"";
+   const official=isGrade(number)?number:directText;
+   const hasOfficial=isGrade(official)||!!directText;
+   const columns=publishedGradeCells(model,row,field);
+   if(!columns.length&&!hasOfficial)return "";
+   let body="",tag="";
+   if(columns.length){
+    priority=3;tag="منشور";
+    summary=GRADE_LABELS[field]+" · "+(columns.length===1?columns[0][1].label:"درجات منشورة");
+    const direct=columns.find(([,col])=>col.kind==="direct");
+    if(direct){
+     const col=direct[1];
+     summary=GRADE_LABELS[field]+" · "+String(col.value);
+     body='<div class="division-item"><span>الدرجة المنشورة</span>'+divisionScore(col.value,col.max)+'</div>';
+    }else{
+     body=publishedGroupsHTML(columns);
+    }
+    // Keep a previously locked total distinct from new, provisional columns.
+    if(hasOfficial)body+='<div class="division-total">الدرجة المعتمدة سابقاً '+divisionScore(official,row.maxGrade)+'</div>';
+   }else{
+    const plan=gradeDivision(row,field);
+    const groups=plan.groups.map(g=>({...g,parts:g.parts.filter(p=>p.entered)})).filter(g=>g.parts.length);
+    if(priority<3)summary=GRADE_LABELS[field]+" · "+(isGrade(official)?gradeBlank(official):official);
+    priority=Math.max(priority,groups.length?2:1);
+    const complete=groups.length&&plan.groups.every(g=>g.parts.every(p=>p.entered));
+    if(!groups.length&&!row.autoType)tag="درجة معتمدة";
+    body=groups.map(g=>divisionGroupHTML({...g,mode:complete?g.mode:""})).join("");
+    if(complete&&plan.rules.length){
+     body+='<div class="division-rule"><strong>طريقة الحساب</strong>'+
+      plan.rules.map(s=>'<div>'+esc(s)+'</div>').join("")+'</div>';
+    }
+    body+='<div class="division-total">الدرجة المعتمدة '+divisionScore(official,row.maxGrade)+'</div>';
    }
-   const score=published?'<div class="division-total">الدرجة المعتمدة '+divisionScore(value,row.maxGrade)+'</div>':"";
-   const rule=plan.rules.length?'<div class="division-rule"><strong>طريقة الحساب</strong>'+
-    plan.rules.map(text=>'<div>'+esc(text)+'</div>').join("")+'</div>':"";
-   const tag=plan.defaultMonths?"تقسيم افتراضي":!divided?(row.autoType?"":plan.direct?"درجة مباشرة":""):"";
-   return '<section class="grade-period-box" data-period="'+field+'">'+
-    '<div class="grade-period-head"><strong>'+esc(GRADE_LABELS[field])+'</strong>'+(tag?'<span>'+tag+'</span>':'')+'</div>'+
-    plan.groups.map(divisionGroupHTML).join("")+rule+score+
-    (!divided&&!published?'<div class="grade-no-components">لم تُنشر الدرجة بعد.</div>':'')+'</section>';
+   return '<section class="grade-period-box" data-period="'+field+'"><div class="grade-period-head"><strong>'+
+     esc(GRADE_LABELS[field])+'</strong>'+(tag?'<span>'+tag+'</span>':'')+'</div>'+body+'</section>';
   }).join("");
-  subjects.push({name:row.name,summary:summary||(priority?"عرض التقسيم":"لم تُنشر درجات"),priority,periods});
+  if(periods)subjects.push({id:row.id,name:row.name,summary,priority,periods});
  }
- const best=Math.max(0,...subjects.map(s=>s.priority));
- const openIndex=subjects.findIndex(s=>s.priority===best);
- host.innerHTML=subjects.map((s,i)=>
-  '<details class="grade-breakdown-subject"'+(i===openIndex?" open":"")+'>'+
+ const priority=Math.max(0,...subjects.map(s=>s.priority)),first=subjects.find(s=>s.priority===priority);
+ const preserve=subjects.some(s=>previouslyOpen.has(s.id));
+ host.innerHTML=subjects.map(s=>{
+  const open=preserve?previouslyOpen.has(s.id):s===first;
+  return '<details class="grade-breakdown-subject" data-subject="'+esc(s.id)+'"'+(open?" open":"")+'>'+
    '<summary><strong>'+esc(s.name)+'</strong><span>'+esc(s.summary)+'</span></summary>'+
-   '<div class="grade-breakdown-body">'+(s.periods||'<div class="grade-no-components">لا توجد درجات أو تقسيمات منشورة لهذه المادة بعد.</div>')+'</div>'+
-  '</details>').join("");
+   '<div class="grade-breakdown-body">'+s.periods+'</div></details>';
+ }).join("")||'<div class="grade-no-components">لم تُنشر لك درجات بعد.</div>';
+ $("gradeBreakdownSection").querySelector(".grade-breakdown-head span").hidden=!subjects.length;
+ if(model.publicationUnavailable)host.insertAdjacentHTML("beforeend",'<div class="grade-no-components">تعذّر تحميل الأعمدة المنشورة. أعد فتح الدرجات للمحاولة.</div>');
 }
 
+// Hide empty period headings as well as cells. Do not change any official calculations.
+function showPublishedGradeReport(model){
+ const table=$("gradeTableBody").closest("table");
+ const fields=GRADE_FIELDS.map(f=>model.rows.some(row=>isGrade(releasedGradeValue(model,row,f))));
+ const complete=!!latestPublishedField(model);
+ const showAny=fields.some(Boolean);
+ const show=[true,...fields,complete];
+ const hide=(el,off)=>el?.classList.toggle("grade-unpublished",off);
+ hide(table.parentElement,!showAny);
+ hide(table.tFoot,!complete);
+ table.classList.toggle("grade-short",show.filter(Boolean).length<=4);
+ // Display a newly published official mark immediately, without counting up from zero.
+ for(const cell of table.querySelectorAll("[data-grade-number]")){
+  cell.textContent=gradeBlank(cell.dataset.gradeNumber);
+  cell.removeAttribute("data-grade-number");
+ }
+ for(const tr of table.rows){
+  const cells=[...tr.cells];
+  if(tr.classList.contains("fail-row")){
+   cells[1].colSpan=show.filter(Boolean).length-1;continue;
+  }
+  cells.forEach((cell,i)=>hide(cell,!show[i]));
+ }
+ for(const [i,tr] of [...$("gradeTableBody").rows].entries()){
+  const row=model.rows[i];
+  // The rightmost merged result cell is anchored in the first data row.
+  const hasMark=GRADE_FIELDS.some(f=>isGrade(releasedGradeValue(model,row,f)));
+  hide(tr,!hasMark&&(!complete||i>0));
+ }
+ for(const el of document.querySelectorAll("#gradeStageStatus,#gradesContent .grade-report-status,#gradesContent .result-open-wrap,#finalResultCard"))hide(el,!complete);
+ hide(document.querySelector("#gradesContent .grade-result-note"),!showAny);
+}
+
+function studentColumnPath(){
+ return "studentGradeColumns/"+encodeURIComponent(STUDENT_CODE)+"/"+encodeURIComponent(student.classId);
+}
+let checkingPublishedGrades=false;
+async function refreshPublishedGrades(){
+ const showing=()=>document.visibilityState==="visible"&&$("pageGrades")?.classList.contains("active")&&
+  !$("gradesContent").classList.contains("hidden")&&$("gradeSearchScreen").classList.contains("hidden")&&canUseProtectedFeatures();
+ const current=gradeModel;
+ if(!current||!student.classId||checkingPublishedGrades||!showing())return;
+ checkingPublishedGrades=true;
+ try{
+  const [newGrades,columns]=await Promise.all([dbGet("grades/"+encodeURIComponent(STUDENT_CODE)),dbGet(studentColumnPath()).catch(()=>undefined)]);
+  if(gradeModel!==current||!showing())return;
+  if(JSON.stringify(newGrades||{})!==JSON.stringify(current.raw||{})){
+   await loadGrades(false);
+   if(showing())renderGrades();
+  }else if(columns!==undefined&&(current.publicationUnavailable||JSON.stringify(columns||{})!==JSON.stringify(current.publishedColumns||{}))){
+   current.publishedColumns=columns||{};
+   current.publicationUnavailable=false;
+   renderGradeBreakdown(current);
+  }
+ }catch{ /* keep the last successful view during a connection failure */ }
+ finally{checkingPublishedGrades=false}
+}
+setInterval(refreshPublishedGrades,15000);
+document.addEventListener("visibilitychange",refreshPublishedGrades);
 function gradeGenderClass(){
  return normalizedGender()==="female"
   ?"grade-girls"
@@ -5081,7 +5191,7 @@ function renderGrades(){
        GRADE_FIELDS.map(
         field=>{
          const value=
-          publishedStageValue(
+          releasedGradeValue(
            gradeModel,
            row,
            field
@@ -5123,6 +5233,7 @@ function renderGrades(){
  );
 
  renderGradeObjectionPanel();
+ showPublishedGradeReport(gradeModel);
 
  requestAnimationFrame(
   animateGradeNumbers
