@@ -863,6 +863,15 @@ body.tg-open{overflow:hidden}
 .draft-print-page .draft-inner .draft-table tbody td{height:7.35mm}
 .draft-inner .draft-table .d-name{width:61mm}
 .draft-print-page .draft-inner .draft-table .d-name{width:74mm}
+/* Use the existing class palette for the draft cover and each individual sheet. */
+.record-cover-page.book-draft.gender-male,.record-cover-page.book-draft.gender-female,
+.draft-print-page.gender-male,.draft-print-page.gender-female{
+ --rule:var(--accent);--wash:var(--soft);
+}
+.draft-print-page.gender-male .draft-table th,.draft-print-page.gender-male .draft-table td,
+.draft-print-page.gender-female .draft-table th,.draft-print-page.gender-female .draft-table td{
+ border-color:var(--rule)!important;
+}
 @media screen{
  #recordPreviewScroll{min-height:0;padding:15px 9px 25px}
  #recordPreviewPages .record-preview-sheet{max-width:794px!important;min-width:0!important;width:100%!important;height:auto!important;margin:0 auto 38px!important;overflow:visible}
@@ -4062,12 +4071,17 @@ function isMobileRecordPDF(){return /iphone|ipad|ipod|android|mobile/i.test(navi
 function recordSchoolAdmin(c){return recordClassStageValue(c)==="primary"?"إدارة ابتدائية التحدي الأهلية المختلطة":"إدارة ثانوية التحدي الأهلية المختلطة"}
 function recordThemeClass(g){const x=recordNormalizeGender(g);return x==="female"?"gender-female":x==="mixed"?"gender-mixed":"gender-male"}
 function recordGenderFromList(c,list){const vals=[...new Set((list||[]).map(st=>recordNormalizeGender(st.gender||st.studentGender)).filter(Boolean))];if(vals.length===1)return vals[0];if(vals.length>1)return"mixed";return recordNormalizeGender(c?.gender||"male")}
+function recordSheetGender(c,list){
+ // In older lists a blank student gender should not override the class on a draft.
+ const known=RECORD_KIND==="draft"?list.filter(st=>norm(st.gender)||norm(st.studentGender)):list;
+ return recordGenderFromList(c,known);
+}
 function recordClassStudents(classId){return studentsOfClass(classId)}
 function genderRank(g){const x=recordNormalizeGender(g);return x==="male"?0:x==="female"?1:2}
 function selectedRecordIndexes(){return[...RECORD_ASSIGNMENT_INDEXES].sort((a,b)=>a-b)}
 function renderRecordClassChoices(){
  $("recordClassChoices").innerHTML=assignments.map((a,i)=>({...a,_index:i})).filter(a=>norm(a.subjectName)===ACTIVE_SUBJECT_KEY).map(a=>{const i=a._index;
-  const c=bookClass(classes[a.classId]),list=recordClassStudents(a.classId),gender=recordGenderFromList(c,list),sel=RECORD_ASSIGNMENT_INDEXES.has(i),genderText=gender==="female"?"بنات":gender==="male"?"بنين":"بنين و بنات",genderClass=gender==="female"?"gender-female":gender==="male"?"gender-male":"gender-mixed";
+  const c=bookClass(classes[a.classId]),list=recordClassStudents(a.classId),gender=recordSheetGender(c,list),sel=RECORD_ASSIGNMENT_INDEXES.has(i),genderText=gender==="female"?"بنات":gender==="male"?"بنين":"بنين و بنات",genderClass=gender==="female"?"gender-female":gender==="male"?"gender-male":"gender-mixed";
   return`<button type="button" class="record-class-option ${genderClass} ${sel?"selected":""}" onclick="chooseRecordAssignment(${i})"><h4>${esc(c.name||a.classId)}</h4><p>${esc(a.subjectName)}<br>${list.length} اسم</p><span class="record-gender-badge">${genderText}</span></button>`
  }).join("");
  const n=RECORD_ASSIGNMENT_INDEXES.size;$("recordSelectionNote").textContent=n?`تم تحديد ${n} صف/مادة. سيتم ترتيب البنين أولاً ثم البنات.`:"لم يتم تحديد أي صف بعد."
@@ -4089,7 +4103,7 @@ function closeRecordsHub(){$("recordsHubModal").classList.remove("show")}
 function backRecordTypes(){$("recordsHubModal").querySelector(".records-hub-card").scrollTop=0;RECORD_KIND="";RECORD_ASSIGNMENT_INDEXES.clear();$("recordsConfigView").classList.add("hidden");$("recordsTypesView").classList.remove("hidden")}
 function selectedRecordGroups(){
  const idxs=selectedRecordIndexes().filter(i=>assignments[i]&&norm(assignments[i].subjectName)===ACTIVE_SUBJECT_KEY);if(!idxs.length)throw new Error("حدد صفاً واحداً على الأقل");
- const groups=idxs.map(i=>{const a=assignments[i],c=bookClass(classes[a.classId]),list=recordClassStudents(a.classId),gender=recordGenderFromList(c,list);return{index:i,a,c,list,gender}}).filter(x=>x.a&&x.list.length);
+ const groups=idxs.map(i=>{const a=assignments[i],c=bookClass(classes[a.classId]),list=recordClassStudents(a.classId),gender=recordSheetGender(c,list);return{index:i,a,c,list,gender}}).filter(x=>x.a&&x.list.length);
  if(!groups.length)throw new Error("لا توجد أسماء ضمن الصفوف المحددة");
  return groups.sort((x,y)=>genderRank(x.gender)-genderRank(y.gender)||String(x.c.name||"").localeCompare(String(y.c.name||""),"ar")||String(x.a.subjectName||"").localeCompare(String(y.a.subjectName||""),"ar"))
 }
