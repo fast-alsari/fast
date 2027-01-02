@@ -1744,32 +1744,77 @@ function gradePrior(code,period){
  return GRADE_BASELINE?.[code]?.[period]??TG_PRIOR[period]?.[code]??''
 }
 let TG_PRIOR={};
+// Loading, saving one column and locking a period must resolve the same source.
+// The subject ID takes precedence over a legacy subject-name entry, per period.
+async function readTeacherPlans(a,owner,period=""){
+ const base="gradeSchemas/"+encodeURIComponent(owner)+"/"+encodeURIComponent(a.classId)+"/";
+ const read=key=>dbGet(base+encodeURIComponent(key)+(period?"/"+encodeURIComponent(period):""));
+ const current=await read(a.subjectId);
+ const legacy=safeKey(a.subjectName||"");
+ const alternative=legacy&&legacy!==String(a.subjectId);
+ if(period){
+  if(current!=null||!alternative)return current;
+  return read(legacy);
+ }
+ const missing=Object.keys(PERIODS).some(p=>current?.[p]==null);
+ const prior=alternative&&missing?await read(legacy):null;
+ return {...(prior||{}),...(current||{})};
+}
+
+function effectiveGradePlan(period,raw,a){
+ const f=raw||{};
+ if(!tgTerm(period)||f.gradingMode==="direct")return f;
+ const keys=Object.keys(f.components||{});
+ const expr=String(f.expression||"").replace(/\s/g,"");
+ const twoMonths=keys.length===2&&Number(f.components.month1)===Number(a.maxGrade)&&
+  Number(f.components.month2)===Number(a.maxGrade)&&
+  ["AVG(month1,month2)","(month1+month2)/2","((month1+month2)/2)","(((month1+month2)/2))"].includes(expr);
+ if(f.builder?.kind===TG_KIND){
+  const original=f.builder;
+  const layout=original.layout||((original.groups||[]).every(g=>g.items?.length===1&&/^month\d+$/.test(g.items[0].type)&&g.items[0].type===g.items[0].key&&g.title===g.items[0].label)?"months":"groups");
+  const checked=tgAdapt({...original,layout},Number(f.maxGrade||a.maxGrade),a);
+  if(!tgFits(checked))throw Error("تغيّرت الدرجة العظمى للمادة. راجع تقسيم الفصل.");
+  return {...f,...checked};
+ }
+ // Converting a legacy monthly formula must retain the original update metadata.
+ if(!keys.length||twoMonths)return {...f,...tgDef(a)};
+ return f;
+}
+
+function gradePlanVersion(plan){
+ const stamp=plan?.updatedAt;
+ if(Number.isFinite(Number(stamp)))return Number(stamp);
+ return typeof stamp==="string"?(Date.parse(stamp)||0):0;
+}
+
+// Compare the parts and calculation actually used in the table. A timestamp
+// may be missing, reformatted, or changed when an identical plan is saved.
+function gradePlanShape(period,raw,a){
+ const plan=effectiveGradePlan(period,raw,a);
+ const max=Number(plan.maxGrade||a.maxGrade||100);
+ if(plan.gradingMode==="direct"||!Object.keys(plan.components||{}).length)return {mode:"direct",max};
+ if(tgTerm(period)&&plan.builder?.kind===TG_KIND){
+  const {groups,combine,rest,equation,steps,outOf}=plan.builder;
+  return {mode:TG_KIND,max,groups,combine,rest,equation:!!equation,steps:steps||[],outOf:outOf??null};
+ }
+ const components=Object.fromEntries(Object.entries(plan.components).map(([key,v])=>[key,Number(v)]));
+ return {mode:"formula",max,components,builder:plan.builder||null,
+  expression:String(plan.expression||"").replace(/\s/g,""),scale:plan.scaleMode==="direct"?"direct":"normalize",
+  rounding:Number(plan.rounding??0.5)};
+}
+function gradePlanMatches(period,fresh,a){
+ return sameComponents(gradePlanShape(period,formulas[period],a),gradePlanShape(period,fresh,a));
+}
+function warnDifferentGradePlan(){
+ toast("التقسيم المحفوظ يختلف عن الأعمدة المفتوحة. لم تُرسل الدرجات، وهي باقية في الجدول. انسخها قبل تحديث البيانات.","warn");
+}
+
 async function loadFormulas(){
- const a=activeAssignment(),id=selectedClassId,path=formulaBasePath();
- const current=await dbGet(path)||{};
- const legacy=safeKey(a?.subjectName||'');
- let prior={};
- if(legacy&&legacy!==a.subjectId&&(!current.term1||!current.term2||Object.values(current).some(f=>f?.builder?.kind===TG_KIND))){
-  prior=await dbGet('gradeSchemas/'+encodeURIComponent(TEACHER_CODE)+'/'+encodeURIComponent(id)+'/'+encodeURIComponent(legacy))||{}
- }
- if(selectedClassId!==id||selectedSubjectId!==a.subjectId)return;
- const next={...prior,...current};
- for(const p of ['term1','term2']){
-  const f=next[p];
-  if(f?.gradingMode==='direct')continue;
-  if(!f||!Object.keys(f.components||{}).length){next[p]=tgDef(a);continue}
-  if(f.builder?.kind===TG_KIND){
-   const original=f.builder;
-   const layout=original.layout||((original.groups||[]).every(g=>g.items?.length===1&&/^month\d+$/.test(g.items[0].type)&&g.items[0].type===g.items[0].key&&g.title===g.items[0].label)?'months':'groups');
-   const checked=tgAdapt({...original,layout},Number(f.maxGrade||a.maxGrade),a);
-   if(!tgFits(checked))throw Error('تغيّرت الدرجة العظمى للمادة. راجع تقسيم الفصل.');
-   next[p]={...f,...checked}
-  }else if(Object.keys(f.components).length===2&&Number(f.components.month1)===a.maxGrade&&Number(f.components.month2)===a.maxGrade){
-   const expr=String(f.expression||'').replace(/\s/g,'');
-   if(['AVG(month1,month2)','(month1+month2)/2','((month1+month2)/2)','(((month1+month2)/2))'].includes(expr))next[p]=tgDef(a)
-  }
- }
- formulas=next;TG_PRIOR={}
+ const a=activeAssignment(),owner=TEACHER_CODE;
+ const next=await readTeacherPlans(a,owner);
+ if(TEACHER_CODE!==owner||selectedClassId!==a.classId||selectedSubjectId!==a.subjectId)return;
+ for(const p of ["term1","term2"])next[p]=effectiveGradePlan(p,next[p],a);
+ formulas=next;TG_PRIOR={};
 }
 function tgRenderInfo(){
  const p=selectedPeriod,b=tgPlan(p),a=activeAssignment(),el=$('formulaInfo');
@@ -1994,7 +2039,7 @@ async function loadSavedColumnDrafts(){
  catch(error){console.warn('DRAFT_LOAD_FAILED',error);toast('لم يمكن تحميل مسودات الدرجات، تحقق من الاتصال قبل إدخال درجات جديدة.','warn');return}
  for(const [period,record] of Object.entries(drafts)){
   if(!PERIODS[period]||!record||typeof record!=='object'||submissionLocked(period))continue;
-  const version=Number(formulas[period]?.updatedAt||0);
+  const version=gradePlanVersion(formulas[period]);
   for(const [key,col] of Object.entries({...record.components,direct:record.direct})){
    if(col?.publishedAt&&Number(col.schemaVersion||0)===version)publishedButtons.add(columnId(key,period));
   }
@@ -2083,13 +2128,12 @@ async function saveGradeColumn(key){
  if(!Object.keys(scores).length&&!confirm("هذا العمود فارغ. هل تريد إخفاء درجاته المحفوظة سابقاً عن الطلاب؟"))return;
  const draftPath=teacherDraftPeriodPath(period)+"/"+(direct?"direct":"components/"+key);
  const lockPath=submissionBasePath()+"/"+period;
- const version=Number(formulas[period]?.updatedAt||0);
  const group=direct?null:tgPlan(period)?.groups?.[comp.group];
  COLUMN_SAVE_IN_PROGRESS=true;setGradeWriteBusy(true);
  if(button){button.disabled=true;button.textContent="جارٍ النشر…"}
  try{
   const [locks,sub,allowed,plan]=await Promise.all([
-   dbGet("settings/gradeLocks"),dbGet(lockPath),verifyTeacherWritePermission(),dbGet(formulaBasePath()+"/"+period)
+   dbGet("settings/gradeLocks"),dbGet(lockPath),verifyTeacherWritePermission(),readTeacherPlans(a,owner,period)
   ]);
   if(!sameScope()||!allowed)return toast("تعذّر التحقق من الحساب أو تغيّر الصف. لم يُنشر العمود.","error");
   GRADE_LOCKS=locks||{};SUBMISSIONS[period]=sub||{};
@@ -2097,7 +2141,8 @@ async function saveGradeColumn(key){
    renderPeriodButtons();renderFormulaInfo();renderGradeTable();
    return toast(editLockText(period)||"الفترة مقفلة.","warn");
   }
-  if(plan&&Number(plan.updatedAt||0)!==version)return toast("تغيّر تقسيم الدرجات. حدّث البيانات قبل الحفظ.","warn");
+  if(!gradePlanMatches(period,plan,a))return warnDifferentGradePlan();
+  const version=gradePlanVersion(plan);
   // The class draft and every student-specific value commit together. No period lock here.
   const now=Date.now(),updates={};
   updates[draftPath]={scores,updatedAt:now,updatedBy:owner,classId:cid,subjectId:a.subjectId,period,
@@ -3915,9 +3960,10 @@ async function saveAndLockGradePeriod(){
  clearPeriodPublications(updates,savedClass,a.subjectId,savedPeriod);
  updates[submissionBase+"/lastLockedByAdmin"]=ADMIN_TEACHER_VIEW?true:null;
  const [freshLocks,freshSub,freshPermission,freshPlan]=await Promise.all([
-  dbGet("settings/gradeLocks"),dbGet(submissionBase),verifyTeacherWritePermission(),dbGet(formulaBasePath()+"/"+savedPeriod)
+  dbGet("settings/gradeLocks"),dbGet(submissionBase),verifyTeacherWritePermission(),readTeacherPlans(a,savedTeacher,savedPeriod)
  ]);
- if((freshPlan&&Number(freshPlan.updatedAt||0)!==Number(formulas[savedPeriod]?.updatedAt||0))||!sameScope()||!freshPermission||periodLockInfo(savedPeriod,a,savedClass,freshLocks||{}).locked||freshSub?.locked===true||freshSub?.pendingApproval===true||Number(freshSub?.revision||0)!==Number(subBefore.revision||0)||(resubmission&&freshSub?.locked!==false))throw new Error("GRADE_PERIOD_CHANGED");
+ if(!sameScope()||!freshPermission||periodLockInfo(savedPeriod,a,savedClass,freshLocks||{}).locked||freshSub?.locked===true||freshSub?.pendingApproval===true||Number(freshSub?.revision||0)!==Number(subBefore.revision||0)||(resubmission&&freshSub?.locked!==false))throw new Error("GRADE_PERIOD_CHANGED");
+ if(!gradePlanMatches(savedPeriod,freshPlan,a))return warnDifferentGradePlan();
  await dbPatch(
   "",
   updates
